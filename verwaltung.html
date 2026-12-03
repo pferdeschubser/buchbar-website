@@ -217,6 +217,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .holtab tr:first-child td{border-top:0}
 .holtab td:first-child{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums;width:130px}
 .holtab td:last-child{text-align:right;width:150px}
+.holtab .sw em{font-style:normal}
 .holtab .sw{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:0}
 .ctip{position:fixed;z-index:70;pointer-events:none;background:var(--plum);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 10px 26px -10px rgba(42,22,51,.6);border:1px solid rgba(255,255,255,.12);opacity:0;transform:var(--from);transition:opacity .14s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
 .ctip.show{opacity:1;transform:none}
@@ -448,6 +449,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   .srow .who{display:none}
   .srow .sdur{grid-column:1;grid-row:2;font-size:13px;color:var(--soft)}
   .srow .sprice{grid-column:2;grid-row:1}
+  .holtab td:first-child{width:auto;white-space:normal;font-size:13px}
+  .holtab td:last-child{width:auto}
+  .holtab .sw em{display:none}
 }
 @keyframes pop{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -738,7 +742,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         if (it.ab) {
           const ab = it.ab, gut = c.staff.length > 1 ? GUT : 0, w = 100 / it.lanes;
           const kind = {vacation: "Urlaub", sick: "Krank", block: "Geblockt", other: "Abwesend"}[ab.kind] || "Abwesend";
-          inner += `<div class="abs" data-abs="${ab.id}" data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}" data-g="${it.g}" style="--c:${esc((stf[ab.staff_id] || {}).color || "#6b5d72")};top:${y(it.s)}px;height:${(it.e - it.s) * px}px;left:calc((100% - ${gut}px) * ${(it.lane * w / 100).toFixed(5)} + 3px);width:calc((100% - ${gut}px) * ${(w / 100).toFixed(5)} - 6px)">${kind}${ab.note ? " · " + esc(ab.note) : ""}${c.staff.length > 1 ? " · " + esc(stf[ab.staff_id]?.name || "") : ""}</div>`;
+          inner += `<div class="abs" data-stf="${ab.staff_id}" data-abs="${ab.id}" data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}" data-g="${it.g}" style="--c:${esc((stf[ab.staff_id] || {}).color || "#6b5d72")};top:${y(it.s)}px;height:${(it.e - it.s) * px}px;left:calc((100% - ${gut}px) * ${(it.lane * w / 100).toFixed(5)} + 3px);width:calc((100% - ${gut}px) * ${(w / 100).toFixed(5)} - 6px)">${kind}${ab.note ? " · " + esc(ab.note) : ""}${c.staff.length > 1 ? " · " + esc(stf[ab.staff_id]?.name || "") : ""}</div>`;
           continue;
         }
         const a = it.a, sv = svc[a.service_id] || {}, ct = cat[sv.category_id] || {}, st = stf[a.staff_id] || {};
@@ -761,7 +765,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const txt = h < 34 ? `<span class="one"><span class="t">${startT}</span> <b>${esc(sv.name || "")}</b></span>`
           : h < 54 ? `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b>`
           : `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b><span class="one">${esc(cust || "Ohne Kunde")}</span>`;
-        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${E.open && a.id === E.editId ? " editing" : ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
+        inner += `<button data-stf="${a.staff_id}" class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${E.open && a.id === E.editId ? " editing" : ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
           ${txt}${a.status === "booked" && !postM ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
       html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" data-gut="${c.staff.length > 1 ? GUT : 0}" style="height:${H}px">${inner}</div>`;
@@ -794,9 +798,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   // Alle Termine desselben Kunden am selben Tag, die direkt aneinander hängen (eine "Buchung")
   function visitGroup(a) {
     if (!a.customer_id) return [a];
-    const same = S.apps.filter((x) => x.customer_id === a.customer_id && x.staff_id === a.staff_id && dateOf(Date.parse(x.starts_at)) === dateOf(Date.parse(a.starts_at)))
+    const same = S.apps.filter((x) => x.customer_id === a.customer_id && x.staff_id === a.staff_id && x.status === a.status && dateOf(Date.parse(x.starts_at)) === dateOf(Date.parse(a.starts_at)))
       .sort((x, y) => Date.parse(x.starts_at) - Date.parse(y.starts_at));
-    return same.length ? same : [a];
+    // nur Leistungen, die direkt aneinander anschließen (höchstens 10 Minuten Lücke)
+    let i = same.findIndex((x) => x.id === a.id); if (i < 0) return [a];
+    let lo = i, hi = i;
+    while (lo > 0 && Date.parse(same[lo].block_start) - Date.parse(same[lo - 1].block_end) <= 600000) lo--;
+    while (hi < same.length - 1 && Date.parse(same[hi + 1].block_start) - Date.parse(same[hi].block_end) <= 600000) hi++;
+    return same.slice(lo, hi + 1);
   }
   // +4915112345678 -> 0151 12345678
   const fmtPhone = (p) => { const s = String(p || ""); return s.startsWith("+49") ? ("0" + s.slice(3)).replace(/^(0\d{3})(\d+)/, "$1 $2") : s; };
@@ -1249,12 +1258,19 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     while (gw.children.length > parts.length) gw.lastChild.remove();
     // Vorschau nie über einem Termin: rechts daneben, notfalls die Termine kurz schmaler machen
     const W = col.clientWidth, gTop = Math.min(...parts.map((x) => x[1])), gBot = Math.max(...parts.map((x) => x[1] + x[2]));
-    let L = occupiedRight(col, gTop, gBot);
-    if (L && W - L < Math.min(140, W * 0.45)) L = squeeze(col, gTop, gBot, Math.round(W * 0.55));
+    // Hat der Mitarbeiter in dieser Spalte schon seine Spur und ist dort frei: Vorschau genau in seine Spur
+    const laneEl = multi && !ch.some(clash) && col.querySelector(`.ap[data-stf="${E.staffId}"]:not(.editing), .abs[data-stf="${E.staffId}"]`);
+    let pos;
+    if (laneEl) { const gut = +col.dataset.gut || 0; pos = `left:calc((100% - ${gut}px) * ${(+laneEl.dataset.l / 100).toFixed(5)} + 3px);width:calc((100% - ${gut}px) * ${(+laneEl.dataset.w / 100).toFixed(5)} - 6px)`; }
+    else {
+      let L = occupiedRight(col, gTop, gBot);
+      if (L && W - L < Math.min(140, W * 0.45)) L = squeeze(col, gTop, gBot, Math.round(W * 0.55));
+      pos = `left:calc(${(L / W * 100).toFixed(3)}% + 3px);right:3px`;
+    }
     parts.forEach(([cls, top, h, html], i) => {
       let el = gw.children[i];
       if (!el || el.className !== cls) { const n = document.createElement("div"); n.className = cls; el ? gw.replaceChild(n, el) : gw.appendChild(n); el = n; }
-      el.style.cssText = `top:${top}px;height:${h}px;left:calc(${(L / W * 100).toFixed(3)}% + 3px);right:3px`;
+      el.style.cssText = `top:${top}px;height:${h}px;${pos}`;
       if (el.innerHTML !== html) el.innerHTML = html;
     });
   }
@@ -1427,6 +1443,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   function go(page, push = true) {
     if (!PAGES.includes(page)) page = "kalender";
     closePanel(); S.page = page;
+    if (page === "kunden") S.cust = null;   // Zahlen immer frisch laden
     document.querySelectorAll(".rail [data-page]").forEach((b) => { const on = b.dataset.page === page; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
     $("calView").classList.toggle("hidden", page !== "kalender"); $("page").classList.toggle("hidden", page === "kalender");
     if (push) history.replaceState(null, "", "#" + page);
@@ -1460,6 +1477,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   // ----- Kunden -----
   async function loadCustomers() {
     const sid = S.salon.id;
+    try {
+      const list = await rest("rpc/customer_list", {method: "POST", body: JSON.stringify({p_salon_id: sid})});
+      S.cust = list.map((c) => { S.customers[c.id] = c; return {...c, last: c.last ? Date.parse(c.last) : 0, next: c.next ? Date.parse(c.next) : 0, rev: +c.rev || 0, ns: +c.ns || 0, visits: +c.visits || 0}; });
+      return;
+    } catch (ex) { if (ex.message === "not_logged_in") throw ex; /* Fallback ohne SQL-Update */ }
     const [cs, ap] = await Promise.all([
       rest(`customers?select=id,name,phone,email,note,created_at&salon_id=eq.${sid}&order=name&limit=5000`),
       rest(`appointments?select=customer_id,staff_id,starts_at,status,price_cents&salon_id=eq.${sid}&customer_id=not.is.null&status=in.(booked,done,no_show)&limit=50000`)]);
@@ -1780,7 +1802,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         <p class="hint" style="margin:0 4px 10px">Gesetzliche Feiertage sind automatisch geschlossen, auch bei der Online-Buchung. Hast du an einem Feiertag geöffnet, schalte ihn hier aus.</p>
         <div class="rows" style="padding:4px 14px"><table class="holtab"><tbody>${upcomingHolidays().map((h) => { const c = (S.closures || []).find((x) => x.starts_on <= h.day && x.ends_on >= h.day);
           return `<tr><td>${label(h.day, {weekday: "short", day: "2-digit", month: "2-digit", year: "numeric"})}</td><td>${esc(h.name)}</td>
-            <td><label class="sw"><input type="checkbox" data-hol="${h.day}" data-holname="${esc(h.name)}" ${c ? "checked" : ""} ${ed ? "" : "disabled"}><span></span>${c ? "geschlossen" : "geöffnet"}</label></td></tr>`; }).join("")}</tbody></table></div></section>`;
+            <td><label class="sw"><input type="checkbox" data-hol="${h.day}" data-holname="${esc(h.name)}" ${c ? "checked" : ""} ${ed ? "" : "disabled"}><span></span><em>${c ? "geschlossen" : "geöffnet"}</em></label></td></tr>`; }).join("")}</tbody></table></div></section>`;
   }
   // Gesetzliche Feiertage NRW (wie in der Datenbank) für die nächsten 13 Monate
   function holidaysNRW(y) {
@@ -2180,16 +2202,19 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (e.target.id === "mSave") return S.pm && S.pm.save();
     if (e.target.id === "mDel") return S.pm && S.pm.del && S.pm.del();
     if (e.target.id === "cancelBtn") {
-      $("pConfirm").innerHTML = `<div class="confirm"><p style="margin:0 0 10px">Termin wirklich absagen? Er verschwindet aus dem Kalender und die Zeit wird wieder frei.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cancelYes">Ja, absagen</button><button class="btn line" id="cancelNo">Nein</button></div></div>`;
-      $("cancelYes").focus();
+      const grp = visitGroup(S.sel).filter((x) => x.status === "booked");
+      $("pConfirm").innerHTML = `<div class="confirm"><p style="margin:0 0 10px">${grp.length > 1 ? `Dieser Besuch hat ${grp.length} Leistungen. Was soll abgesagt werden?` : "Termin wirklich absagen? Er verschwindet aus dem Kalender und die Zeit wird wieder frei."}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${grp.length > 1 ? `<button class="btn" id="cancelAll">Ganzen Besuch absagen</button><button class="btn soft" id="cancelYes">Nur diese Leistung</button>` : `<button class="btn" id="cancelYes">Ja, absagen</button>`}<button class="btn line" id="cancelNo">Nein</button></div></div>`;
+      $("pConfirm").scrollIntoView({block: "nearest", behavior: "smooth"});
+      ($("cancelAll") || $("cancelYes")).focus();
     }
   });
   async function setStatus(a, status) {
     const old = a.status;
     try {
       await rest(`appointments?id=eq.${a.id}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify({status})});
-      a.status = status; render(); openPanel(a.id);
+      a.status = status; const cur = S.apps.find((x) => x.id === a.id); if (cur) cur.status = status;
+      render(); openPanel(a.id);
       toast({done: "Als erledigt markiert", no_show: "Als nicht erschienen markiert", booked: "Wieder auf gebucht gesetzt"}[status],
         {label: "Rückgängig", fn: () => setStatus(a, old)});
     } catch (ex) {
@@ -2219,12 +2244,17 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           prep: Math.round((Date.parse(x.starts_at) - Date.parse(x.block_start)) / 60000), post: Math.round((Date.parse(x.block_end) - Date.parse(x.ends_at)) / 60000)}))});
     }
     if (e.target.id === "cancelNo") $("pConfirm").innerHTML = "";
-    if (e.target.id === "cancelYes" && S.sel) {
+    if ((e.target.id === "cancelYes" || e.target.id === "cancelAll") && S.sel) {
       e.target.disabled = true;
+      const ids = e.target.id === "cancelAll" ? visitGroup(S.sel).filter((x) => x.status === "booked").map((x) => x.id) : [S.sel.id];
       try {
-        await rest(`appointments?id=eq.${S.sel.id}`, {method: "PATCH", headers: {Prefer: "return=minimal"},
+        await rest(`appointments?id=in.(${ids.join(",")})`, {method: "PATCH", headers: {Prefer: "return=minimal"},
           body: JSON.stringify({status: "cancelled", cancelled_at: new Date().toISOString()})});
-        closePanel(); toast("Termin abgesagt"); refresh();
+        closePanel(); refresh();
+        toast(ids.length > 1 ? `${ids.length} Leistungen abgesagt` : "Termin abgesagt", {label: "Rückgängig", fn: async () => {
+          try { await rest(`appointments?id=in.(${ids.join(",")})`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify({status: "booked", cancelled_at: null})}); toast("Wiederhergestellt"); }
+          catch { toast("Geht nicht mehr: Die Zeit ist inzwischen anderweitig vergeben."); }
+          refresh(); }});
       } catch { toast("Absagen hat nicht geklappt. Bitte noch einmal versuchen."); e.target.disabled = false; }
     }
   });
