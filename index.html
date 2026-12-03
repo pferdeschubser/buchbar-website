@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>buchbar Salon-Demo</title>
+<title>Planura Salon-Demo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232a1633'/%3E%3Cpath d='M15 31 L49 15 L33 49 L30 34 Z' fill='%23ff6b57'/%3E%3C/svg%3E">
 <style>
 /* VOICE everyday business pitch to salon owners: warm, plain, confident
@@ -12,7 +12,7 @@
    COLOUR deep plum bands, white ground, blush support, coral accent for actions
    TYPE Outfit for titles + Inter for text
    LAYOUT title band across the top; demo band: phone right, benefits left; phone stacks title, phone, benefits */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141017);--ink:light-dark(#1d1422,#f3edf5);--soft:light-dark(#6b5d72,#b9aebf);--plum:#2a1633;--plum2:#3b2147;--blush:light-dark(#fbe4ea,#2a1c2f);--line:light-dark(#eadde9,#3a2c40);--coral:#ff6b57;--coralInk:#ffffff;--card:light-dark(#ffffff,#1c1520)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1e);--ink:light-dark(#12262b,#edf3f5);--soft:light-dark(#5d6e72,#aebcbf);--plum:#0b2f38;--plum2:#12404b;--blush:light-dark(#e4f6fb,#1c2b2f);--line:light-dark(#dde7ea,#2c3c40);--coral:#e9a35b;--coralText:light-dark(#9a5d1a,#eab070);--coralInk:#2b1a06;--card:light-dark(#ffffff,#151e20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -24,22 +24,22 @@ h3{font-size:19px}
 p{margin:0}
 .band{padding-block:clamp(32px,5vw,68px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1160px;margin:0 auto}
-.dark{background:var(--plum);color:#f6eef8}
-.dark .soft{color:#d8c6dd}
+.dark{background:var(--plum);color:#eef6f8}
+.dark .soft{color:#c6d8dd}
 .soft{color:var(--soft)}
 .top{display:flex;flex-wrap:wrap-reverse;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:26px}
-.brand{font-weight:600;font-size:15px;color:#f3c9d3}
+.brand{font-weight:600;font-size:15px;color:#f2d3ae}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff;min-height:44px}
 .logo svg{width:38px;height:38px;flex:none}
 .logo span{font:700 26px Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
-.logo em{font-style:normal;color:#ff8a79}
+.logo em{font-style:normal;color:#ffbc79}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero p.lead{font-size:18px;margin-top:16px;max-width:36em}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.main{background:var(--coral);color:var(--coralInk)}
-.btn.ghost{border-color:#f3c9d3;color:#f6eef8;background:transparent}
-.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffb4a8;outline-offset:2px}
+.btn.ghost{border-color:#f2d3ae;color:#eef6f8;background:transparent}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd3a8;outline-offset:2px}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,72px);align-items:center}
 .points{display:grid;gap:22px}
 .pt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
@@ -47,49 +47,49 @@ p{margin:0}
 .ico svg{width:24px;height:24px;stroke:var(--coral);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pt p{color:var(--soft);margin-top:4px}
 .note{font-size:13px;color:var(--soft);margin-top:14px;text-align:center}
-.phone{width:100%;max-width:330px;margin:0 auto;background:#120a16;border-radius:44px;padding:12px;box-shadow:0 24px 50px -24px rgba(42,22,51,.55)}
-.screen{background:#fff;color:#1d1422;border-radius:34px;height:620px;overflow:hidden;display:flex;flex-direction:column;font-size:15px}
+.phone{width:100%;max-width:330px;margin:0 auto;background:#071418;border-radius:44px;padding:12px;box-shadow:0 24px 50px -24px rgba(11,47,56,.55)}
+.screen{background:#fff;color:#12262b;border-radius:34px;height:620px;overflow:hidden;display:flex;flex-direction:column;font-size:15px}
 .status{display:flex;justify-content:space-between;padding:12px 22px 6px;font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.sal{padding:6px 20px 14px;border-bottom:1px solid #f0e4ee}
+.sal{padding:6px 20px 14px;border-bottom:1px solid #e4eef0}
 .sal b{font:700 20px Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:block}
-.sal span{font-size:13px;color:#7a6a80}
+.sal span{font-size:13px;color:#6a7c80}
 .steps{display:flex;gap:6px;padding:12px 20px 0}
-.steps i{flex:1;height:4px;border-radius:4px;background:#efe3ec}
+.steps i{flex:1;height:4px;border-radius:4px;background:#e3edef}
 .steps i.on{background:var(--coral)}
 .body{flex:1;overflow-y:auto;padding:14px 20px 20px}
 .body h4{font:600 16px Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 10px}
-.svc{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;background:#fff;border:1.5px solid #ecdfe9;border-radius:16px;padding:12px 14px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
-.svc:hover{border-color:#e7b8c4}
+.svc{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;background:#fff;border:1.5px solid #dfe9ec;border-radius:16px;padding:12px 14px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.svc:hover{border-color:#b8dee7}
 .svc em{font-style:normal;font-weight:600;white-space:nowrap}
-.svc small{grid-column:1/-1;color:#7a6a80;font-size:13px}
+.svc small{grid-column:1/-1;color:#6a7c80;font-size:13px}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.day{flex:none;scroll-snap-align:start;width:62px;min-height:62px;border-radius:14px;border:1.5px solid #ecdfe9;background:#fff;font:inherit;color:inherit;cursor:pointer;display:grid;place-items:center;line-height:1.15;padding:6px 0}
-.day small{font-size:12px;color:#7a6a80}
+.day{flex:none;scroll-snap-align:start;width:62px;min-height:62px;border-radius:14px;border:1.5px solid #dfe9ec;background:#fff;font:inherit;color:inherit;cursor:pointer;display:grid;place-items:center;line-height:1.15;padding:6px 0}
+.day small{font-size:12px;color:#6a7c80}
 .day.on{background:var(--plum);border-color:var(--plum);color:#fff}
-.day.on small{color:#e8d6ec}
+.day.on small{color:#d6e8ec}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.slot{min-height:44px;border-radius:12px;border:1.5px solid #ecdfe9;background:#fff;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d1422;cursor:pointer}
-.slot:disabled{color:#c4b7c6;background:#faf6f9;text-decoration:line-through;cursor:default}
-.slot.on{background:var(--coral);border-color:var(--coral);color:#fff}
-.back{background:none;border:0;color:#7a6a80;font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 0;cursor:pointer;min-height:44px}
+.slot{min-height:44px;border-radius:12px;border:1.5px solid #dfe9ec;background:#fff;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12262b;cursor:pointer}
+.slot:disabled{color:#b7c3c6;background:#f6f9fa;text-decoration:line-through;cursor:default}
+.slot.on{background:var(--coral);border-color:var(--coralText);color:#2b1a06}
+.back{background:none;border:0;color:#6a7c80;font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 0;cursor:pointer;min-height:44px}
 label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
-input{width:100%;font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid #e2d3df;color:#1d1422;background:#fff}
-.sum{background:#fbf3f6;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:6px}
-.cta{width:100%;margin-top:16px;min-height:48px;border:0;border-radius:999px;background:var(--coral);color:#fff;font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
-.cta:disabled{background:#f3c2ba;cursor:default}
+input{width:100%;font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid #d3dfe2;color:#12262b;background:#fff}
+.sum{background:#f3f9fb;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:6px}
+.cta{width:100%;margin-top:16px;min-height:48px;border:0;border-radius:999px;background:var(--coral);color:#2b1a06;font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.cta:disabled{background:#f3d6ba;cursor:default}
 .ok{text-align:center;padding-top:20px}
 .ok .tick{width:64px;height:64px;border-radius:50%;background:#e6f6ec;display:grid;place-items:center;margin:0 auto 14px}
 .ok .tick svg{width:32px;height:32px;stroke:#1f8a4c;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sms{margin-top:18px;text-align:left;background:#eef0f4;border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:14px}
-.sms small{display:block;color:#7a6a80;font-size:12px;margin-bottom:4px}
+.sms small{display:block;color:#6a7c80;font-size:12px;margin-bottom:4px}
 .route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;position:relative}
 .route::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:2px;background:var(--line)}
 .stop{position:relative}
-.dot{width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;margin-bottom:14px;position:relative}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--coral);color:#2b1a06;display:grid;place-items:center;margin-bottom:14px;position:relative}
 .dot svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .stop p{color:var(--soft);margin-top:6px}
 .prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px);align-items:start}
-.tag{display:inline-block;background:var(--coral);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.tag{display:inline-block;background:var(--coral);color:#2b1a06;font-weight:600;font-size:14px;border-radius:999px;padding:4px 14px;margin-bottom:14px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -103,7 +103,7 @@ td.n s{color:var(--soft)}
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
 .cards{display:grid;gap:12px}
 .cc{background:var(--plum2);border-radius:18px;padding:16px 18px}
-.cc small{display:block;color:#d8c6dd;font-size:13px}
+.cc small{display:block;color:#c6d8dd;font-size:13px}
 .cc b{font-size:18px;overflow-wrap:anywhere}
 footer{font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -121,7 +121,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px
   <div class="wrap">
     <div class="top">
       <div class="brand">Online-Terminbuchung für Salons in Düsseldorf</div>
-      <a class="logo" href="#" aria-label="buchbar, zum Seitenanfang"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffffff"/><path d="M15 31 L49 15 L33 49 L30 34 Z" fill="#ff6b57"/></svg><span>buch<em>bar</em></span></a>
+      <a class="logo" href="#" aria-label="Planura, zum Seitenanfang"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffffff"/><path d="M15 31 L49 15 L33 49 L30 34 Z" fill="#e9a35b"/></svg><span>Plan<em>ura</em></span></a>
     </div>
     <div class="hero">
       <div>
@@ -215,8 +215,8 @@ footer .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px
 
 <footer class="band">
   <div class="wrap">
-    <div id="impressum"><b>Impressum</b><p style="margin-top:6px">Angaben gemäß § 5 DDG<br>buchbar<br>Oliver Schledewitz<br>Markenstraße 35<br>40227 Düsseldorf<br>Telefon: 0155 61180548<br>E-Mail: kontakt@buchbar-duesseldorf.de</p></div>
-    <div><b>Datenschutz</b><p style="margin-top:6px">Diese Seite setzt keine Cookies, lädt keine Inhalte von Dritten und speichert keine Eingaben. Die Demo läuft nur in Ihrem Browser. Die Seite wird bei Netlify (Netlify, Inc., USA) gehostet. Beim Aufruf verarbeitet Netlify technisch notwendige Daten wie Ihre IP-Adresse, um die Seite auszuliefern (Art. 6 Abs. 1 lit. f DSGVO).</p></div>
+    <div id="impressum"><b>Impressum</b><p style="margin-top:6px">Angaben gemäß § 5 DDG<br>Planura<br>Oliver Schledewitz<br>Markenstraße 35<br>40227 Düsseldorf<br>Telefon: 0155 61180548<br>E-Mail: kontakt@buchbar-duesseldorf.de</p></div>
+    <div><b>Datenschutz</b><p style="margin-top:6px">Diese Seite setzt keine Cookies, lädt keine Inhalte von Dritten und speichert keine Eingaben. Die Demo läuft nur in Ihrem Browser. Die Seite wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, um die Seite auszuliefern (Art. 6 Abs. 1 lit. f DSGVO).</p></div>
   </div>
 </footer>
 
@@ -286,9 +286,9 @@ footer .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px
     } else {
       const s = SERVICES[st.svc], prev = new Date(st.day); prev.setDate(prev.getDate()-1);
       app.innerHTML = `<div class="ok"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
-        <h4>Ihr Termin ist gebucht</h4><p style="color:#7a6a80;font-size:14px">${esc(s.n)}<br>${fmtLong(st.day)}, ${st.slot} Uhr</p>
+        <h4>Ihr Termin ist gebucht</h4><p style="color:#6a7c80;font-size:14px">${esc(s.n)}<br>${fmtLong(st.day)}, ${st.slot} Uhr</p>
         <div class="sms"><small>SMS am ${fmtLong(prev)}, 18:00</small>Hallo ${esc(st.name.split(" ")[0]||"")}, kleine Erinnerung: morgen um ${st.slot} Uhr bei Salon Lina. Absagen? Einfach hier antworten.</div>
-        <button class="cta" data-reset style="background:#2a1633">Demo neu starten</button></div>`;
+        <button class="cta" data-reset style="background:#0b2f38">Demo neu starten</button></div>`;
     }
   };
 

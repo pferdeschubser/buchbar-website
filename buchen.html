@@ -12,7 +12,7 @@
    COLOUR white ground, plum header band, coral for every action, blush for chosen items
    TYPE system sans in two weights
    LAYOUT one column up to 640px; summary strip above the current step; phone first */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141017);--ink:light-dark(#1d1422,#f3edf5);--soft:light-dark(#6b5d72,#b9aebf);--line:light-dark(#ecdfe9,#3a2c40);--blush:light-dark(#fbe4ea,#2a1c2f);--card:light-dark(#ffffff,#1c1520);--plum:#2a1633;--coral:#ff6b57;--coralDark:#e0523f;--err:light-dark(#b42318,#ff8a7a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1e);--ink:light-dark(#12262b,#edf3f5);--soft:light-dark(#5d6e72,#aebcbf);--line:light-dark(#dfe9ec,#2c3c40);--blush:light-dark(#e4f6fb,#1c2b2f);--card:light-dark(#ffffff,#151e20);--plum:#0b2f38;--coral:#e9a35b;--coralText:light-dark(#9a5d1a,#eab070);--coralDark:#c9802f;--err:light-dark(#b42318,#ff8a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -21,8 +21,8 @@ h1{font-size:clamp(26px,6vw,34px)}
 h2{font-size:20px;margin-bottom:14px}
 p{margin:0}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{background:var(--plum);color:#f6eef8;padding:22px 0 20px}
-header .meta{color:#d8c6dd;font-size:14px;margin-top:6px}
+header{background:var(--plum);color:#eef6f8;padding:22px 0 20px}
+header .meta{color:#c6d8dd;font-size:14px;margin-top:6px}
 header .ann{margin-top:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:14px}
 main{padding:18px 0 40px}
 .steps{display:flex;gap:6px;margin-bottom:16px}
@@ -34,7 +34,7 @@ main{padding:18px 0 40px}
 .cat{font-size:14px;font-weight:600;color:var(--soft);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
 .cat i{width:10px;height:10px;border-radius:50%}
 .opt{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:var(--card);color:inherit;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;font:inherit;cursor:pointer;min-height:48px}
-.opt:hover{border-color:#e7b8c4}
+.opt:hover{border-color:#b8dee7}
 .opt b{font-weight:600}
 .opt em{font-style:normal;font-weight:600;white-space:nowrap}
 .opt small{grid-column:1/-1;color:var(--soft);font-size:14px}
@@ -43,18 +43,18 @@ main{padding:18px 0 40px}
 .day small{font-size:12px;color:var(--soft)}
 .day:disabled{opacity:.4;cursor:default}
 .day.on{background:var(--plum);border-color:var(--plum);color:#fff}
-.day.on small{color:#e8d6ec}
+.day.on small{color:#d6e8ec}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
 .slot{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums}
-.slot:hover{border-color:var(--coral)}
+.slot:hover{border-color:var(--coralText)}
 .note{color:var(--soft);font-size:14px;margin-top:12px}
 label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
 label span{font-weight:400;color:var(--soft)}
 input[type=text],input[type=tel],input[type=email]{width:100%;font-family:inherit;font-size:16px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
-input[aria-invalid=true]{border-color:#c0392b;background:light-dark(#fff4f2,#2a1714)}
+input[aria-invalid=true]{border-color:#c0392b;background:light-dark(#fff8f2,#2e2112)}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin-top:16px}
-.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--coral);flex:none}
-.cta{width:100%;margin-top:20px;min-height:52px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--coralText);flex:none}
+.cta{width:100%;margin-top:20px;min-height:52px;border:0;border-radius:999px;background:var(--coral);color:#2b1a06;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
 .cta:disabled{opacity:.55;cursor:default}
 .cta.ghost{background:transparent;color:var(--coralDark);border:2px solid var(--coral)}
 .err{color:var(--err);font-size:15px;margin-top:12px}
@@ -70,7 +70,7 @@ input[aria-invalid=true]{border-color:#c0392b;background:light-dark(#fff4f2,#2a1
 .skel{height:56px;border-radius:16px;background:var(--line);margin-bottom:10px;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffb4a8;outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd3a8;outline-offset:2px}
 footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--soft)}
 footer a{color:inherit}
 </style>
@@ -93,7 +93,7 @@ footer a{color:inherit}
   </div>
 </main>
 <footer>
-  <div class="wrap">Online-Buchung über <a href="https://buchbar-duesseldorf.de">buchbar</a> · <a href="https://buchbar-duesseldorf.de/#kontakt">Impressum und Datenschutz</a></div>
+  <div class="wrap">Online-Buchung über <a href="https://buchbar-duesseldorf.de">Planura</a> · <a href="https://buchbar-duesseldorf.de/#kontakt">Impressum und Datenschutz</a></div>
 </footer>
 
 <script>
@@ -180,7 +180,7 @@ footer a{color:inherit}
           <label class="check"><input id="rm" type="checkbox" ${(st.draft ? st.draft.remember : saved.name) ? "checked" : ""}>Angaben auf diesem Gerät merken</label>
           ${st.error ? errorBox(st.error) : ""}
           <button class="cta" id="go" type="submit" ${st.busy ? "disabled" : ""}>${st.busy ? "Wird gebucht …" : "Termin verbindlich buchen"}</button>
-          <p class="small">Ihre Angaben gehen an ${esc(D.salon.name)}, damit der Salon Ihren Termin verwalten und Sie bei Fragen erreichen kann. Technisch umgesetzt von buchbar im Auftrag des Salons. „Angaben merken“ speichert Name und Kontakt nur in diesem Browser.</p>
+          <p class="small">Ihre Angaben gehen an ${esc(D.salon.name)}, damit der Salon Ihren Termin verwalten und Sie bei Fragen erreichen kann. Technisch umgesetzt von Planura im Auftrag des Salons. „Angaben merken“ speichert Name und Kontakt nur in diesem Browser.</p>
         </form>`;
     } else if (st.step === 4) {
       const r = st.result;
@@ -197,7 +197,7 @@ footer a{color:inherit}
         <p class="small">Absagen oder verschieben? Bitte rufen Sie im Salon an${D.salon.phone ? ": " + esc(D.salon.phone) : ""}.</p></div>`;
       const end = new Date(Date.parse(r.start) + st.service.duration_min * 60000);
       const f = (d) => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//buchbar//DE", "BEGIN:VEVENT",
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Planura//DE", "BEGIN:VEVENT",
         "UID:" + (r.manageToken || Date.now()) + "@buchbar-duesseldorf.de", "DTSTAMP:" + f(Date.now()),
         "DTSTART:" + f(r.start), "DTEND:" + f(end), "SUMMARY:" + st.service.name + " – " + D.salon.name,
         "LOCATION:" + [D.salon.street, D.salon.city].filter(Boolean).join(", "), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
