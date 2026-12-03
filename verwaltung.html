@@ -80,7 +80,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .times{position:sticky;left:0;z-index:4;background:var(--bg)}
 .times div{height:var(--hour);font-size:12px;color:var(--soft);text-align:right;padding-right:8px;transform:translateY(-8px);font-variant-numeric:tabular-nums}
 .col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--off) 0 6px,transparent 6px 12px)}
-.col .lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hour)),repeating-linear-gradient(to bottom,var(--line2) 0 1px,transparent 1px calc(var(--hour)/2));pointer-events:none}
+.col .lines{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(to bottom,light-dark(#ddd2da,#3a2f40) 0 1px,transparent 1px var(--hour)),repeating-linear-gradient(to bottom,light-dark(#eee7ec,#2a2130) 0 1px,transparent 1px calc(var(--hour)/2));pointer-events:none}
 .work{position:absolute;left:0;right:0;background:var(--bg)}
 .abs[data-abs]{cursor:pointer}
 .abs[data-abs]:hover{filter:brightness(.97);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -294,10 +294,15 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ap.booked{cursor:grab}
 .ap.ns{opacity:.6;background-image:repeating-linear-gradient(135deg,rgba(180,35,24,.10) 0 5px,transparent 5px 10px)!important}
 .ap.ns b{text-decoration:line-through}
-.ap .rs{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize}
+.ap .rs{position:absolute;left:0;right:0;bottom:0;height:min(8px,28%);cursor:ns-resize;z-index:1}
+.ap .rs.top{top:0;bottom:auto}
+.ap .rs.top::after{top:2px;bottom:auto}
+.buf.pre .rs{top:0;bottom:auto}
+.buf.pre .rs::after{top:2px;bottom:auto}
 .ap .rs::after{content:"";position:absolute;left:50%;bottom:2px;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:rgba(29,20,34,.25);opacity:0;transition:opacity .15s}
 .ap:hover .rs::after{opacity:1}
 .buf.dragging{z-index:6;transition:none}
+.ap.dragging.clash{box-shadow:inset 0 0 0 2px #c0392b}
 .ap.dragging{z-index:6;cursor:grabbing;box-shadow:0 14px 30px -10px rgba(42,22,51,.45);opacity:.95;transition:none}
 #grid.dragmode{cursor:grabbing;user-select:none}
 #grid.dragmode .hov{display:none}
@@ -351,6 +356,16 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 /* Seiten */
 .page{overflow:auto;padding:24px 28px 48px;min-height:0}
 .pin{max-width:1040px;margin:0 auto;animation:fadein .2s ease-out}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.setgrid .sec{padding:18px;margin:0}
+.setgrid h3{margin:0 0 6px;font-size:16px}
+.oht{width:100%;border-collapse:collapse;font-size:14px}
+.oht th{font-size:12px;color:var(--soft);font-weight:600;text-align:left;padding:4px}
+.oht td{padding:4px}
+.oht input[type=checkbox]{width:18px;height:18px;accent-color:var(--coral)}
+.oht .ohF,.oht .ohT{width:76px;padding:7px 8px;font-variant-numeric:tabular-nums}
+.oht input:disabled{opacity:.45}
+.setfoot{position:sticky;bottom:0;padding:14px 0;display:flex;justify-content:flex-end;background:linear-gradient(transparent,var(--bg) 35%)}
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .phead h2{margin:0;font-size:24px}
 .phead p{margin:4px 0 0;color:var(--soft);font-size:14px}
@@ -498,6 +513,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <button data-page="team" data-tip="Mitarbeiter|Team, Farben, Kategorien" aria-label="Mitarbeiter"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
     <button data-page="schichtplan" data-tip="Schichtplan|Arbeitszeiten pro Woche" aria-label="Schichtplan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button>
     <button data-page="leistungen" data-tip="Dienstleistungen|Leistungen, Preise, Dauer" aria-label="Dienstleistungen"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></button>
+    <button data-page="einstellungen" data-tip="Einstellungen|Salon, Öffnungszeiten, Buchungsregeln" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="soon" data-tip="Ressourcen|kommt bald" aria-label="Ressourcen, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></button>
   </nav>
   <div class="top">
@@ -610,7 +626,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (!members.length) throw new Error("no_salon");
     const sid = members[0].salon_id;
     const [salons, staff, services, cats, hours, shifts] = await Promise.all([
-      rest(`salons?select=id,name,timezone,phone&id=eq.${sid}`),
+      rest(`salons?select=*&id=eq.${sid}`),
       rest(`staff?select=id,name,color,sort,active&salon_id=eq.${sid}&deleted_at=is.null&order=sort,name`).catch(() => rest(`staff?select=id,name,color,sort,active&salon_id=eq.${sid}&order=sort,name`)),
       rest(`services?select=id,name,description,category_id,duration_min,price_cents,price_is_from,prep_min,post_min,online_bookable,active,sort&salon_id=eq.${sid}&order=sort,name`),
       rest(`categories?select=id,name,color,sort&salon_id=eq.${sid}&order=sort,name`),
@@ -663,7 +679,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const staff = S.staffId ? S.staff.filter((s) => s.id === S.staffId) : S.staff;
     if (S.view === "day") return staff.map((s) => ({date: S.date, staff: [s], head: `<span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}`}));
     const today = dateOf(Date.now());
-    return Array.from({length: 7}, (_, i) => { const d = addDays(from, i);
+    const hid = (S.salon && S.salon.hidden_weekdays) || [];
+    return Array.from({length: 7}, (_, i) => addDays(from, i)).filter((d) => !hid.includes(weekday(d))).map((d) => {
       const cl = closureOn(d);
       return {date: d, staff, today: d === today, head: label(d, {weekday: "short", day: "numeric", month: "numeric"}) + (cl ? `<span class="hol">${esc(closedName(cl))}</span>` : "")}; });
   }
@@ -753,10 +770,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const lw = `data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}" data-g="${it.g}"`;
         const bufCol = (stf[a.staff_id] || {}).color || "#6b5d72";
         const bufLbl = () => "";
-        if (it.ss > it.s) inner += `<div class="buf pre" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}" >${bufLbl(it.ss - it.s, "Vorbereitung")}</div>`;
-        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}">${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</div>`;
+        if (it.ss > it.s) inner += `<div class="buf pre" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}" >${a.status === "booked" ? '<span class="rs top" aria-hidden="true"></span>' : ""}</div>`;
+        const hVis = Math.max((it.se - it.ss) * px, 16);
+        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.ss) + hVis}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}">${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</div>`;
         const cust = a.customer_id ? (S.customers[a.customer_id]?.name || "Kunde") : "";
-        const h = Math.max((it.se - it.ss) * px, 18), col = st.color || "#6b5d72";
+        const h = hVis, col = st.color || "#6b5d72";
         const preM = Math.round(it.ss - it.s), postM = Math.round(it.e - it.se);
         const tm = `${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}`, bufTxt = preM || postM ? `<small class="bt">${preM ? `+${preM} vorher` : ""}${preM && postM ? " · " : ""}${postM ? `+${postM} nachher` : ""}</small>` : "";
         // je nach Höhe: eine Zeile (Kunde · Leistung), zwei Zeilen oder drei Zeilen
@@ -766,7 +784,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           : h < 54 ? `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b>`
           : `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b><span class="one">${esc(cust || "Ohne Kunde")}</span>`;
         inner += `<button data-stf="${a.staff_id}" class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${E.open && a.id === E.editId ? " editing" : ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
-          ${txt}${a.status === "booked" && !postM ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
+          ${a.status === "booked" && !preM ? '<span class="rs top" aria-hidden="true"></span>' : ""}${txt}${a.status === "booked" && !postM ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
       html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" data-gut="${c.staff.length > 1 ? GUT : 0}" style="height:${H}px">${inner}</div>`;
     }
@@ -1429,7 +1447,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   }
 
   // ---------- Seiten: Dienstleistungen, Mitarbeiter, Schichtplan ----------
-  const PAGES = ["kalender", "kunden", "leistungen", "team", "schichtplan"];
+  const PAGES = ["kalender", "kunden", "leistungen", "team", "schichtplan", "einstellungen"];
   S.page = "kalender";
   const canEdit = () => ["owner", "admin"].includes(S.role);
   const bySort = (a, b) => (a.sort || 0) - (b.sort || 0) || a.name.localeCompare(b.name, "de");
@@ -1468,9 +1486,71 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       try { await loadMaster(); } catch (e) { if (e.message !== "not_logged_in") el.innerHTML = `<div class="pin"><p class="empty">Konnte nicht geladen werden. Bitte Seite neu laden.</p></div>`; return; } }
     const keep = el.scrollTop;
     const focusQ = document.activeElement && document.activeElement.id === "cq", caret = focusQ ? document.activeElement.selectionStart : 0;
-    el.innerHTML = `<div class="pin">${{kunden: pageCustomers, leistungen: pageServices, team: pageTeam, schichtplan: pageShifts}[S.page]()}</div>`;
+    el.innerHTML = `<div class="pin">${{kunden: pageCustomers, leistungen: pageServices, team: pageTeam, schichtplan: pageShifts, einstellungen: pageSettings}[S.page]()}</div>`;
     el.scrollTop = keep;
     if (focusQ && $("cq")) { $("cq").focus(); $("cq").setSelectionRange(caret, caret); }
+  }
+  // ----- Einstellungen -----
+  function pageSettings() {
+    const sl = S.salon, ed = canEdit(), dis = ed ? "" : " disabled", hid = sl.hidden_weekdays || [];
+    const v = (k) => esc(sl[k] == null ? "" : sl[k]);
+    const day = (d) => { const hs = S.hours.filter((h) => h.weekday === d); return hs.length ? {on: true, from: hm(hs.map((h) => h.opens).sort()[0]), to: hm(hs.map((h) => h.closes).sort().at(-1))} : {on: false, from: "09:00", to: "18:00"}; };
+    const f = (id, label, val, extra = "") => `<label class="flab" for="${id}">${label}</label><input id="${id}" value="${val}"${extra}${dis}>`;
+    return `<div class="phead"><div><h2>Einstellungen</h2><p>Salon-Daten, Öffnungszeiten und Regeln für die Online-Buchung.</p></div></div>${roNote()}
+      <div class="setgrid">
+      <section class="sec"><h3>Salon</h3>
+        ${f("sName", "Name", v("name"))}
+        <div class="grid2"><div>${f("sStreet", "Straße und Hausnummer", v("street"))}</div><div>${f("sCity", "PLZ und Ort", v("city"))}</div></div>
+        <div class="grid2"><div>${f("sPhone", "Telefon", v("phone"), ' inputmode="tel"')}</div><div>${f("sEmail", "E-Mail des Salons", v("email"), ' type="email"')}</div></div>
+        ${f("sNotify", 'E-Mail für neue Online-Buchungen <span>(leer = E-Mail des Salons)</span>', v("notify_email"), ' type="email"')}
+        ${f("sReview", 'Link zur Google-Bewertung <span>(für die Bitte um eine Bewertung)</span>', v("google_review_url"), ' type="url" placeholder="https://g.page/r/…"')}
+      </section>
+      <section class="sec"><h3>Online-Buchung</h3>
+        <div class="grid2"><div><label class="flab" for="sLead">Frühestens buchbar</label><div class="unit"><input id="sLead" type="number" min="0" max="168" inputmode="numeric" value="${Math.round((sl.min_lead_minutes ?? 120) / 60)}"${dis}><span>Std. vorher</span></div></div>
+          <div><label class="flab" for="sAhead">Höchstens im Voraus</label><div class="unit"><input id="sAhead" type="number" min="1" max="366" inputmode="numeric" value="${sl.max_days_ahead ?? 56}"${dis}><span>Tage</span></div></div></div>
+        <label class="flab" for="sCancel">Kunden können absagen bis</label><div class="unit"><input id="sCancel" type="number" min="0" max="168" inputmode="numeric" value="${Math.round((sl.cancel_until_minutes ?? 1440) / 60)}"${dis}><span>Std. vorher</span></div>
+        <p class="hint">Feiertage: Nordrhein-Westfalen, werden automatisch eingetragen.</p>
+      </section>
+      <section class="sec"><h3>Öffnungszeiten und Kalender</h3>
+        <table class="oht"><thead><tr><th></th><th>Geöffnet</th><th>von</th><th>bis</th><th>Im Kalender</th></tr></thead><tbody>
+        ${[1, 2, 3, 4, 5, 6, 7].map((d) => { const x = day(d); return `<tr data-d="${d}"><td><b>${DAYS_LONG[d - 1]}</b></td>
+          <td><input type="checkbox" class="ohOn" ${x.on ? "checked" : ""}${dis} aria-label="${DAYS_LONG[d - 1]} geöffnet"></td>
+          <td><input class="ohF" value="${x.from}" inputmode="numeric"${dis || (x.on ? "" : " disabled")} aria-label="${DAYS_LONG[d - 1]} von"></td>
+          <td><input class="ohT" value="${x.to}" inputmode="numeric"${dis || (x.on ? "" : " disabled")} aria-label="${DAYS_LONG[d - 1]} bis"></td>
+          <td><input type="checkbox" class="ohShow" ${hid.includes(d) ? "" : "checked"}${dis} aria-label="${DAYS_LONG[d - 1]} im Kalender anzeigen"></td></tr>`; }).join("")}
+        </tbody></table>
+        <p class="hint">„Im Kalender“ ausschalten blendet den Tag in der Wochenansicht aus (z. B. Sonntag), dann werden die anderen Tage breiter.</p>
+      </section>
+      </div>
+      ${ed ? `<div class="setfoot"><button class="btn primary" id="setSave">Speichern</button></div>` : ""}`;
+  }
+  $("page").addEventListener("click", (e) => { if (e.target.id === "setSave") saveSettings(); });
+  $("page").addEventListener("change", (e) => { if (e.target.classList.contains("ohOn")) { const tr = e.target.closest("tr"); tr.querySelectorAll(".ohF,.ohT").forEach((i) => (i.disabled = !e.target.checked)); } });
+  async function saveSettings() {
+    const val = (id) => $(id).value.trim(), num = (id, lo, hi) => { const n = parseInt($(id).value, 10); return isNaN(n) ? null : Math.min(hi, Math.max(lo, n)); };
+    const tm = (t) => { const m = String(t).trim().replace(".", ":").match(/^(\d{1,2})(?::(\d{2}))?$/); if (!m || +m[1] > 24 || +(m[2] || 0) > 59) return null; return String(m[1]).padStart(2, "0") + ":" + (m[2] || "00"); };
+    if (!val("sName")) { $("sName").focus(); return toast("Bitte einen Namen eintragen."); }
+    const hours = [], hidden = [];
+    for (const tr of document.querySelectorAll(".oht tr[data-d]")) {
+      const d = +tr.dataset.d;
+      if (!tr.querySelector(".ohShow").checked) hidden.push(d);
+      if (!tr.querySelector(".ohOn").checked) continue;
+      const a = tm(tr.querySelector(".ohF").value), b = tm(tr.querySelector(".ohT").value);
+      if (!a || !b || a >= b) { tr.querySelector(".ohF").focus(); return toast(`${DAYS_LONG[d - 1]}: Bitte Uhrzeiten wie 09:00 und 18:00 eintragen.`); }
+      hours.push({weekday: d, opens: a, closes: b});
+    }
+    if (hidden.length === 7) return toast("Mindestens ein Tag muss im Kalender sichtbar bleiben.");
+    const body = {name: val("sName"), street: val("sStreet") || null, city: val("sCity") || null, phone: val("sPhone") || null, email: val("sEmail") || null,
+      notify_email: val("sNotify") || null, google_review_url: val("sReview") || null, hidden_weekdays: hidden,
+      min_lead_minutes: (num("sLead", 0, 168) ?? 2) * 60, max_days_ahead: num("sAhead", 1, 366) ?? 56, cancel_until_minutes: (num("sCancel", 0, 168) ?? 24) * 60};
+    const btn = $("setSave"); btn.disabled = true;
+    try {
+      await rest(`salons?id=eq.${S.salon.id}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify(body)});
+      await rest("rpc/set_opening_hours", {method: "POST", body: JSON.stringify({p_salon_id: S.salon.id, p_hours: hours})});
+      await reloadAll(); renderPage(); toast("Einstellungen gespeichert");
+    } catch (ex) {
+      if (ex.message !== "not_logged_in") toast(/column|function|schema/i.test(ex.message) ? "Bitte zuerst das neue SQL-Update in Supabase ausführen." : "Speichern hat nicht geklappt.");
+    } finally { if ($("setSave")) $("setSave").disabled = false; }
   }
   const roNote = () => canEdit() ? "" : `<div class="ro">Nur Inhaber und Admins können hier etwas ändern.</div>`;
 
@@ -2051,7 +2131,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const a = S.apps.find((x) => x.id === el.dataset.id); if (!a || a.status !== "booked") return;
     const dayStart = zoned(dateOf(Date.parse(a.starts_at)), "00:00");
     const bufs = [...document.querySelectorAll(`.buf[data-for="${a.id}"]`)];
-    Object.assign(D, {a, el, pre: bufs.find((b) => b.classList.contains("pre")), post: bufs.find((b) => !b.classList.contains("pre")), mode: e.target.closest(".rs") ? "resize" : "move", x0: e.clientX, y0: e.clientY, top0: parseFloat(el.style.top), h0: parseFloat(el.style.height),
+    Object.assign(D, {a, el, pre: bufs.find((b) => b.classList.contains("pre")), post: bufs.find((b) => !b.classList.contains("pre")), mode: e.target.closest(".rs") ? (e.target.closest(".rs").classList.contains("top") ? "top" : "resize") : "move", x0: e.clientX, y0: e.clientY, top0: parseFloat(el.style.top), h0: parseFloat(el.style.height),
       ss0: (Date.parse(a.starts_at) - dayStart) / 60000, dur0: Math.round((Date.parse(a.ends_at) - Date.parse(a.starts_at)) / 60000), moved: false,
       date: dateOf(Date.parse(a.starts_at)), staff: a.staff_id});
     D.start = D.ss0; D.dur = D.dur0;
@@ -2073,19 +2153,49 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       D.start = Math.min(maxStart, Math.max(S.w0, D.ss0 + k * 5));
       D.el.style.top = (D.start - S.w0) * S.px + "px";
       D.date = col.dataset.date; D.staff = col.dataset.staff || D.a.staff_id;
+    } else if (D.mode === "top") {
+      D.start = Math.min(D.ss0 + D.dur0 - 10, Math.max(S.w0, D.ss0 + k * 5));
+      D.dur = D.ss0 + D.dur0 - D.start;
     } else {
-      D.dur = Math.max(5, D.dur0 + k * 5);
-      D.el.style.height = Math.max(D.dur * S.px, 18) + "px";
+      D.dur = Math.max(10, D.dur0 + k * 5);
     }
+    // an Nachbartermine heranrasten statt hineinzurutschen
+    const f = fitFree(D);
+    if (f) { D.start = f.start; D.dur = f.dur; D.blocked = false; } else D.blocked = D.mode === "move";
+    D.el.classList.toggle("clash", !!D.blocked);
+    D.el.style.top = (D.start - S.w0) * S.px + "px";
+    D.el.style.height = Math.max(D.dur * S.px, 16) + "px";
     // Vor- und Nachbereitung kleben am Termin
     const top = parseFloat(D.el.style.top);
     if (D.pre) D.pre.style.top = top - parseFloat(D.pre.style.height) + "px";
-    if (D.post) D.post.style.top = top + D.dur * S.px + "px";
+    if (D.post) D.post.style.top = top + Math.max(D.dur * S.px, 16) + "px";
     const t = D.el.querySelector(".t"); if (t) t.textContent = `${fmtMin(D.start)}–${fmtMin(D.start + D.dur)}`;
     // Autoscroll am Rand
     const g = $("grid").getBoundingClientRect();
     if (e.clientY > g.bottom - 30) $("grid").scrollTop += 12; else if (e.clientY < g.top + 50) $("grid").scrollTop -= 12;
   });
+  // Belegte Zeiten des Mitarbeiters an dem Tag (in Minuten ab Mitternacht), ohne den gezogenen Termin
+  function fitFree(d) {
+    const a = d.a, day0 = zoned(d.date, "00:00"), m = (iso) => (Date.parse(iso) - day0) / 60000;
+    const prep = (Date.parse(a.starts_at) - Date.parse(a.block_start)) / 60000, post = (Date.parse(a.block_end) - Date.parse(a.ends_at)) / 60000;
+    const busy = S.apps.filter((x) => x.id !== a.id && x.staff_id === d.staff && x.status !== "cancelled")
+      .map((x) => [m(x.block_start), m(x.block_end)]).filter(([s, e]) => e > -1440 && s < 2880);
+    const free = (st, du) => busy.every(([s, e]) => st + du + post <= s || st - prep >= e);
+    if (free(d.start, d.dur)) return {start: d.start, dur: d.dur};
+    if (d.mode === "move") {
+      const cands = busy.flatMap(([s, e]) => [e + prep, s - d.dur - post]).filter((c) => c >= S.w0 && free(c, d.dur));
+      cands.sort((p, q) => Math.abs(p - d.start) - Math.abs(q - d.start));
+      return cands.length && Math.abs(cands[0] - d.start) <= 90 ? {start: cands[0], dur: d.dur} : null;
+    }
+    if (d.mode === "resize") {
+      const next = Math.min(...busy.filter(([s]) => s >= d.start).map(([s]) => s));
+      const dur = Math.floor((next - post - d.start) / 5) * 5;
+      return dur >= 5 ? {start: d.start, dur: Math.min(dur, d.dur)} : null;
+    }
+    const end = d.start + d.dur, prev = Math.max(...busy.filter(([, e]) => e <= end).map(([, e]) => e));
+    const st = Math.ceil((prev + prep) / 5) * 5;
+    return end - st >= 5 ? {start: Math.max(st, d.start), dur: end - Math.max(st, d.start)} : null;
+  }
   async function moveTo(a, staffId, startMs, dur, quiet) {
     const old = {staff_id: a.staff_id, starts_at: a.starts_at, ends_at: a.ends_at, block_start: a.block_start, block_end: a.block_end};
     const prep = Date.parse(a.starts_at) - Date.parse(a.block_start), post = Date.parse(a.block_end) - Date.parse(a.ends_at);
@@ -2108,6 +2218,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     $("grid").classList.remove("dragmode");
     if (!d.moved) return;
     S.noClick = Date.now();
+    if (d.blocked) { render(); return toast("Dort ist kein Platz – der Termin bleibt, wo er war."); }
     const startMs = zoned(d.date, fmtMin(d.start));
     if (startMs === Date.parse(d.a.starts_at) && d.staff === d.a.staff_id && d.dur === d.dur0) return render();
     moveTo(d.a, d.staff, startMs, d.dur);
