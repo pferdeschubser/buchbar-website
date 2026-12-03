@@ -51,6 +51,7 @@ main{padding:18px 0 40px}
 label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
 label span{font-weight:400;color:var(--soft)}
 input[type=text],input[type=tel],input[type=email]{width:100%;font-family:inherit;font-size:16px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+input[aria-invalid=true]{border-color:#c0392b;background:light-dark(#fff4f2,#2a1714)}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin-top:16px}
 .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--coral);flex:none}
 .cta{width:100%;margin-top:20px;min-height:52px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
@@ -169,12 +170,14 @@ footer a{color:inherit}
     } else if (st.step === 3) {
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch {}
+      if (st.draft) saved = st.draft;
+      const bad = st.badField || "";
       v.innerHTML = `<h2>Fast geschafft</h2>
         <form id="f" novalidate>
-          <label for="nm">Name</label><input id="nm" type="text" autocomplete="name" required value="${esc(saved.name)}">
-          <label for="tl">Handynummer</label><input id="tl" type="tel" autocomplete="tel" inputmode="tel" required value="${esc(saved.phone)}">
+          <label for="nm">Name</label><input id="nm" type="text" autocomplete="name" required value="${esc(saved.name)}"${bad === "nm" ? ' aria-invalid="true"' : ""}>
+          <label for="tl">Handynummer</label><input id="tl" type="tel" autocomplete="tel" inputmode="tel" required value="${esc(saved.phone)}"${bad === "tl" ? ' aria-invalid="true"' : ""}>
           <label for="em">E-Mail <span>(optional, für die Bestätigung)</span></label><input id="em" type="email" autocomplete="email" value="${esc(saved.email)}">
-          <label class="check"><input id="rm" type="checkbox" ${saved.name ? "checked" : ""}>Angaben auf diesem Gerät merken</label>
+          <label class="check"><input id="rm" type="checkbox" ${(st.draft ? st.draft.remember : saved.name) ? "checked" : ""}>Angaben auf diesem Gerät merken</label>
           ${st.error ? errorBox(st.error) : ""}
           <button class="cta" id="go" type="submit" ${st.busy ? "disabled" : ""}>${st.busy ? "Wird gebucht …" : "Termin verbindlich buchen"}</button>
           <p class="small">Ihre Angaben gehen an ${esc(D.salon.name)}, damit der Salon Ihren Termin verwalten und Sie bei Fragen erreichen kann. Technisch umgesetzt von buchbar im Auftrag des Salons. „Angaben merken“ speichert Name und Kontakt nur in diesem Browser.</p>
@@ -254,8 +257,10 @@ footer a{color:inherit}
     e.preventDefault();
     if (st.busy) return;
     const name = $("nm").value.trim(), phone = $("tl").value.trim(), email = $("em").value.trim();
-    if (name.length < 2) { st.error = "Bitte geben Sie Ihren Namen an."; return render(); }
-    if (phone.replace(/\D/g, "").length < 8) { st.error = "Bitte geben Sie eine gültige Handynummer an."; return render(); }
+    st.draft = {name, phone, email, remember: $("rm").checked}; st.badField = "";
+    const fail = (field, msg) => { st.error = msg; st.badField = field; render(); const el = $(field); if (el) { el.focus(); el.select(); } };
+    if (name.length < 2) return fail("nm", "Bitte geben Sie Ihren Namen an.");
+    if (phone.replace(/\D/g, "").length < 8) return fail("tl", "Bitte geben Sie eine gültige Handynummer an.");
     try {
       if ($("rm").checked) localStorage.setItem(STORE, JSON.stringify({name, phone, email}));
       else localStorage.removeItem(STORE);
@@ -264,7 +269,7 @@ footer a{color:inherit}
     try {
       st.result = await api({action: "book", slug: SLUG, serviceId: st.service.id, staffId: st.staff ? st.staff.id : null,
                              start: st.slot.start, name, phone, email});
-      st.busy = false; goStep(4);
+      st.busy = false; st.draft = null; st.badField = ""; goStep(4);
     } catch (err) {
       st.busy = false;
       if (err.code === "slot_taken") { st.slot = null; st.step = 2; await loadDates(); st.error = err.message; render(); }
