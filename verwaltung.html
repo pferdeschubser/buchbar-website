@@ -84,6 +84,8 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .work{position:absolute;left:0;right:0;background:var(--bg)}
 .abs{position:absolute;left:3px;right:3px;border-radius:8px;background:repeating-linear-gradient(135deg,light-dark(#e4dce2,#3a2f3f) 0 6px,light-dark(#efe9ed,#2c2330) 6px 12px);font-size:12px;color:var(--soft);padding:4px 6px;overflow:hidden}
 .ap{position:absolute;z-index:2;border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;border:0;border-left:4px solid;text-align:left;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.ap{container-type:inline-size}
+@container (max-width: 54px){.ap > :not(.rs){visibility:hidden}}
 .ap .one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap .one b{display:inline}
 .ap .t b{display:inline;font-weight:650;margin-left:4px}
@@ -184,8 +186,8 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ghost span{font-variant-numeric:tabular-nums;opacity:.8}
 .gbuf{position:absolute;background:repeating-linear-gradient(135deg,rgba(255,107,87,.22) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none;z-index:3;transition:top .18s ease,height .18s ease}
 .col{cursor:default}
-.closed{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(135deg,light-dark(#ece4ea,#2c2330) 0 7px,light-dark(#f6f1f4,#1d1620) 7px 14px);display:flex;justify-content:center;padding-top:14px;pointer-events:none}
-.closed span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:650;color:var(--soft);height:max-content;position:sticky;top:50px}
+.dayoff{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(135deg,light-dark(#ece4ea,#2c2330) 0 7px,light-dark(#f6f1f4,#1d1620) 7px 14px);display:flex;justify-content:center;padding-top:14px;pointer-events:none}
+.dayoff span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:650;color:var(--soft);height:max-content;position:sticky;top:50px}
 .gh .hol{display:block;font-size:11px;font-weight:600;color:var(--coralDark)}
 .btn:disabled{background:light-dark(#e9e2e7,#30283a);color:var(--soft);opacity:1;cursor:not-allowed}
 .miss{margin:0 0 8px;font-size:13px;color:var(--soft);width:100%}
@@ -213,6 +215,9 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .swatches label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .swatches label.on{border-style:solid;border-color:var(--coral)}
 .hov{position:absolute;left:3px;right:3px;border-radius:8px;background:rgba(255,107,87,.08);border:1.5px solid rgba(255,107,87,.4);display:flex;align-items:center;gap:7px;padding:0 6px;pointer-events:none;z-index:1;font-size:12px;font-weight:600;color:var(--coralDark);font-variant-numeric:tabular-nums;transition:top .07s ease-out;overflow:hidden}
+.hov.slim{font-size:10px;gap:3px;padding:0 3px}
+.hov.slim i{width:14px;height:14px}
+.hov.slim i svg{width:9px;height:9px}
 .hov.narrow{font-size:0;gap:0;justify-content:center}
 .hov i{width:18px;height:18px;border-radius:50%;background:var(--coral);display:grid;place-items:center;flex:none;box-shadow:0 2px 6px -2px rgba(224,82,63,.6)}
 .hov i svg{width:11px;height:11px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round}
@@ -260,6 +265,10 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .calpop .days button:hover{background:var(--bg2)}
 .calpop .days button.closed{color:var(--soft);opacity:.55}
 .calpop .days button.today{box-shadow:inset 0 0 0 1.5px var(--coral)}
+.calpop .days button.wk{background:light-dark(#fbe3df,#3a2226)}
+.jump .dd-btn{border:0;background:none;font-weight:650;font-size:16px;padding:0 8px;min-height:40px}
+.jump .dd-btn:hover{background:var(--bg2)}
+.jump.open .dd-btn{box-shadow:none;background:var(--bg2)}
 .calpop .days button.sel{background:var(--coral);color:#fff;font-weight:650}
 .ap.booked{cursor:grab}
 .ap.ns{opacity:.6;background-image:repeating-linear-gradient(135deg,rgba(180,35,24,.10) 0 5px,transparent 5px 10px)!important}
@@ -306,6 +315,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .saved{font-size:12px;color:var(--soft);margin-left:6px;transition:opacity .3s}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-size:14px}
+.fcustom{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.fcustom input{width:56px;text-align:center;font:15px inherit;font-family:inherit;padding:8px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.fcustom .btn{min-height:38px;padding:0 14px;font-size:14px}
 .chips button:hover{border-color:var(--coral);color:var(--coralDark)}
 .lastv{background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;animation:drop .18s ease-out}
 .lastv span{color:var(--soft)}
@@ -428,7 +440,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   .rail{grid-row:3;grid-column:1;flex-direction:row;justify-content:space-around;padding:6px 4px}
   .rail .logo{display:none}
   .top{padding:0 12px}
-  .date{font-size:15px;margin:0 4px}
+  .jump .dd-btn{font-size:15px;padding:0 4px}
   .bar{padding:8px 12px}
   .toast{bottom:76px}
   .rail button{width:40px}
@@ -482,7 +494,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         <button class="icon" id="prevBtn" aria-label="Zurück" data-tip="Zurück|Taste ←"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button class="icon" id="nextBtn" aria-label="Weiter" data-tip="Weiter|Taste →"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
-      <span class="date" id="dateLabel"></span><span class="daysum" id="daySum"></span>
+      <div id="jumpDD" class="jump"></div><span class="daysum" id="daySum"></span>
       <div class="sp"></div>
       <button class="btn" id="newBtn" style="min-height:40px">+ Termin</button>
       <div class="dd right" id="staffDD"></div>
@@ -574,7 +586,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const sid = members[0].salon_id;
     const [salons, staff, services, cats, hours, shifts] = await Promise.all([
       rest(`salons?select=id,name,timezone,phone&id=eq.${sid}`),
-      rest(`staff?select=id,name,color,sort,active&salon_id=eq.${sid}&order=sort,name`),
+      rest(`staff?select=id,name,color,sort,active&salon_id=eq.${sid}&deleted_at=is.null&order=sort,name`).catch(() => rest(`staff?select=id,name,color,sort,active&salon_id=eq.${sid}&order=sort,name`)),
       rest(`services?select=id,name,description,category_id,duration_min,price_cents,price_is_from,prep_min,post_min,online_bookable,active,sort&salon_id=eq.${sid}&order=sort,name`),
       rest(`categories?select=id,name,color,sort&salon_id=eq.${sid}&order=sort,name`),
       rest(`opening_hours?select=weekday,opens,closes&salon_id=eq.${sid}`),
@@ -620,6 +632,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   const closureOn = (d) => (S.closures || []).find((c) => d >= c.starts_on && d <= c.ends_on);
   const closedName = (c) => c ? (c.holiday || (c.reason || "Geschlossen").replace(/^Feiertag: /, "")) : "";
+  const GUT = 46;
   function columns() {
     const [from] = range();
     const staff = S.staffId ? S.staff.filter((s) => s.id === S.staffId) : S.staff;
@@ -644,9 +657,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   function render() {
     const [from, to] = range();
     const clDay = S.view === "day" && closureOn(S.date);
-    $("dateLabel").textContent = S.view === "day"
+    if (!S.jump) S.jump = datePicker($("jumpDD"), {id: "dateLabel", label: "Datum wählen", value: S.date, today: true, text: () => S.jumpText || "",
+      week: () => S.view === "week" ? range() : null, onChange: (v) => { S.date = v; render.scrolled = false; refresh(); }});
+    S.jumpText = S.view === "day"
       ? label(S.date, {weekday: "long", day: "numeric", month: "long", year: "numeric"}) + (clDay ? ` · ${closedName(clDay)}` : "")
       : `${label(from, {day: "numeric", month: "short"})} – ${label(addDays(to, -1), {day: "numeric", month: "short", year: "numeric"})}`;
+    S.jump.set(S.date);
     $("vDay").classList.toggle("on", S.view === "day"); $("vWeek").classList.toggle("on", S.view === "week");
     // Tagesumsatz bzw. Wochenumsatz (gebuchte und erledigte Termine, nicht erschienen zählt nicht)
     const inView = S.apps.filter((a) => a.status !== "no_show" && (!S.staffId || a.staff_id === S.staffId) && dateOf(Date.parse(a.starts_at)) >= from && dateOf(Date.parse(a.starts_at)) < to);
@@ -676,7 +692,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const mine = (staffId) => c.staff.some((s) => s.id === staffId);
       let inner = `<div class="lines"></div>`;
       const cl = closureOn(c.date);
-      if (cl) inner += `<div class="closed"><span>Geschlossen · ${esc(closedName(cl))}</span></div>`;
+      if (cl) inner += `<div class="dayoff"><span>Geschlossen · ${esc(closedName(cl))}</span></div>`;
       // Arbeitszeit (hell), sonst schraffiert
       const work = S.shifts.filter((s) => s.weekday === wd && mine(s.staff_id)).map((s) => [toMin(s.starts), toMin(s.ends)]);
       for (const [a, b] of work) inner += `<div class="work" style="top:${y(a)}px;height:${(b - a) * px}px"></div>`;
@@ -695,7 +711,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       for (const it of lanes(items)) {
         const a = it.a, sv = svc[a.service_id] || {}, ct = cat[sv.category_id] || {}, st = stf[a.staff_id] || {};
         // In Spalten mit mehreren Mitarbeitern rechts einen Streifen frei lassen, damit man dort neue Termine anlegen kann
-        const base = c.staff.length > 1 ? 86 : 100, w = base / it.lanes, left = `calc(${it.lane * w}% + 3px)`, width = `calc(${w}% - 6px)`;
+        // In Spalten mit mehreren Mitarbeitern bleibt rechts ein Streifen frei, dort kann man neue Termine anlegen
+        const gut = c.staff.length > 1 ? GUT : 0, w = 100 / it.lanes;
+        const left = `calc((100% - ${gut}px) * ${(it.lane * w / 100).toFixed(5)} + 3px)`, width = `calc((100% - ${gut}px) * ${(w / 100).toFixed(5)} - 6px)`;
         const lw = `data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}" data-g="${it.g}"`;
         const bufCol = (stf[a.staff_id] || {}).color || "#6b5d72";
         const bufLbl = (min, word) => (min * px >= 13 ? `<span>${word} ${Math.round(min)} Min</span>` : "");
@@ -712,7 +730,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
           ${txt}${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
-      html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" style="height:${H}px">${inner}</div>`;
+      html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" data-gut="${c.staff.length > 1 ? GUT : 0}" style="height:${H}px">${inner}</div>`;
     }
     html += `</div>`;
     S.w0 = w0;
@@ -782,7 +800,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         <div style="margin-top:12px"><span class="lab" style="margin-left:0">Letzte Besuche</span><div class="hist" id="cHist"><div><span>Wird geladen …</span></div></div></div>
       </div>` : `<div class="sec"><span class="lab">Kunde</span><p class="hint" style="margin:0">Termin ohne Kunde.</p></div>`}
       <div class="sec"><span class="lab">Folgetermin anlegen</span>
-        <div class="chips">${[3, 4, 6, 8].map((w) => `<button type="button" data-follow="${w}">in ${w} Wochen</button>`).join("")}</div>
+        <div class="chips">${[1, 2, 3, 4, 6, 8].map((w) => `<button type="button" data-follow="${w}">${w === 1 ? "in 1 Woche" : `in ${w} Wochen`}</button>`).join("")}
+          <span class="fcustom">in <input id="fWeeks" type="number" min="1" max="52" inputmode="numeric" placeholder="5" aria-label="Anzahl Wochen"> Wochen <button type="button" class="btn soft" id="fGo">Los</button></span></div>
         <p class="hint" style="margin:8px 2px 0">Gleiche Leistungen, gleiche Uhrzeit, gleicher Mitarbeiter. Vor dem Speichern noch änderbar.</p></div>
       <div id="pConfirm"></div>`;
     $("pFoot").innerHTML = a.status === "booked" ? `<button class="btn danger" id="cancelBtn">Termin absagen</button>` : "";
@@ -875,21 +894,23 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   function datePicker(host, cfg) {
     const api = {value: cfg.value, month: cfg.value.slice(0, 7)};
     const openDays = new Set(S.hours.map((h) => h.weekday));
-    const btnTxt = () => api.value.slice(0, 4) === dateOf(Date.now()).slice(0, 4) ? label(api.value, {weekday: "short", day: "numeric", month: "short"}) : label(api.value, {weekday: "short", day: "numeric", month: "numeric", year: "2-digit"});
+    const btnTxt = cfg.text || (() => api.value.slice(0, 4) === dateOf(Date.now()).slice(0, 4) ? label(api.value, {weekday: "short", day: "numeric", month: "short"}) : label(api.value, {weekday: "short", day: "numeric", month: "numeric", year: "2-digit"}));
     const drawCal = () => {
       const [y, m] = api.month.split("-").map(Number), first = `${api.month}-01`, startWd = weekday(first);
       const n = new Date(Date.UTC(y, m, 0)).getUTCDate(), today = dateOf(Date.now());
       let cells = "";
       for (let i = 1; i < startWd; i++) cells += "<span></span>";
       for (let d = 1; d <= n; d++) { const ds = `${api.month}-${String(d).padStart(2, "0")}`;
-        cells += `<button type="button" class="day${ds === api.value ? " sel" : ""}${ds === today ? " today" : ""}${(openDays.size && !openDays.has(weekday(ds))) || closureOn(ds) ? " closed" : ""}" data-d="${ds}" ${closureOn(ds) ? `data-tip="${esc(closedName(closureOn(ds)))}"` : ""}>${d}</button>`; }
+        const inWeek = cfg.week && cfg.week() && ds >= cfg.week()[0] && ds < cfg.week()[1];
+        cells += `<button type="button" class="day${ds === api.value ? " sel" : ""}${inWeek && ds !== api.value ? " wk" : ""}${ds === today ? " today" : ""}${(openDays.size && !openDays.has(weekday(ds))) || closureOn(ds) ? " closed" : ""}" data-d="${ds}" ${closureOn(ds) ? `data-tip="${esc(closedName(closureOn(ds)))}"` : ""}>${d}</button>`; }
       host.querySelector(".dd-menu").innerHTML = `<div class="mh"><button type="button" data-mv="-1" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <span>${new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString("de-DE", {month: "long", year: "numeric", timeZone: "UTC"})}</span>
         <button type="button" data-mv="1" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
-        <div class="wd">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((w) => `<span>${w}</span>`).join("")}</div><div class="days">${cells}</div>`;
+        <div class="wd">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((w) => `<span>${w}</span>`).join("")}</div><div class="days">${cells}</div>
+        ${cfg.today ? `<div style="display:flex;justify-content:space-between;margin-top:8px"><button type="button" class="link" data-d="${dateOf(Date.now())}" style="padding:4px">Heute</button><button type="button" class="link" data-d="${addDays(dateOf(Date.now()), 7)}" style="padding:4px">In einer Woche</button></div>` : ""}`;
     };
     host.classList.add("dd");
-    host.innerHTML = `<button type="button" class="dd-btn" id="eDate" aria-haspopup="dialog" aria-expanded="false" aria-label="Datum"><span></span>${CHEV}</button><div class="dd-menu calpop" hidden></div>`;
+    host.innerHTML = `<button type="button" class="dd-btn" id="${cfg.id || "eDate"}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(cfg.label || "Datum")}"><span></span>${CHEV}</button><div class="dd-menu calpop" hidden>${""}</div>`;
     const btn = host.querySelector(".dd-btn");
     api.set = (v) => { api.value = v; api.month = v.slice(0, 7); btn.querySelector("span").textContent = btnTxt(); };
     host.addEventListener("click", (e) => {
@@ -1373,7 +1394,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   async function busy(fn) {
     const b = $("mSave"); if (b.disabled) return; b.disabled = true; const t = b.textContent; b.textContent = "Wird gespeichert …";
     $("mErr").classList.add("hidden");
-    try { await fn(); } catch (ex) { if (ex.message !== "not_logged_in") { console.error(ex); const msg = errText(ex); mErr(msg); toast(msg); } }
+    try { await fn(); } catch (ex) { if (ex.message !== "not_logged_in") { console.error(ex); const msg = /kommende Termin/.test(ex.message) ? ex.message : errText(ex); mErr(msg); toast(msg); } }
     finally { const bb = $("mSave"); if (bb) { bb.disabled = false; bb.textContent = t; } }
   }
   async function afterSave(msg) { await reloadAll(); closePanel(); renderPage(); toast(msg); }
@@ -1509,12 +1530,30 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       ${ex ? "" : `<div class="sec"><label class="check2" style="margin:0"><input type="checkbox" id="mHours" checked><span>Arbeitszeiten = Öffnungszeiten übernehmen (später im Schichtplan änderbar)</span></label></div>`}
       <div class="sec"><label class="sw"><input type="checkbox" id="mActive" ${st.active !== false ? "checked" : ""}><span></span><div>Aktiv<small>Aus: erscheint nicht mehr im Kalender und bei der Online-Buchung. Alte Termine bleiben erhalten.</small></div></label>
         ${ex ? `<button type="button" class="link" data-goshift="${id}">Arbeitszeiten im Schichtplan bearbeiten →</button>` : ""}</div>`,
-      {save: ex ? "Speichern" : "Mitarbeiter anlegen"});
+      {save: ex ? "Speichern" : "Mitarbeiter anlegen", del: ex ? "Mitarbeiter löschen" : ""});
+    S.pm.del = () => {
+      if (!$("mDelAsk")) {
+        $("mf").insertAdjacentHTML("beforeend", `<div class="confirm" id="mDelAsk"><p style="margin:0 0 10px"><b>${esc(st.name)}</b> wirklich löschen? Arbeitszeiten und Zuordnungen werden entfernt. Alte Termine bleiben in der Kundenhistorie erhalten.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="mDelYes" style="background:var(--err)">Ja, löschen</button><button type="button" class="btn line" id="mDelNo">Abbrechen</button></div></div>`);
+        $("mDelAsk").scrollIntoView({block: "nearest", behavior: "smooth"}); $("mDelYes").focus(); return;
+      }
+    };
     S.pm.input = (t) => { if (t.id === "mCustom") { S.pm.color = t.value; const l = t.parentNode; l.classList.add("on"); l.style.background = t.value; l.style.borderStyle = "solid"; l.firstChild.nodeType === 3 && (l.firstChild.textContent = ""); document.querySelectorAll("#mSw button").forEach((x) => x.classList.remove("on")); } };
     S.pm.click = (e) => {
       const b = e.target.closest("[data-col]"); if (b) { S.pm.color = b.dataset.col; document.querySelectorAll("#mSw button").forEach((x) => x.classList.toggle("on", x === b)); const l = $("mCustom").parentNode; l.classList.remove("on"); l.style.background = ""; l.style.borderStyle = ""; return; }
       const c = e.target.closest("[data-cat]"); if (c) { const v = c.classList.toggle("on"); c.setAttribute("aria-pressed", v); return; }
       const g = e.target.closest("[data-goshift]"); if (g) { go("schichtplan"); editShifts(g.dataset.goshift); }
+    };
+    const prevClick = S.pm.click;
+    S.pm.click = (e) => {
+      if (e.target.id === "mDelNo") return $("mDelAsk").remove();
+      if (e.target.id === "mDelYes") return busy(async () => {
+        try { const r = await rest("rpc/delete_staff", {method: "POST", body: JSON.stringify({p_staff_id: id})}); await afterSave(`${st.name} gelöscht`); }
+        catch (ex) { const m = /has_future:(\d+)/.exec(ex.message || "");
+          if (m) { $("mDelAsk").remove(); throw new Error(`${st.name} hat noch ${m[1]} kommende ${+m[1] === 1 ? "Termin" : "Termine"}. Bitte diese zuerst verschieben oder absagen.`); }
+          throw ex; }
+      });
+      prevClick(e);
     };
     S.pm.save = () => {
       const name = $("mName").value.trim(); if (name.length < 2) return mErr("Bitte einen Namen eingeben.", $("mName"));
@@ -1717,20 +1756,20 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   // (gerechnet mit der gespeicherten Lage, nicht mit der gerade animierten Breite)
   const overl = (col, top, bot) => [...col.querySelectorAll(".ap:not(.dragging), .buf")].filter((el) => el.offsetTop < bot - 1 && el.offsetTop + el.offsetHeight > top + 1);
   function occupiedRight(col, top, bot) {
-    const W = col.clientWidth;
+    const A = col.clientWidth - (+col.dataset.gut || 0);
     return Math.max(0, ...overl(col, top, bot).map((el) => {
       const sq = el.dataset.sq ? +el.dataset.sqf : 1;
-      return ((+el.dataset.l + +el.dataset.w) * sq) / 100 * W; }));
+      return ((+el.dataset.l + +el.dataset.w) * sq) / 100 * A; }));
   }
   // Termine kurz schmaler machen, damit rechts Platz für die Vorschau ist
   function squeeze(col, top, bot, keep, kind = "g") {
     // die ganze Gruppe nebeneinander liegender Termine zusammenrücken, nicht nur die in dieser Zeile
     const gids = new Set(overl(col, top, bot).map((el) => el.dataset.g));
-    const els = [...col.querySelectorAll(".ap:not(.dragging), .buf")].filter((el) => gids.has(el.dataset.g)), W = col.clientWidth;
-    const right = Math.max(0, ...els.map((el) => (+el.dataset.l + +el.dataset.w) / 100 * W)); if (!right) return 0;
+    const els = [...col.querySelectorAll(".ap:not(.dragging), .buf")].filter((el) => gids.has(el.dataset.g)), gut = +col.dataset.gut || 0, A = col.clientWidth - gut;
+    const right = Math.max(0, ...els.map((el) => (+el.dataset.l + +el.dataset.w) / 100 * A)); if (!right) return 0;
     const f = keep / right;
     els.forEach((el) => { if (!el.dataset.sq) { el._ol = el.style.left; el._ow = el.style.width; } el.dataset.sq = kind; el.dataset.sqf = f;
-      el.style.left = `calc(${(+el.dataset.l * f).toFixed(3)}% + 3px)`; el.style.width = `calc(${(+el.dataset.w * f).toFixed(3)}% - 6px)`; });
+      el.style.left = `calc((100% - ${gut}px) * ${(+el.dataset.l * f / 100).toFixed(5)} + 3px)`; el.style.width = `calc((100% - ${gut}px) * ${(+el.dataset.w * f / 100).toFixed(5)} - 6px)`; });
     return keep;
   }
   function unsqueeze(kind) { document.querySelectorAll(kind ? `[data-sq="${kind}"]` : "[data-sq]").forEach((el) => { el.style.left = el._ol; el.style.width = el._ow; delete el.dataset.sq; delete el.dataset.sqf; }); }
@@ -1854,7 +1893,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   // Hover: Plus an der Stelle, wo ein Klick den Termin anlegen würde
   const PLUS = '<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>';
-  const hideHov = () => { document.querySelectorAll(".hov").forEach((h) => h.remove()); unsqueeze("h"); };
+  const hideHov = () => document.querySelectorAll(".hov").forEach((h) => h.remove());
   let tipT, tipFor = null;
   function hideTip() { clearTimeout(tipT); tipFor = null; const t = $("tip"); if (t) t.remove(); }
   if (matchMedia("(hover:hover)").matches) {
@@ -1869,12 +1908,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       if (!h) { hideHov(); h = document.createElement("div"); h.className = "hov"; col.appendChild(h); }
       const t = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
       const hTop = (m - S.w0) * S.px, hH = Math.max(15 * S.px, 22), W = col.clientWidth;
-      if (h.dataset.t !== `${m}`) unsqueeze("h");
-      let L = occupiedRight(col, hTop, hTop + hH);
-      // Plus immer rechts neben vorhandenen Terminen, notfalls Termine kurz zusammenrücken
-      if (L && W - L < Math.min(140, W * 0.45)) L = squeeze(col, hTop, hTop + hH, Math.round(W * 0.55), "h");
-      h.style.top = hTop + "px"; h.style.height = hH + "px"; h.style.left = `calc(${(L / W * 100).toFixed(3)}% + 3px)`;
-      h.classList.toggle("narrow", col.clientWidth - L < 90);
+      const L = occupiedRight(col, hTop, hTop + hH), x = e.clientX - col.getBoundingClientRect().left;
+      // Liegt dort schon ein Termin, gibt es das Plus nur im freien Streifen rechts davon
+      if (L && x < L) return hideHov();
+      h.style.top = hTop + "px"; h.style.height = hH + "px"; h.style.left = `${L ? L + 2 : 3}px`;
+      h.classList.toggle("slim", !!L); h.classList.toggle("narrow", W - L < 40);
       if (h.dataset.tt !== t) { h.dataset.tt = t; h.dataset.t = `${m}`; h.innerHTML = PLUS + t; }
     });
     $("grid").addEventListener("mouseleave", () => { hideHov(); hideTip(); });
@@ -1910,6 +1948,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / S.px / 15) * 15;
     if (closureOn(col.dataset.date) && !E.open) return toast(`Der Salon ist an diesem Tag geschlossen (${closedName(closureOn(col.dataset.date))}). Öffnen kannst du ihn unter Schichtplan → Feiertage.`);
     if (busyAt(col, m, m + 15)) return toast("Zu dieser Zeit ist schon ein Termin. Daneben bei einem anderen Mitarbeiter ist noch Platz.");
+    { const top = (m - S.w0) * S.px, L = occupiedRight(col, top, top + 15 * S.px); if (L && e.clientX - col.getBoundingClientRect().left < L && !E.open) return; }
     const time = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
     if (E.open) { // Vorschau verschieben statt neu anfangen
       E.date = col.dataset.date; E.time = time; E.staffId = pickFreeStaff(col, m, m + ghostMinutes(), E.staffId);
@@ -1950,6 +1989,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       toast(/exclusion|overlap|conflict|no_double/i.test(ex.message) ? "Geht nicht: Zu der Zeit ist inzwischen ein anderer Termin." : "Hat nicht geklappt. Bitte noch einmal versuchen.");
     }
   }
+  $("pBody").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "fWeeks") { e.preventDefault(); $("fGo").click(); } });
   $("pBody").addEventListener("focusout", async (e) => {
     if (e.target.id !== "cNote" || !S.sel) return;
     const c = S.customers[S.sel.customer_id], v = e.target.value.trim();
@@ -1962,7 +2002,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (E.open || S.pm) return;
     const stBtn = e.target.closest("[data-status]");
     if (stBtn && S.sel) return setStatus(S.sel, stBtn.dataset.status);
-    const fol = e.target.closest("[data-follow]");
+    let fol = e.target.closest("[data-follow]");
+    if (e.target.id === "fGo") { const n = parseInt($("fWeeks").value, 10); if (!(n >= 1 && n <= 52)) { $("fWeeks").setAttribute("aria-invalid", "true"); $("fWeeks").focus(); return; } fol = {dataset: {follow: n}}; }
     if (fol && S.sel) {
       const a = S.sel, grp = visitGroup(a), first = grp[0], sMs = Date.parse(first.starts_at);
       const c = a.customer_id ? S.customers[a.customer_id] : null;
