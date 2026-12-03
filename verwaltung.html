@@ -81,14 +81,17 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .col .lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hour)),repeating-linear-gradient(to bottom,var(--line2) 0 1px,transparent 1px calc(var(--hour)/2));pointer-events:none}
 .work{position:absolute;left:0;right:0;background:var(--bg)}
 .abs{position:absolute;left:3px;right:3px;border-radius:8px;background:repeating-linear-gradient(135deg,light-dark(#e4dce2,#3a2f3f) 0 6px,light-dark(#efe9ed,#2c2330) 6px 12px);font-size:12px;color:var(--soft);padding:4px 6px;overflow:hidden}
-.ap{position:absolute;z-index:2;border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;border:0;border-left:4px solid;text-align:left;color:#1d1422;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.ap{position:absolute;z-index:2;border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;border:0;border-left:4px solid;text-align:left;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.ap .one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .one b{display:inline}
+.ap .t b{display:inline;font-weight:650;margin-left:4px}
 .ap:hover{filter:brightness(.97)}
 .ap b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap .t{font-variant-numeric:tabular-nums;opacity:.75}
 .ap.done{opacity:.55}
 .buf{position:absolute;background:repeating-linear-gradient(135deg,rgba(42,22,51,.10) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none}
-.now{position:absolute;left:0;right:0;height:2px;background:var(--coral);z-index:3;pointer-events:none}
+.now{position:absolute;left:0;right:0;height:2px;background:var(--coral);z-index:5;pointer-events:none}
 .now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
 .empty{padding:40px 16px;text-align:center;color:var(--soft)}
 
@@ -164,11 +167,23 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .sum{display:flex;align-items:baseline;justify-content:space-between;width:100%}
 .sum span{color:var(--soft)}
 .sum b{font-size:24px;font-variant-numeric:tabular-nums}
-.ghost{position:absolute;border:2px dashed var(--coral);background:rgba(255,107,87,.12);border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;color:var(--ink);pointer-events:none;z-index:3;transition:top .18s ease,height .18s ease;animation:fadein .18s ease-out}
+.ghost{position:absolute;border:2px dashed var(--coral);background:color-mix(in srgb,var(--coral) 13%,var(--bg));border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;color:var(--ink);pointer-events:auto;cursor:grab;z-index:3;transition:top .18s ease,height .18s ease,border-color .15s,background .15s;animation:fadein .18s ease-out}
+.ghost .rs{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize}
+.ghost.clash{border-color:#c0392b;background:color-mix(in srgb,#c0392b 16%,var(--bg))}
+.ghost.clash::after{content:"belegt";position:absolute;right:6px;top:3px;font-size:11px;font-weight:700;color:#c0392b}
+#grid.dragmode .ghost,#grid.dragmode .gbuf{transition:none}
 .ghost b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ghost span{font-variant-numeric:tabular-nums;opacity:.8}
 .gbuf{position:absolute;background:repeating-linear-gradient(135deg,rgba(255,107,87,.22) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none;z-index:3;transition:top .18s ease,height .18s ease}
 .col{cursor:default}
+.tip{position:fixed;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px -14px rgba(42,22,51,.45);padding:10px 12px;font-size:13px;line-height:1.45;max-width:260px;pointer-events:none;animation:fadein .12s ease-out}
+.tip b{display:block;font-size:14px}
+.tip span{color:var(--soft)}
+.swatches .used{position:relative}
+.swatches .used::after{content:attr(data-who);position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+.swatches label{width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;border:1.5px dashed light-dark(#c9bcc6,#5a4d60);position:relative;margin:0;font-size:18px;color:var(--soft)}
+.swatches label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.swatches label.on{border-style:solid;border-color:var(--coral)}
 .hov{position:absolute;left:3px;right:3px;border-radius:8px;background:rgba(255,107,87,.08);border:1.5px solid rgba(255,107,87,.4);display:flex;align-items:center;gap:7px;padding:0 6px;pointer-events:none;z-index:1;font-size:12px;font-weight:600;color:var(--coralDark);font-variant-numeric:tabular-nums;transition:top .07s ease-out;overflow:hidden}
 .hov i{width:18px;height:18px;border-radius:50%;background:var(--coral);display:grid;place-items:center;flex:none;box-shadow:0 2px 6px -2px rgba(224,82,63,.6)}
 .hov i svg{width:11px;height:11px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round}
@@ -503,7 +518,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   const fmtCache = {};
   const parts = (ms) => {
     const f = fmtCache[TZ] || (fmtCache[TZ] = new Intl.DateTimeFormat("en-US", {timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"}));
-    const p = {}; for (const {type, value} of f.formatToParts(new Date(ms))) p[type] = +value || value; return p;
+    const p = {}; for (const {type, value} of f.formatToParts(new Date(ms))) p[type] = isNaN(+value) ? value : +value; return p;
   };
   const dateOf = (ms) => { const p = parts(ms); return `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`; };
   const minOfDay = (ms) => { const p = parts(ms); return p.hour * 60 + p.minute; };
@@ -642,12 +657,16 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const w = 100 / it.lanes, left = `calc(${it.lane * w}% + 3px)`, width = `calc(${w}% - 6px)`;
         if (it.ss > it.s) inner += `<div class="buf" data-for="${a.id}" style="top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}"></div>`;
         if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" style="top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}"></div>`;
-        const cust = a.customer_id ? (S.customers[a.customer_id]?.name || "Kunde") : "Kein Kunde";
-        const h = Math.max((it.se - it.ss) * px, 18);
-        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}" data-id="${a.id}" style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:${esc(ct.color || "#f1e4ec")};border-left-color:${esc(st.color || "#2a1633")}" title="${esc(hhmm(Date.parse(a.starts_at)))} ${esc(cust)} · ${esc(sv.name)}">
-          <span class="t">${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}${S.view === "week" && c.staff.length > 1 ? " · " + esc(st.name) : ""}</span>${h > 30 ? `<b>${esc(cust)}</b>` : ""}${h > 50 ? `<span>${esc(sv.name)}</span>` : ""}${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
+        const cust = a.customer_id ? (S.customers[a.customer_id]?.name || "Kunde") : "";
+        const h = Math.max((it.se - it.ss) * px, 18), col = st.color || "#6b5d72";
+        const tm = `${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}`;
+        // je nach Höhe: eine Zeile (Kunde · Leistung), zwei Zeilen oder drei Zeilen
+        const txt = h < 34 ? `<span class="one">${cust ? `<b>${esc(cust)}</b> · ` : ""}${esc(sv.name || "")}</span>`
+          : h < 50 ? `<span class="t one">${tm}${cust ? `<b>${esc(cust)}</b>` : ""}</span><span class="one">${esc(sv.name || "")}</span>`
+          : `<span class="t">${tm}</span><b>${esc(cust || "Ohne Kunde")}</b><span>${esc(sv.name || "")}</span>`;
+        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}" data-id="${a.id}" style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
+          ${txt}${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
-      if (c.date === nowDate) { const m = minOfDay(nowMs); if (m >= w0 && m <= w1) inner += `<div class="now" style="top:${y(m)}px"></div>`; }
       html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" style="height:${H}px">${inner}</div>`;
     }
     html += `</div>`;
@@ -658,8 +677,20 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const target = S.date === nowDate ? minOfDay(nowMs) - 90 : (work0() ?? w0);
       g.scrollTop = Math.max(0, y(target)); render.scrolled = true;
     } else g.scrollTop = keep;
+    placeNow();
     updateGhost();
   }
+  // Rote Linie für die aktuelle Uhrzeit, wird alle 30 Sekunden neu gesetzt
+  function placeNow() {
+    document.querySelectorAll(".now").forEach((n) => n.remove());
+    if (!S.px) return;
+    const nowMs = Date.now(), d = dateOf(nowMs), m = minOfDay(nowMs);
+    document.querySelectorAll(`.col[data-date="${d}"]`).forEach((col) => {
+      if (m < S.w0 || m > S.w0 + col.offsetHeight / S.px) return;
+      const n = document.createElement("div"); n.className = "now"; n.style.top = (m - S.w0) * S.px + "px"; col.appendChild(n);
+    });
+  }
+  setInterval(() => { if (S.page === "kalender" && !document.hidden) placeNow(); }, 30000);
   const work0 = () => { const wd = weekday(S.date); const m = S.shifts.filter((s) => s.weekday === wd).map((s) => toMin(s.starts)); return m.length ? Math.min(...m) - 30 : null; };
 
   // ---------- Termin-Details ----------
@@ -895,6 +926,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       return showPanel(false);
     }
     S.pm = null;
+    E.phDur = 30;
     Object.assign(E, {open: true, items: pre.items ? pre.items.map((x) => ({...x})) : [], customer: pre.customer || null, newCust: false, hits: [], busy: false, source: "phone",
       date: pre.date, time: pre.time, staffId: pre.staffId || S.staff[0].id, picker: !pre.items, pq: "", hist: null});
     $("pTitle").textContent = "Neuer Termin";
@@ -1039,12 +1071,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (!gw) { gw = document.createElement("div"); gw.className = "gw"; col.appendChild(gw); }
     const dayStart = zoned(E.date, "00:00"), px = S.px, y = (ms) => ((ms - dayStart) / 60000 - S.w0) * px;
     let ch = chain();
-    if (!ch.length && E.date && E.time) { const s = zoned(E.date, E.time); ch = [{s, e: s + 30 * 60000, bs: s, be: s + 30 * 60000, sv: {name: "Neuer Termin"}}]; }
+    if (!ch.length && E.date && E.time) { const s = zoned(E.date, E.time), d = (E.phDur || 30) * 60000; ch = [{s, e: s + d, bs: s, be: s + d, sv: {name: "Neuer Termin"}}]; }
+    const clash = (c) => S.apps.some((x) => x.staff_id === E.staffId && x.status !== "no_show" && Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end));
     const parts = [];
     ch.forEach((c) => {
       if (c.s > c.bs) parts.push(["gbuf", y(c.bs), (c.s - c.bs) / 60000 * px, ""]);
-      const gh = Math.max((c.e - c.s) / 60000 * px, 20), one = gh < 38;
-      parts.push([one ? "ghost one" : "ghost", y(c.s), gh, `<span>${hhmm(c.s)}–${hhmm(c.e)}</span><b>${esc(c.sv.name)}</b>`]);
+      const gh = Math.max((c.e - c.s) / 60000 * px, 20), one = gh < 38, last = c === ch[ch.length - 1];
+      parts.push([`ghost${one ? " one" : ""}${clash(c) ? " clash" : ""}`, y(c.s), gh, `<span>${hhmm(c.s)}–${hhmm(c.e)}</span><b>${esc(c.sv.name)}</b>${last ? '<span class="rs" aria-hidden="true"></span>' : ""}`]);
       if (c.be > c.e) parts.push(["gbuf", y(c.e), (c.be - c.e) / 60000 * px, ""]);
     });
     while (gw.children.length > parts.length) gw.lastChild.remove();
@@ -1157,7 +1190,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   const bySort = (a, b) => (a.sort || 0) - (b.sort || 0) || a.name.localeCompare(b.name, "de");
   const DAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], DAYS_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
   const CAT_COLORS = ["#fde2e4", "#dbe9fb", "#dff3e6", "#fff1cc", "#ece3f6", "#d9f1f1", "#fbe1d3", "#ececec"];
-  const STAFF_COLORS = ["#e8505b", "#3b7dd8", "#2f9e6b", "#d99a14", "#8a5cd6", "#14a3a3", "#e07a3f", "#6b5d72"];
+  // 12 gut unterscheidbare Farben (verschiedene Farbtöne), dazu eigene Farbe möglich
+  const STAFF_COLORS = ["#e8505b", "#e07a3f", "#d99a14", "#8a9a1f", "#2f9e6b", "#14a3a3", "#2b8fd6", "#3f5fd1", "#8a5cd6", "#c94fb0", "#9c6b45", "#6b5d72"];
   const hm = (t) => String(t || "").slice(0, 5);
   const avatar = (st, cls = "") => `<span class="av ${cls}" style="background:${esc(st.color || "var(--plum)")}" title="${esc(st.name)}">${esc(initials(st.name))}</span>`;
 
@@ -1336,13 +1370,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   function editStaff(id) {
     const ex = id ? S.allStaff.find((x) => x.id === id) : null;
-    const st = ex || {name: "", color: STAFF_COLORS[S.allStaff.length % STAFF_COLORS.length], active: true};
+    const usedBy = (col) => S.allStaff.find((x) => x.id !== id && x.active !== false && x.color.toLowerCase() === col.toLowerCase());
+    const st = ex || {name: "", color: STAFF_COLORS.find((c) => !usedBy(c)) || STAFF_COLORS[S.allStaff.length % STAFF_COLORS.length], active: true};
+    const custom = !STAFF_COLORS.includes(st.color.toLowerCase());
     const cats = [...S.cats].sort(bySort), on = new Set(ex ? cats.filter((c) => inCat(id, c.id)).map((c) => c.id) : cats.map((c) => c.id));
     S.pm = {type: "staff", color: st.color};
     pageFrame(ex ? "Mitarbeiter bearbeiten" : "Neuer Mitarbeiter", `
       <div class="sec"><label class="flab" for="mName">Name</label><input id="mName" value="${esc(st.name)}" placeholder="z. B. Lina" autocomplete="off">
         <label class="flab">Farbe <span>(Streifen im Kalender)</span></label>
-        <div class="swatches" id="mSw">${STAFF_COLORS.map((col) => `<button type="button" class="${col === st.color ? "on" : ""}" data-col="${col}" style="background:${col}" aria-label="Farbe ${col}"></button>`).join("")}</div></div>
+        <div class="swatches" id="mSw">${STAFF_COLORS.map((col) => { const u = usedBy(col);
+          return `<button type="button" class="${col === st.color.toLowerCase() ? "on" : ""}${u ? " used" : ""}" data-col="${col}" ${u ? `data-who="${esc(initials(u.name))}" title="Schon vergeben an ${esc(u.name)}"` : ""} style="background:${col}" aria-label="Farbe ${col}${u ? ", schon vergeben an " + esc(u.name) : ""}"></button>`; }).join("")}
+          <label class="${custom ? "on" : ""}" title="Eigene Farbe wählen" style="${custom ? `background:${esc(st.color)};border-style:solid` : ""}">${custom ? "" : "+"}<input type="color" id="mCustom" value="${esc(st.color)}" aria-label="Eigene Farbe wählen"></label></div>
+        <p class="hint" style="margin:8px 2px 0">Farben mit Kürzel sind schon vergeben. Gut unterscheidbar sind etwa 12 Farben, danach helfen die Namen im Kalender.</p></div>
       <div class="sec"><span class="lab">Bietet an</span>
         <div class="spick" id="mCats">${cats.map((c) => `<button type="button" class="pchip${on.has(c.id) ? " on" : ""}" data-cat="${c.id}" aria-pressed="${on.has(c.id)}" style="padding-left:12px"><i class="dot" style="background:${esc(c.color)};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);margin:0"></i>${esc(c.name)}</button>`).join("") || '<span class="hint">Noch keine Kategorien angelegt.</span>'}</div>
         <p class="hint" style="margin:8px 2px 0">Einzelne Leistungen kannst du unter Dienstleistungen ab- oder zuwählen.</p></div>
@@ -1350,8 +1389,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <div class="sec"><label class="sw"><input type="checkbox" id="mActive" ${st.active !== false ? "checked" : ""}><span></span><div>Aktiv<small>Aus: erscheint nicht mehr im Kalender und bei der Online-Buchung. Alte Termine bleiben erhalten.</small></div></label>
         ${ex ? `<button type="button" class="link" data-goshift="${id}">Arbeitszeiten im Schichtplan bearbeiten →</button>` : ""}</div>`,
       {save: ex ? "Speichern" : "Mitarbeiter anlegen"});
+    S.pm.input = (t) => { if (t.id === "mCustom") { S.pm.color = t.value; const l = t.parentNode; l.classList.add("on"); l.style.background = t.value; l.style.borderStyle = "solid"; l.firstChild.nodeType === 3 && (l.firstChild.textContent = ""); document.querySelectorAll("#mSw button").forEach((x) => x.classList.remove("on")); } };
     S.pm.click = (e) => {
-      const b = e.target.closest("[data-col]"); if (b) { S.pm.color = b.dataset.col; document.querySelectorAll("#mSw button").forEach((x) => x.classList.toggle("on", x === b)); return; }
+      const b = e.target.closest("[data-col]"); if (b) { S.pm.color = b.dataset.col; document.querySelectorAll("#mSw button").forEach((x) => x.classList.toggle("on", x === b)); const l = $("mCustom").parentNode; l.classList.remove("on"); l.style.background = ""; l.style.borderStyle = ""; return; }
       const c = e.target.closest("[data-cat]"); if (c) { const v = c.classList.toggle("on"); c.setAttribute("aria-pressed", v); return; }
       const g = e.target.closest("[data-goshift]"); if (g) { go("schichtplan"); editShifts(g.dataset.goshift); }
     };
@@ -1518,12 +1558,51 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   $("todayBtn").addEventListener("click", () => { S.date = dateOf(Date.now()); render.scrolled = false; refresh(); });
   $("vDay").addEventListener("click", () => { S.view = "day"; refresh(); });
   $("vWeek").addEventListener("click", () => { S.view = "week"; refresh(); });
+  // Ist an dieser Stelle schon jemand beschäftigt? (Tagesspalte: dieser Mitarbeiter; Wochenspalte: alle)
+  function busyAt(col, m0, m1, ignoreId) {
+    const dayStart = zoned(col.dataset.date, "00:00"), a = dayStart + m0 * 60000, b = dayStart + m1 * 60000;
+    const staff = col.dataset.staff ? [col.dataset.staff] : (S.staffId ? [S.staffId] : S.staff.map((x) => x.id));
+    return staff.every((sid) => S.apps.some((x) => x.id !== ignoreId && x.staff_id === sid && x.status !== "no_show" && Date.parse(x.block_start) < b && a < Date.parse(x.block_end)));
+  }
+
   // ---------- Ziehen: Termin verschieben und Länge ändern (Maus) ----------
   const D = {};
   const fmtMin = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m % 60)).padStart(2, "0")}`;
+  // Vorschau (Ghost) ziehen: verschieben oder Länge ändern
+  const G = {};
+  $("grid").addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !E.open) return;
+    const g = e.target.closest(".ghost"); if (!g) return;
+    e.preventDefault(); hideTip();
+    const resize = !!e.target.closest(".rs");
+    const lastIt = E.items[E.items.length - 1];
+    Object.assign(G, {on: true, mode: resize ? "resize" : "move", x0: e.clientX, y0: e.clientY, start0: toMin(E.time), dur0: resize ? (lastIt ? lastIt.duration : (E.phDur || 30)) : 0, moved: false});
+  });
+  addEventListener("pointermove", (e) => {
+    if (!G.on) return;
+    const dy = e.clientY - G.y0;
+    if (!G.moved) { if (Math.hypot(e.clientX - G.x0, dy) < 4) return; G.moved = true; $("grid").classList.add("dragmode"); hideHov(); }
+    const k = Math.round(dy / (5 * S.px));
+    if (G.mode === "move") {
+      const col = [...document.querySelectorAll(".col")].find((c) => { const r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; });
+      if (col) { E.date = col.dataset.date; if (col.dataset.staff && col.dataset.staff !== E.staffId) { E.staffId = col.dataset.staff; E.staffDD.set(E.staffId); } }
+      const st = Math.min(23 * 60 + 55, Math.max(S.w0, G.start0 + k * 5));
+      E.time = fmtMin(st); E.timeTP.set(E.time); E.dateDP.set(E.date);
+    } else {
+      const d = Math.max(5, G.dur0 + k * 5);
+      if (E.items.length) { E.items[E.items.length - 1].duration = d; const inp = document.querySelector(`[data-dur="${E.items.length - 1}"]`); if (inp) inp.value = d; }
+      else E.phDur = d;
+    }
+    refreshMeta();
+    const gr = $("grid").getBoundingClientRect();
+    if (e.clientY > gr.bottom - 30) $("grid").scrollTop += 12; else if (e.clientY < gr.top + 50) $("grid").scrollTop -= 12;
+  });
+  addEventListener("pointerup", () => { if (!G.on) return; if (G.moved) S.noClick = Date.now(); for (const k in G) delete G[k]; $("grid").classList.remove("dragmode"); });
+
   $("grid").addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch" || e.button !== 0) return;
     const el = e.target.closest(".ap"); if (!el) return;
+    hideTip();
     const a = S.apps.find((x) => x.id === el.dataset.id); if (!a || a.status !== "booked") return;
     const dayStart = zoned(dateOf(Date.parse(a.starts_at)), "00:00");
     Object.assign(D, {a, el, mode: e.target.closest(".rs") ? "resize" : "move", x0: e.clientX, y0: e.clientY, top0: parseFloat(el.style.top), h0: parseFloat(el.style.height),
@@ -1588,25 +1667,51 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   // Hover: Plus an der Stelle, wo ein Klick den Termin anlegen würde
   const PLUS = '<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>';
   const hideHov = () => document.querySelectorAll(".hov").forEach((h) => h.remove());
+  let tipT, tipFor = null;
+  function hideTip() { clearTimeout(tipT); tipFor = null; const t = $("tip"); if (t) t.remove(); }
   if (matchMedia("(hover:hover)").matches) {
     $("grid").addEventListener("mousemove", (e) => {
       const col = e.target.closest(".col");
-      if (!col || e.target.closest(".ap,.abs")) return hideHov();
+      if (!col || D.a || G.on || e.target.closest(".ap,.abs,.ghost,.gbuf")) return hideHov();
       const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / S.px / 15) * 15;
+      if (busyAt(col, m, m + 15)) return hideHov();
       let h = col.querySelector(".hov");
       if (!h) { hideHov(); h = document.createElement("div"); h.className = "hov"; col.appendChild(h); }
       const t = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
       h.style.top = (m - S.w0) * S.px + "px"; h.style.height = Math.max(15 * S.px, 22) + "px";
       if (h.dataset.t !== t) { h.dataset.t = t; h.innerHTML = PLUS + t; }
     });
-    $("grid").addEventListener("mouseleave", hideHov);
+    $("grid").addEventListener("mouseleave", () => { hideHov(); hideTip(); });
+    // Kurzinfo beim Drüberfahren über einen Termin
+    $("grid").addEventListener("mouseover", (e) => {
+      const el = e.target.closest(".ap");
+      if (!el || D.a || G.on) return;
+      if (tipFor === el) return;
+      hideTip(); tipFor = el;
+      tipT = setTimeout(() => {
+        const a = S.apps.find((x) => x.id === el.dataset.id); if (!a || tipFor !== el) return;
+        const sv = svcById(a.service_id), st = S.staff.find((x) => x.id === a.staff_id) || {}, c = a.customer_id ? S.customers[a.customer_id] : null;
+        const t = document.createElement("div"); t.className = "tip"; t.id = "tip";
+        t.innerHTML = `<b>${esc(c ? c.name : "Ohne Kunde")}</b>${esc(sv.name || "")}<br><span>${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))} Uhr · ${esc(st.name || "")} · ${euro(a.price_cents || 0)}</span>${a.note ? `<br><span>Notiz: ${esc(a.note)}</span>` : ""}`;
+        document.body.appendChild(t);
+        const r = el.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight;
+        let x = r.right + 8, yy = r.top;
+        if (x + tw > innerWidth - 8) x = r.left - tw - 8;
+        if (x < 8) x = Math.min(innerWidth - tw - 8, r.left);
+        if (yy + th > innerHeight - 8) yy = innerHeight - th - 8;
+        t.style.left = x + "px"; t.style.top = Math.max(8, yy) + "px";
+      }, 350);
+    });
+    $("grid").addEventListener("mouseout", (e) => { const el = e.target.closest(".ap"); if (el && !el.contains(e.relatedTarget)) hideTip(); });
+    $("grid").addEventListener("scroll", hideTip, {passive: true});
   }
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => S.salon && S.page === "kalender" && render(), 150); });
   $("grid").addEventListener("click", (e) => {
     if (S.noClick && Date.now() - S.noClick < 400) return;
     const b = e.target.closest(".ap"); if (b) return openPanel(b.dataset.id);
-    const col = e.target.closest(".col"); if (!col || e.target.closest(".abs")) return;
+    const col = e.target.closest(".col"); if (!col || e.target.closest(".abs,.ghost,.gbuf")) return;
     const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / S.px / 15) * 15;
+    if (busyAt(col, m, m + 15)) return toast("Zu dieser Zeit ist schon ein Termin. Daneben bei einem anderen Mitarbeiter ist noch Platz.");
     const time = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
     if (E.open) { // Vorschau verschieben statt neu anfangen
       E.date = col.dataset.date; E.time = time; if (col.dataset.staff) E.staffId = col.dataset.staff;
