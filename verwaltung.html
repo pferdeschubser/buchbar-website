@@ -102,6 +102,24 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .row a{color:inherit}
 .panel footer{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
 .confirm{background:var(--bg2);border-radius:14px;padding:12px;margin-top:14px}
+.f label{margin:14px 0 6px}
+.f input,.f select,.f textarea{width:100%;font:16px/1.3 inherit;font-family:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+.f textarea{min-height:70px;resize:vertical}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f .two label{margin-top:14px}
+.f [aria-invalid=true]{border-color:#c0392b}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.hits{border:1.5px solid var(--line);border-radius:12px;margin-top:6px;overflow:hidden}
+.hits button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line2);background:var(--card);padding:9px 12px;cursor:pointer}
+.hits button:first-child{border-top:0}
+.hits button:hover{background:var(--bg2)}
+.hits small{color:var(--soft)}
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border-radius:12px;padding:10px 12px}
+.chosen button{border:0;background:none;color:var(--coralDark);font-weight:600;cursor:pointer;min-height:36px}
+.warn{background:light-dark(#fff6e0,#2c2412);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.f .err{margin-top:12px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:10px 16px;border-radius:12px;z-index:50;font-size:14px}
 
 @media(max-width:700px){
@@ -162,6 +180,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
       </div>
       <span class="date" id="dateLabel"></span>
       <div class="sp"></div>
+      <button class="btn" id="newBtn" style="min-height:40px">+ Termin</button>
       <select id="staffSel" aria-label="Mitarbeiter"></select>
       <div class="seg" role="group" aria-label="Ansicht">
         <button id="vDay" class="on">Tag</button><button id="vWeek">Woche</button>
@@ -251,10 +270,11 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
     const [salons, staff, services, cats, hours, shifts] = await Promise.all([
       rest(`salons?select=id,name,timezone,phone&id=eq.${sid}`),
       rest(`staff?select=id,name,color,sort,active&salon_id=eq.${sid}&active=eq.true&order=sort,name`),
-      rest(`services?select=id,name,category_id,duration_min,price_cents&salon_id=eq.${sid}`),
+      rest(`services?select=id,name,category_id,duration_min,price_cents,price_is_from,prep_min,post_min,active&salon_id=eq.${sid}&order=name`),
       rest(`categories?select=id,name,color&salon_id=eq.${sid}`),
       rest(`opening_hours?select=weekday,opens,closes&salon_id=eq.${sid}`),
       rest(`shifts?select=staff_id,weekday,starts,ends&salon_id=eq.${sid}`)]);
+    try { S.can = await rest(`staff_services?select=staff_id,service_id&salon_id=eq.${sid}`); } catch { S.can = null; }
     S.salon = salons[0]; S.staff = staff; S.services = services; S.cats = cats; S.hours = hours; S.shifts = shifts;
     S.role = members[0].role;
     TZ = S.salon.timezone || "Europe/Berlin";
@@ -360,9 +380,10 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
           <span class="t">${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}${S.view === "week" && c.staff.length > 1 ? " · " + esc(st.name) : ""}</span>${h > 30 ? `<b>${esc(cust)}</b>` : ""}${h > 44 ? `<span>${esc(sv.name)}</span>` : ""}</button>`;
       }
       if (c.date === nowDate) { const m = minOfDay(nowMs); if (m >= w0 && m <= w1) inner += `<div class="now" style="top:${y(m)}px"></div>`; }
-      html += `<div class="col" style="height:${H}px">${inner}</div>`;
+      html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" style="height:${H}px">${inner}</div>`;
     }
     html += `</div>`;
+    S.w0 = w0;
     const g = $("grid"), keep = g.scrollTop;
     g.innerHTML = html;
     if (!render.scrolled) { // beim ersten Mal zur aktuellen Uhrzeit bzw. zum Arbeitsbeginn scrollen
@@ -401,6 +422,172 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
   const closePanel = () => { $("panel").classList.add("hidden"); S.sel = null; };
 
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add("hidden"), 3000); }
+
+  // ---------- Termin eintragen ----------
+  const normPhone = (raw) => { let p = String(raw || "").replace(/[\s\-\/()]/g, ""); if (p.startsWith("00")) p = "+" + p.slice(2); else if (p.startsWith("0")) p = "+49" + p.slice(1); return /^\+\d{8,15}$/.test(p) ? p : null; };
+  const E = {};
+  const canDo = (staffId, serviceId) => !S.can || S.can.some((x) => x.staff_id === staffId && x.service_id === serviceId);
+  const activeServices = () => S.services.filter((s) => s.active !== false);
+
+  function openEditor(pre) {
+    S.sel = null;
+    const svcs = activeServices();
+    Object.assign(E, {mode: "search", customer: null, hits: [], error: "", busy: false, bad: ""});
+    const first = svcs.find((s) => !pre.staffId || canDo(pre.staffId, s.id)) || svcs[0];
+    $("pTitle").textContent = "Neuer Termin";
+    if (!svcs.length || !S.staff.length) {
+      $("pBody").innerHTML = `<p class="empty">Bitte zuerst Mitarbeiter und Dienstleistungen anlegen.</p>`; $("pFoot").innerHTML = "";
+      $("panel").classList.remove("hidden"); return;
+    }
+    const groups = S.cats.map((c) => [c, svcs.filter((s) => s.category_id === c.id)]).filter(([, l]) => l.length);
+    const loose = svcs.filter((s) => !S.cats.some((c) => c.id === s.category_id));
+    const opt = (s) => `<option value="${s.id}">${esc(s.name)}</option>`;
+    $("pBody").innerHTML = `<form class="f" id="ef" novalidate>
+      <label>Kunde</label>
+      <div class="tabs" id="custTabs"><button type="button" data-m="search" class="on">Kunde suchen</button><button type="button" data-m="new">Neuer Kunde</button><button type="button" data-m="none">Ohne Kunde</button></div>
+      <div id="custBox"></div>
+      <label for="eSvc">Leistung</label>
+      <select id="eSvc">${groups.map(([c, l]) => `<optgroup label="${esc(c.name)}">${l.map(opt).join("")}</optgroup>`).join("")}${loose.map(opt).join("")}</select>
+      <label for="eStaff">Mitarbeiter</label><select id="eStaff"></select>
+      <div class="two"><div><label for="eDate">Datum</label><input id="eDate" type="date" value="${pre.date}"></div>
+        <div><label for="eTime">Uhrzeit</label><input id="eTime" type="time" step="300" value="${pre.time}"></div></div>
+      <div class="two"><div><label for="eDur">Dauer (Min.)</label><input id="eDur" type="number" min="5" step="5" inputmode="numeric"></div>
+        <div><label for="ePrice">Preis (€)</label><input id="ePrice" type="text" inputmode="decimal"></div></div>
+      <label>Wie kam der Termin?</label>
+      <div class="tabs" id="srcTabs"><button type="button" data-s="phone" class="on">Telefon</button><button type="button" data-s="walk_in">Vor Ort</button></div>
+      <label for="eNote">Notiz <span style="font-weight:400;color:var(--soft)">(optional)</span></label><textarea id="eNote"></textarea>
+      <div id="eWarn"></div><p class="err hidden" id="eErr" role="alert"></p>
+    </form>`;
+    $("pFoot").innerHTML = `<button class="btn" id="eSave">Termin speichern</button><button class="btn line" id="eCancel">Abbrechen</button>`;
+    E.source = "phone";
+    $("eSvc").value = first.id;
+    fillStaff(pre.staffId); fillDefaults(); renderCust(); checkWarn();
+    $("panel").classList.remove("hidden");
+    setTimeout(() => $("eQ") && $("eQ").focus(), 50);
+  }
+
+  function fillStaff(want) {
+    const sv = $("eSvc").value, cur = want || $("eStaff").value;
+    const ok = S.staff.filter((s) => canDo(s.id, sv));
+    const list = ok.length ? ok : S.staff;
+    $("eStaff").innerHTML = list.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+    if (list.some((s) => s.id === cur)) $("eStaff").value = cur;
+  }
+  function fillDefaults() {
+    const sv = S.services.find((s) => s.id === $("eSvc").value) || {};
+    $("eDur").value = sv.duration_min || 30;
+    $("ePrice").value = ((sv.price_cents || 0) / 100).toLocaleString("de-DE", {minimumFractionDigits: 2});
+  }
+  function renderCust() {
+    document.querySelectorAll("#custTabs button").forEach((b) => b.classList.toggle("on", b.dataset.m === E.mode));
+    const box = $("custBox"), bad = (k) => E.bad === k ? ' aria-invalid="true"' : "";
+    if (E.mode === "search") {
+      if (E.customer) { const c = E.customer;
+        box.innerHTML = `<div class="chosen" style="margin-top:8px"><span><b>${esc(c.name)}</b><br><small style="color:var(--soft)">${esc([c.phone, c.email].filter(Boolean).join(" · "))}</small></span><button type="button" id="custClear">Ändern</button></div>`; return; }
+      box.innerHTML = `<input id="eQ" type="search" placeholder="Name oder Telefonnummer" autocomplete="off" style="margin-top:8px"${bad("q")}><div id="hits"></div>`;
+    } else if (E.mode === "new") {
+      box.innerHTML = `<input id="nName" type="text" placeholder="Name" autocomplete="off" style="margin-top:8px"${bad("name")}>
+        <input id="nPhone" type="tel" placeholder="Handynummer" autocomplete="off" style="margin-top:8px"${bad("phone")}>
+        <input id="nMail" type="email" placeholder="E-Mail (optional)" autocomplete="off" style="margin-top:8px">`;
+    } else box.innerHTML = `<p class="hint" style="margin:8px 0 0">Der Termin wird ohne Kundendaten eingetragen.</p>`;
+  }
+  function renderHits() {
+    const h = $("hits"); if (!h) return;
+    const q = $("eQ").value.trim();
+    if (q.length < 2) { h.innerHTML = ""; return; }
+    h.innerHTML = `<div class="hits">${E.hits.map((c) => `<button type="button" data-cid="${c.id}"><b>${esc(c.name)}</b> <small>${esc([c.phone, c.email].filter(Boolean).join(" · "))}</small></button>`).join("")}
+      <button type="button" data-newname="1">+ „${esc(q)}“ als neuen Kunden anlegen</button></div>`;
+  }
+  async function search(q) {
+    const t = ++search.n;
+    const clean = q.replace(/[,()*]/g, " ").trim(); if (clean.length < 2) { E.hits = []; return renderHits(); }
+    const digits = clean.replace(/\D/g, "");
+    const ors = [`name.ilike.*${clean}*`, `email.ilike.*${clean}*`];
+    if (digits.length >= 3) ors.push(`phone.like.*${digits.replace(/^0/, "")}*`);
+    try {
+      const r = await rest(`customers?select=id,name,phone,email,note&salon_id=eq.${S.salon.id}&or=(${encodeURIComponent(ors.join(","))})&order=name&limit=8`);
+      if (t === search.n) { E.hits = r; renderHits(); }
+    } catch {}
+  }
+  search.n = 0;
+
+  function checkWarn() {
+    const w = $("eWarn"); if (!w) return;
+    const d = $("eDate").value, t = $("eTime").value, dur = +$("eDur").value || 0, st = $("eStaff").value;
+    if (!d || !t) { w.innerHTML = ""; return; }
+    const a = toMin(t), b = a + dur, wd = weekday(d);
+    const sh = S.shifts.filter((s) => s.staff_id === st && s.weekday === wd);
+    const inShift = sh.some((s) => toMin(s.starts) <= a && b <= toMin(s.ends));
+    const name = S.staff.find((s) => s.id === st)?.name || "";
+    w.innerHTML = inShift ? "" : `<div class="warn">${esc(name)} arbeitet um diese Zeit laut Schichtplan nicht. Sie können den Termin trotzdem speichern.</div>`;
+  }
+
+  const ERR = {staff_busy: "Zu dieser Zeit hat der Mitarbeiter schon einen Termin. Bitte eine andere Uhrzeit wählen.",
+    resource_full: "Das benötigte Gerät ist zu dieser Zeit schon belegt.", invalid_values: "Bitte Dauer und Preis prüfen.",
+    not_allowed: "Sie haben keine Berechtigung für diesen Salon."};
+
+  async function saveEditor() {
+    if (E.busy) return;
+    const err = (msg, bad, focus) => { E.bad = bad || ""; if (bad) renderCust(); $("eErr").textContent = msg; $("eErr").classList.remove("hidden"); const el = focus && $(focus); if (el) el.focus(); };
+    $("eErr").classList.add("hidden");
+    // Eingaben merken, falls renderCust neu zeichnet
+    const keep = E.mode === "new" ? {n: $("nName").value, p: $("nPhone").value, m: $("nMail").value} : null;
+    const restore = () => { if (keep) { $("nName").value = keep.n; $("nPhone").value = keep.p; $("nMail").value = keep.m; } };
+    const d = $("eDate").value, t = $("eTime").value, dur = parseInt($("eDur").value, 10);
+    const price = Math.round(parseFloat(($("ePrice").value || "0").replace(/\./g, "").replace(",", ".")) * 100);
+    if (E.mode === "search" && !E.customer) return err("Bitte einen Kunden auswählen, einen neuen anlegen oder „Ohne Kunde“ wählen.", "q", "eQ");
+    let newCust = null;
+    if (E.mode === "new") {
+      const name = keep.n.trim(), phone = normPhone(keep.p), email = keep.m.trim();
+      if (name.length < 2) { err("Bitte den Namen eingeben.", "name"); restore(); return $("nName").focus(); }
+      if (!phone && !(keep.p.trim() === "" && email)) { err(keep.p.trim() ? "Die Handynummer sieht nicht richtig aus." : "Bitte eine Handynummer oder E-Mail eingeben.", "phone"); restore(); return $("nPhone").focus(); }
+      newCust = {salon_id: S.salon.id, name, phone, email: email || null};
+    }
+    if (!d || !t) return err("Bitte Datum und Uhrzeit wählen.", "", "eDate");
+    if (!(dur >= 5)) return err("Die Dauer muss mindestens 5 Minuten sein.", "", "eDur");
+    if (!(price >= 0)) return err("Bitte einen gültigen Preis eingeben, z. B. 25,00.", "", "ePrice");
+
+    E.busy = true; $("eSave").disabled = true; $("eSave").textContent = "Wird gespeichert …";
+    try {
+      let customerId = E.mode === "search" ? E.customer.id : null;
+      if (newCust) {
+        // gibt es die Nummer schon? Dann diesen Kunden nehmen
+        const ex = newCust.phone ? await rest(`customers?select=id,name&salon_id=eq.${S.salon.id}&phone=eq.${encodeURIComponent(newCust.phone)}`) : [];
+        if (ex.length) customerId = ex[0].id;
+        else customerId = (await rest("customers", {method: "POST", headers: {Prefer: "return=representation"}, body: JSON.stringify(newCust)}))[0].id;
+      }
+      await rest("rpc/create_appointment_manual", {method: "POST", body: JSON.stringify({
+        p_salon_id: S.salon.id, p_staff_id: $("eStaff").value, p_service_id: $("eSvc").value,
+        p_starts_at: new Date(zoned(d, t)).toISOString(), p_duration_min: dur, p_price_cents: price,
+        p_customer_id: customerId, p_note: $("eNote").value.trim() || null, p_source: E.source})});
+      closePanel(); toast("Termin eingetragen");
+      if (S.date !== d && S.view === "day") S.date = d;
+      refresh();
+    } catch (ex) {
+      if (ex.message === "not_logged_in") return;
+      err(ERR[ex.message] || (/duplicate|unique/i.test(ex.message) ? "Diese E-Mail gehört schon zu einem anderen Kunden. Bitte über „Kunde suchen“ auswählen." : "Speichern hat nicht geklappt. Bitte noch einmal versuchen."));
+      restore();
+    } finally { E.busy = false; const b = $("eSave"); if (b) { b.disabled = false; b.textContent = "Termin speichern"; } }
+  }
+
+  $("pBody").addEventListener("input", (e) => {
+    if (e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); E.bad = ""; }
+    if (e.target.id === "eQ") { clearTimeout(search.h); const q = e.target.value; renderHits(); search.h = setTimeout(() => search(q), 200); }
+    if (["eDate", "eTime", "eDur"].includes(e.target.id)) checkWarn();
+  });
+  $("pBody").addEventListener("change", (e) => {
+    if (e.target.id === "eSvc") { fillStaff(); fillDefaults(); checkWarn(); }
+    if (e.target.id === "eStaff") checkWarn();
+  });
+  $("pBody").addEventListener("click", (e) => {
+    const m = e.target.closest("[data-m]"); if (m) { E.mode = m.dataset.m; E.customer = null; E.bad = ""; renderCust(); const f = $("eQ") || $("nName"); if (f) f.focus(); return; }
+    const s = e.target.closest("[data-s]"); if (s) { E.source = s.dataset.s; document.querySelectorAll("#srcTabs button").forEach((b) => b.classList.toggle("on", b === s)); return; }
+    const c = e.target.closest("[data-cid]"); if (c) { E.customer = E.hits.find((h) => h.id === c.dataset.cid); E.bad = ""; renderCust(); return; }
+    if (e.target.closest("[data-newname]")) { const q = $("eQ").value.trim(); E.mode = "new"; renderCust();
+      if (/^[\d\s+\-\/()]+$/.test(q)) $("nPhone").value = q; else $("nName").value = q; $(/^[\d\s+\-\/()]+$/.test(q) ? "nName" : "nPhone").focus(); return; }
+    if (e.target.id === "custClear") { E.customer = null; renderCust(); $("eQ").focus(); }
+  });
+  $("pBody").addEventListener("submit", (e) => { e.preventDefault(); saveEditor(); });
 
   // ---------- Ablauf ----------
   async function refresh() {
@@ -455,7 +642,16 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
   $("vDay").addEventListener("click", () => { S.view = "day"; refresh(); });
   $("vWeek").addEventListener("click", () => { S.view = "week"; refresh(); });
   $("staffSel").addEventListener("change", (e) => { S.staffId = e.target.value; render(); });
-  $("grid").addEventListener("click", (e) => { const b = e.target.closest(".ap"); if (b) openPanel(b.dataset.id); });
+  $("grid").addEventListener("click", (e) => {
+    const b = e.target.closest(".ap"); if (b) return openPanel(b.dataset.id);
+    const col = e.target.closest(".col"); if (!col || e.target.closest(".abs")) return;
+    const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / (64 / 60) / 15) * 15;
+    openEditor({date: col.dataset.date, time: `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, staffId: col.dataset.staff || S.staffId});
+  });
+  $("newBtn").addEventListener("click", () => {
+    const now = Date.now(), d = S.date, m = d === dateOf(now) ? Math.ceil((minOfDay(now) + 1) / 15) * 15 : (work0() ?? 570) + 30;
+    openEditor({date: d, time: `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, staffId: S.staffId});
+  });
   $("pClose").addEventListener("click", closePanel);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closePanel();
@@ -464,6 +660,8 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
   });
 
   $("pFoot").addEventListener("click", async (e) => {
+    if (e.target.id === "eSave") return saveEditor();
+    if (e.target.id === "eCancel") return closePanel();
     if (e.target.id === "cancelBtn") {
       $("pConfirm").innerHTML = `<div class="confirm"><p style="margin:0 0 10px">Termin wirklich absagen? Er verschwindet aus dem Kalender und die Zeit wird wieder frei.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cancelYes">Ja, absagen</button><button class="btn line" id="cancelNo">Nein</button></div></div>`;
