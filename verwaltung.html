@@ -71,6 +71,25 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .gapres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;font-size:14px;color:inherit}
 .gapres button:hover{border-color:var(--coral)}
 .gapres b{font-variant-numeric:tabular-nums}
+.skpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.skpi>div{background:var(--bg2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.skpi small{color:var(--soft);font-size:12px}
+.skpi b{font-size:22px;font-variant-numeric:tabular-nums}
+.skpi.small{margin:10px 0 0}
+.skpi.small>div{background:var(--card)}
+.skpi.small b{font-size:17px}
+.bars{display:grid;gap:7px;margin-top:10px}
+.brow{display:grid;grid-template-columns:minmax(70px,30%) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{height:10px;background:var(--line2);border-radius:5px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--coral);border-radius:5px}
+.bv{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.bv small{font-weight:400;color:var(--soft)}
+.wseg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.wseg button{border:0;background:var(--card);padding:8px 12px;cursor:pointer;font:inherit;font-size:14px;color:inherit}
+.wseg button.on{background:var(--plum);color:#fff}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kasse{background:var(--bg2);border-radius:14px;padding:12px;margin-top:12px}
 .linkrow{display:flex;gap:8px}
 .linkrow input{flex:1;font-size:14px}
 .icon{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
@@ -518,7 +537,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <div class="app hidden" id="appView">
   <nav class="rail" aria-label="Bereiche">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffffff"/><path d="M15 31 L49 15 L33 49 L30 34 Z" fill="#ff6b57"/></svg>
-    <button class="soon" data-tip="Statistiken|kommt bald" aria-label="Statistiken, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+    <button data-page="statistik" data-tip="Statistiken|Umsatz, Tagesabschluss, Export" aria-label="Statistiken"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
     <button class="on" data-page="kalender" data-tip="Kalender|Termine im Überblick" aria-label="Kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
     <button data-page="kunden" data-tip="Kunden|Kartei, Verlauf, Notizen" aria-label="Kunden"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-5"/></svg></button>
     <button data-page="team" data-tip="Mitarbeiter|Team, Farben, Kategorien" aria-label="Mitarbeiter"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
@@ -664,7 +683,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const f = new Date(zoned(from, "00:00")).toISOString(), t = new Date(zoned(to, "00:00")).toISOString();
     const sid = S.salon.id;
     const [apps, abs] = await Promise.all([
-      rest(`appointments?select=id,staff_id,service_id,customer_id,starts_at,ends_at,block_start,block_end,status,source,price_cents,note,created_at&salon_id=eq.${sid}&status=in.(booked,done,no_show)&block_start=lt.${encodeURIComponent(t)}&block_end=gt.${encodeURIComponent(f)}&order=starts_at`),
+      (async () => { const q = (c) => rest(`appointments?select=id,staff_id,service_id,customer_id,starts_at,ends_at,block_start,block_end,status,source,price_cents,note,created_at${c}&salon_id=eq.${sid}&status=in.(booked,done,no_show)&block_start=lt.${encodeURIComponent(t)}&block_end=gt.${encodeURIComponent(f)}&order=starts_at`); try { return await q(",paid_cents,payment_method"); } catch (ex) { if (ex.message === "not_logged_in") throw ex; return q(""); } })(),
       rest(`absences?select=id,staff_id,kind,starts_at,ends_at,note&salon_id=eq.${sid}&starts_at=lt.${encodeURIComponent(t)}&ends_at=gt.${encodeURIComponent(f)}`)]);
     S.apps = apps; S.absences = abs;
     const need = [...new Set(apps.map((a) => a.customer_id).filter((id) => id && !S.customers[id]))];
@@ -860,7 +879,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         <span class="line"><i class="dot" style="background:${esc(st.color || "var(--plum)")}"></i>${esc(st.name || "–")} · ${euro(a.price_cents || 0)} · ${esc(src)} <span class="stat ${a.status}">${esc(stTxt)}</span></span>
         ${a.note ? `<span class="line">Notiz: ${esc(a.note)}</span>` : ""}
       </div>
-      ${a.status === "booked" && started ? `<div class="acts" style="margin-top:12px"><button class="btn soft" data-status="done">✓ Erledigt</button><button class="btn soft" data-status="no_show">Nicht erschienen</button></div>` : ""}
+      ${a.status === "booked" && started ? `<div class="acts" style="margin-top:12px"><button class="btn soft" data-kasse>✓ Erledigt / Kassieren</button><button class="btn soft" data-status="no_show">Nicht erschienen</button></div>` : ""}
+      <div data-kasse-box></div>
+      ${a.status === "done" && a.payment_method ? `<p class="hint" style="margin-top:10px">Kassiert: <b>${euro(a.paid_cents || 0)}</b> · ${{cash: "bar", card: "Karte", other: "sonstige"}[a.payment_method]}</p>` : ""}
       ${a.status !== "booked" ? `<div class="acts" style="margin-top:12px"><button class="btn soft" data-status="booked">Zurück auf „Gebucht“</button></div>` : ""}
       </div>
       ${c ? `<div class="sec"><span class="lab">Kunde</span>
@@ -1459,7 +1480,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   }
 
   // ---------- Seiten: Dienstleistungen, Mitarbeiter, Schichtplan ----------
-  const PAGES = ["kalender", "kunden", "leistungen", "team", "schichtplan", "einstellungen"];
+  const PAGES = ["kalender", "kunden", "leistungen", "team", "schichtplan", "einstellungen", "statistik"];
   S.page = "kalender";
   const canEdit = () => ["owner", "admin"].includes(S.role);
   const bySort = (a, b) => (a.sort || 0) - (b.sort || 0) || a.name.localeCompare(b.name, "de");
@@ -1493,12 +1514,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const el = $("page");
     if (S.page === "schichtplan" && !S.futAbs && S.salon) rest(`absences?select=id,staff_id,kind,starts_at,ends_at,note&salon_id=eq.${S.salon.id}&ends_at=gt.${encodeURIComponent(new Date().toISOString())}&order=starts_at`)
       .then((r) => { S.futAbs = r; if (S.page === "schichtplan") renderPage(); }).catch(() => { S.futAbs = []; });
+    if (S.page === "statistik" && !S.stat && S.salon && !S.statLoading) { S.statLoading = true; loadStats().then(() => { S.statLoading = false; if (S.page === "statistik") renderPage(); }).catch((ex) => { S.statLoading = false; if (ex.message !== "not_logged_in") toast("Statistik konnte nicht geladen werden."); }); }
     if (S.page === "kunden" && !S.cust && S.salon) { loadCustomers().then(() => S.page === "kunden" && renderPage()); }
     if (!S.sc) { el.innerHTML = `<div class="pin"><p class="empty">Wird geladen …</p></div>`;
       try { await loadMaster(); } catch (e) { if (e.message !== "not_logged_in") el.innerHTML = `<div class="pin"><p class="empty">Konnte nicht geladen werden. Bitte Seite neu laden.</p></div>`; return; } }
     const keep = el.scrollTop;
     const focusQ = document.activeElement && document.activeElement.id === "cq", caret = focusQ ? document.activeElement.selectionStart : 0;
-    el.innerHTML = `<div class="pin">${{kunden: pageCustomers, leistungen: pageServices, team: pageTeam, schichtplan: pageShifts, einstellungen: pageSettings}[S.page]()}</div>`;
+    el.innerHTML = `<div class="pin">${{kunden: pageCustomers, leistungen: pageServices, team: pageTeam, schichtplan: pageShifts, einstellungen: pageSettings, statistik: pageStats}[S.page]()}</div>`;
+    if (S.page === "statistik") statsAfter();
     el.scrollTop = keep;
     if (focusQ && $("cq")) { $("cq").focus(); $("cq").setSelectionRange(caret, caret); }
   }
@@ -2131,6 +2154,130 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     };
   }
 
+  // ----- Kasse: beim Erledigen Betrag und Zahlart eintragen -----
+  function kasseBox(a) {
+    const box = document.querySelector("[data-kasse-box]"); if (!box) return;
+    box.innerHTML = `<div class="kasse"><label class="flab" for="kAmt">Kassiert</label>
+      <div class="unit"><input id="kAmt" inputmode="decimal" value="${fmtEuro(a.price_cents || 0)}"><span>€</span></div>
+      <div class="acts" style="margin-top:10px"><button class="btn" data-pay="cash">Bar</button><button class="btn" data-pay="card">Karte</button><button class="btn soft" data-pay="none">Ohne Kasse</button></div></div>`;
+    setTimeout(() => { const k = $("kAmt"); if (k) { k.focus(); k.select(); } }, 50);
+    $("kAmt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); box.querySelector('[data-pay="cash"]').click(); } });
+  }
+  async function pay(a, method) {
+    const cents = Math.round(parseFloat(String($("kAmt").value).replace(/\./g, "").replace(",", ".")) * 100);
+    if (method !== "none" && !(cents >= 0)) { $("kAmt").setAttribute("aria-invalid", "true"); return $("kAmt").focus(); }
+    const body = method === "none" ? {status: "done"} : {status: "done", paid_cents: cents, payment_method: method, paid_at: new Date().toISOString()};
+    try {
+      await rest(`appointments?id=eq.${a.id}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify(body)});
+      Object.assign(a, body); const cur = S.apps.find((x) => x.id === a.id); if (cur) Object.assign(cur, body);
+      render(); openPanel(a.id); S.stat = null;
+      toast(method === "none" ? "Als erledigt markiert" : `${euro(cents)} ${method === "cash" ? "bar" : "mit Karte"} kassiert`,
+        {label: "Rückgängig", fn: async () => { await rest(`appointments?id=eq.${a.id}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify({status: "booked", paid_cents: null, payment_method: null, paid_at: null})}).catch(() => {});
+          Object.assign(a, {status: "booked", paid_cents: null, payment_method: null}); if (cur) Object.assign(cur, {status: "booked", paid_cents: null, payment_method: null}); render(); openPanel(a.id); }});
+    } catch (ex) { if (ex.message !== "not_logged_in") toast(/column/i.test(ex.message) ? "Bitte zuerst das neue SQL-Update in Supabase ausführen." : "Hat nicht geklappt. Bitte noch einmal versuchen."); }
+  }
+
+  // ----- Statistiken, Tagesabschluss, Export -----
+  const APP_COLS = "id,staff_id,service_id,customer_id,starts_at,ends_at,status,price_cents";
+  async function appsBetween(fromD, toD, extra = "") {
+    const q = (cols) => rest(`appointments?select=${cols}${extra}&salon_id=eq.${S.salon.id}&status=in.(booked,done,no_show)&starts_at=gte.${encodeURIComponent(new Date(zoned(fromD, "00:00")).toISOString())}&starts_at=lt.${encodeURIComponent(new Date(zoned(toD, "00:00")).toISOString())}&order=starts_at&limit=20000`);
+    try { return await q(APP_COLS + ",paid_cents,payment_method"); }
+    catch (ex) { if (ex.message === "not_logged_in") throw ex; return q(APP_COLS); }
+  }
+  const earned = (a) => a.status === "done" ? (a.paid_cents ?? a.price_cents ?? 0) : 0;
+  async function loadStats() {
+    const today = dateOf(Date.now()), weeks = S.statWeeks || 8;
+    const end = addDays(today, 1), start = addDays(addDays(today, 1 - weekday(today)), -7 * (weeks - 1));
+    if (!S.dayD) S.dayD = today;
+    const [apps, day] = await Promise.all([appsBetween(start, end), appsBetween(S.dayD, addDays(S.dayD, 1))]);
+    S.stat = {start, end, weeks, apps, day};
+  }
+  function bars(rows, fmt) {
+    const max = Math.max(1, ...rows.map((r) => r[1]));
+    return rows.length ? `<div class="bars">${rows.map(([l, v, sub]) => `<div class="brow"><span class="bl">${l}</span><span class="bt"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="bv">${fmt(v)}${sub ? `<small>${sub}</small>` : ""}</span></div>`).join("")}</div>` : `<p class="hint">Noch keine Daten.</p>`;
+  }
+  function pageStats() {
+    if (!S.stat) return `<div class="phead"><div><h2>Statistiken</h2></div></div><p class="hint">Wird geladen …</p>`;
+    const st = S.stat, now = Date.now(), A = st.apps, stf = Object.fromEntries(S.allStaff.map((x) => [x.id, x]));
+    const done = A.filter((a) => a.status === "done"), ns = A.filter((a) => a.status === "no_show"), past = A.filter((a) => Date.parse(a.starts_at) < now);
+    const rev = done.reduce((s, a) => s + earned(a), 0);
+    const nsRate = done.length + ns.length ? ns.length / (done.length + ns.length) : 0;
+    // Auslastung: gebuchte Minuten / Schichtminuten (nur vergangene Tage im Zeitraum)
+    const shiftMin = {}, bookedMin = {};
+    for (let d = st.start; d < dateOf(now); d = addDays(d, 1)) {
+      if (closureOn(d)) continue;
+      for (const sh of S.shifts.filter((x) => x.weekday === weekday(d))) shiftMin[sh.staff_id] = (shiftMin[sh.staff_id] || 0) + toMin(sh.ends) - toMin(sh.starts);
+    }
+    for (const a of past) if (a.status !== "no_show" && dateOf(Date.parse(a.starts_at)) < dateOf(now)) bookedMin[a.staff_id] = (bookedMin[a.staff_id] || 0) + (Date.parse(a.ends_at) - Date.parse(a.starts_at)) / 60000;
+    const totShift = Object.values(shiftMin).reduce((s, x) => s + x, 0), totBooked = Object.keys(shiftMin).reduce((s, k) => s + (bookedMin[k] || 0), 0);
+    const pct = (x) => Math.round(x * 100) + " %";
+    // pro Woche
+    const wk = []; for (let i = 0; i < st.weeks; i++) { const w0 = addDays(st.start, i * 7), w1 = addDays(w0, 7);
+      wk.push([`${label(w0, {day: "numeric", month: "numeric"})}`, done.filter((a) => { const d = dateOf(Date.parse(a.starts_at)); return d >= w0 && d < w1; }).reduce((s, a) => s + earned(a), 0)]); }
+    const perStaff = S.allStaff.filter((x) => A.some((a) => a.staff_id === x.id)).map((x) => [esc(x.name), done.filter((a) => a.staff_id === x.id).reduce((s, a) => s + earned(a), 0),
+      shiftMin[x.id] ? " · " + pct((bookedMin[x.id] || 0) / shiftMin[x.id]) + " ausgelastet" : ""]).sort((a, b) => b[1] - a[1]);
+    const cnt = {}; for (const a of A.filter((a) => a.status !== "no_show")) cnt[a.service_id] = (cnt[a.service_id] || 0) + 1;
+    const top = Object.entries(cnt).map(([id, n]) => [esc(svcById(id).name || "Gelöscht"), n]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    // Tagesabschluss
+    const D = st.day, dd = D.filter((a) => a.status === "done"), sum = (m) => dd.filter((a) => a.payment_method === m).reduce((s, a) => s + (a.paid_cents || 0), 0);
+    const open = D.filter((a) => a.status === "booked"), noPay = dd.filter((a) => !a.payment_method);
+    const month = S.expMonth || dateOf(now).slice(0, 7);
+    return `<div class="phead"><div><h2>Statistiken</h2><p>Erledigte Termine der letzten ${st.weeks} Wochen. Umsatz = kassierter Betrag, sonst der Preis.</p></div>
+      <div class="wseg">${[4, 8, 12, 26].map((n) => `<button class="${n === st.weeks ? "on" : ""}" data-weeks="${n}">${n} Wo.</button>`).join("")}</div></div>
+      <div class="skpi"><div><small>Umsatz</small><b>${euro(rev)}</b></div><div><small>Erledigte Termine</small><b>${done.length}</b></div>
+        <div><small>Auslastung</small><b>${totShift ? pct(totBooked / totShift) : "–"}</b></div><div><small>Nicht erschienen</small><b>${pct(nsRate)}</b><small>${ns.length} von ${done.length + ns.length}</small></div></div>
+      <div class="setgrid">
+      <section class="sec"><div class="ghead"><h3>Tagesabschluss</h3><span id="dayDD"></span></div>
+        <div class="skpi small"><div><small>Bar</small><b>${euro(sum("cash"))}</b></div><div><small>Karte</small><b>${euro(sum("card"))}</b></div><div><small>Gesamt</small><b>${euro(sum("cash") + sum("card") + sum("other"))}</b></div></div>
+        <p class="hint">${dd.length} erledigt${noPay.length ? ` · ${noPay.length} ohne Kasse (${euro(noPay.reduce((s, a) => s + (a.price_cents || 0), 0))})` : ""}${open.length ? ` · <b>${open.length} noch offen</b>` : ""}${D.some((a) => a.status === "no_show") ? ` · ${D.filter((a) => a.status === "no_show").length} nicht erschienen` : ""}</p>
+        <button class="btn line" id="dayPrint">Abschluss drucken</button></section>
+      <section class="sec"><h3>Umsatz pro Woche</h3>${bars(wk, euro)}</section>
+      <section class="sec"><h3>Umsatz und Auslastung pro Mitarbeiter</h3>${bars(perStaff, euro)}</section>
+      <section class="sec"><h3>Beliebteste Leistungen</h3>${bars(top, (n) => n + "×")}</section>
+      <section class="sec"><h3>Export für den Steuerberater</h3><p class="hint" style="margin:4px 0 10px">Alle Termine eines Monats als Tabelle, öffnet sich in Excel.</p>
+        <div class="linkrow"><input type="month" id="expMonth" value="${month}"><button class="btn" id="expGo">Herunterladen</button></div></section>
+      </div>`;
+  }
+  function statsReload() { S.stat = null; renderPage(); }
+  function statsAfter() {
+    if (!$("dayDD")) return;
+    datePicker($("dayDD"), {id: "dayDate", label: "Tag", value: S.dayD, onChange: async (v) => { S.dayD = v; S.stat.day = await appsBetween(v, addDays(v, 1)); renderPage(); statsAfter(); }});
+  }
+  $("page").addEventListener("click", async (e) => {
+    if (S.page !== "statistik") return;
+    const w = e.target.closest("[data-weeks]"); if (w) { S.statWeeks = +w.dataset.weeks; return statsReload(); }
+    if (e.target.id === "dayPrint") {
+      const D = S.stat.day, stf = Object.fromEntries(S.allStaff.map((x) => [x.id, x])), M = {cash: "Bar", card: "Karte", other: "Sonstige"};
+      const dd = D.filter((a) => a.status === "done"), tot = (m) => dd.filter((a) => a.payment_method === m).reduce((s, a) => s + (a.paid_cents || 0), 0);
+      const w2 = window.open("", "_blank"); if (!w2) return toast("Bitte Pop-ups für diese Seite erlauben.");
+      w2.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Tagesabschluss</title><style>body{font:13px/1.4 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:20px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:14px}td,th{border-bottom:1px solid #ccc;padding:6px;text-align:left}.r{text-align:right}tfoot td{font-weight:700;border:0}</style></head><body>
+        <h1>Tagesabschluss ${esc(S.salon.name)}</h1><div>${esc(label(S.dayD, {weekday: "long", day: "numeric", month: "long", year: "numeric"}))}</div>
+        <table><thead><tr><th>Zeit</th><th>Bei</th><th>Leistung</th><th>Zahlart</th><th class="r">Betrag</th></tr></thead><tbody>
+        ${dd.map((a) => `<tr><td>${hhmm(Date.parse(a.starts_at))}</td><td>${esc(stf[a.staff_id]?.name || "")}</td><td>${esc(svcById(a.service_id).name || "")}</td><td>${M[a.payment_method] || "ohne Kasse"}</td><td class="r">${a.payment_method ? euro(a.paid_cents || 0) : "–"}</td></tr>`).join("")}</tbody>
+        <tfoot><tr><td colspan="4">Bar</td><td class="r">${euro(tot("cash"))}</td></tr><tr><td colspan="4">Karte</td><td class="r">${euro(tot("card"))}</td></tr><tr><td colspan="4">Gesamt</td><td class="r">${euro(tot("cash") + tot("card") + tot("other"))}</td></tr></tfoot></table>
+        <p style="margin-top:40px">Kassenbestand gezählt: ____________ €  &nbsp;&nbsp; Unterschrift: ______________________</p>
+        <script>setTimeout(function(){print()},200)<\/script></body></html>`); w2.document.close();
+    }
+    if (e.target.id === "expGo") {
+      const m = $("expMonth").value; if (!/^\d{4}-\d{2}$/.test(m)) return toast("Bitte einen Monat wählen.");
+      S.expMonth = m; const [y, mo] = m.split("-").map(Number), next = mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, "0")}`;
+      let rows; try { rows = await appsBetween(m + "-01", next + "-01", ",note,source"); } catch (ex) { return ex.message !== "not_logged_in" && toast("Export hat nicht geklappt."); }
+      const need = [...new Set(rows.map((a) => a.customer_id).filter((id) => id && !S.customers[id]))];
+      for (let i = 0; i < need.length; i += 150) (await rest(`customers?select=id,name,phone,email,note&id=in.(${need.slice(i, i + 150).join(",")})`)).forEach((c) => (S.customers[c.id] = c));
+      const stf = Object.fromEntries(S.allStaff.map((x) => [x.id, x])), ST = {booked: "Gebucht", done: "Erledigt", no_show: "Nicht erschienen"}, M = {cash: "Bar", card: "Karte", other: "Sonstige"};
+      const cell = (v) => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+      const num = (c) => c == null ? "" : (c / 100).toFixed(2).replace(".", ",");
+      const lines = [["Datum", "Uhrzeit", "Mitarbeiter", "Kunde", "Leistung", "Status", "Preis (EUR)", "Kassiert (EUR)", "Zahlart"].join(";")];
+      for (const a of rows) { const ms = Date.parse(a.starts_at);
+        lines.push([label(dateOf(ms), {day: "2-digit", month: "2-digit", year: "numeric"}), hhmm(ms), stf[a.staff_id]?.name, S.customers[a.customer_id]?.name, svcById(a.service_id).name, ST[a.status],
+          num(a.price_cents), a.status === "done" ? num(a.paid_cents) : "", M[a.payment_method] || ""].map(cell).join(";")); }
+      const blob = new Blob(["﻿" + lines.join("\r\n")], {type: "text/csv;charset=utf-8"});
+      const url = URL.createObjectURL(blob), link = Object.assign(document.createElement("a"), {href: url, download: `buchbar-${S.salon.slug || "salon"}-${m}.csv`});
+      document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+      toast(`${rows.length} Termine exportiert`);
+    }
+  });
+
   function showLogin() { $("appView").classList.add("hidden"); closePanel(); $("loginView").classList.remove("hidden"); $("em").focus(); }
 
   async function showApp() {
@@ -2486,6 +2633,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (E.open || S.pm) return;
     const stBtn = e.target.closest("[data-status]");
     if (stBtn && S.sel) return setStatus(S.sel, stBtn.dataset.status);
+    if (e.target.closest("[data-kasse]") && S.sel) { e.target.closest(".acts").remove(); return kasseBox(S.sel); }
+    const pb = e.target.closest("[data-pay]"); if (pb && S.sel) return pay(S.sel, pb.dataset.pay);
     let fol = e.target.closest("[data-follow]");
     if (e.target.id === "fGo") { const n = parseInt($("fWeeks").value, 10); if (!(n >= 1 && n <= 52)) { $("fWeeks").setAttribute("aria-invalid", "true"); $("fWeeks").focus(); return; } fol = {dataset: {follow: n}}; }
     if (fol && S.sel) {
