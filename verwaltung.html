@@ -45,7 +45,9 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .rail button{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#cdbcd3}
 .rail button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rail button.on{background:rgba(255,255,255,.12);color:#fff}
-.rail button:disabled{opacity:.35;cursor:default}
+.rail button.soon{opacity:.35;cursor:default}
+.rail button:not(.soon):not(.on):hover{background:rgba(255,255,255,.07);color:#fff}
+.rail button{transition:background .15s,color .15s}
 .top{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
 .top h1{font-size:17px;margin:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .sp{flex:1}
@@ -176,6 +178,14 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ghost span{font-variant-numeric:tabular-nums;opacity:.8}
 .gbuf{position:absolute;background:repeating-linear-gradient(135deg,rgba(255,107,87,.22) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none;z-index:3;transition:top .18s ease,height .18s ease}
 .col{cursor:default}
+.ctip{position:fixed;z-index:70;pointer-events:none;background:var(--plum);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 10px 26px -10px rgba(42,22,51,.6);border:1px solid rgba(255,255,255,.12);opacity:0;transform:var(--from);transition:opacity .14s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
+.ctip.show{opacity:1;transform:none}
+.ctip small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.ctip::before{content:"";position:absolute;width:8px;height:8px;background:var(--plum);transform:rotate(45deg)}
+.ctip.r::before{left:-4px;top:calc(50% - 4px)}
+.ctip.t::before{left:var(--ax,calc(50% - 4px));bottom:-4px}
+.ctip.b::before{left:var(--ax,calc(50% - 4px));top:-4px}
+.ap{transition:left .18s ease,width .18s ease}
 .tip{position:fixed;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px -14px rgba(42,22,51,.45);padding:10px 12px;font-size:13px;line-height:1.45;max-width:260px;pointer-events:none;animation:fadein .12s ease-out}
 .tip b{display:block;font-size:14px}
 .tip span{color:var(--soft)}
@@ -185,8 +195,10 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .swatches label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .swatches label.on{border-style:solid;border-color:var(--coral)}
 .hov{position:absolute;left:3px;right:3px;border-radius:8px;background:rgba(255,107,87,.08);border:1.5px solid rgba(255,107,87,.4);display:flex;align-items:center;gap:7px;padding:0 6px;pointer-events:none;z-index:1;font-size:12px;font-weight:600;color:var(--coralDark);font-variant-numeric:tabular-nums;transition:top .07s ease-out;overflow:hidden}
+.hov.narrow{font-size:0;gap:0;justify-content:center}
 .hov i{width:18px;height:18px;border-radius:50%;background:var(--coral);display:grid;place-items:center;flex:none;box-shadow:0 2px 6px -2px rgba(224,82,63,.6)}
 .hov i svg{width:11px;height:11px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost.one{white-space:nowrap;text-overflow:ellipsis}
 .ghost.one b{display:inline;margin-left:6px}
 /* Eigene Auswahllisten statt der Browser-Standardliste */
 .dd{position:relative}
@@ -425,13 +437,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <div class="app hidden" id="appView">
   <nav class="rail" aria-label="Bereiche">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffffff"/><path d="M15 31 L49 15 L33 49 L30 34 Z" fill="#ff6b57"/></svg>
-    <button title="Statistiken (bald)" aria-label="Statistiken" disabled><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
-    <button class="on" data-page="kalender" title="Kalender" aria-label="Kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
-    <button title="Kunden (bald)" aria-label="Kunden" disabled><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-5"/></svg></button>
-    <button data-page="team" title="Mitarbeiter" aria-label="Mitarbeiter"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
-    <button data-page="schichtplan" title="Schichtplan" aria-label="Schichtplan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button>
-    <button data-page="leistungen" title="Dienstleistungen" aria-label="Dienstleistungen"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></button>
-    <button title="Ressourcen (bald)" aria-label="Ressourcen" disabled><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></button>
+    <button class="soon" data-tip="Statistiken|kommt bald" aria-label="Statistiken, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+    <button class="on" data-page="kalender" data-tip="Kalender|Termine im Überblick" aria-label="Kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+    <button class="soon" data-tip="Kunden|kommt bald" aria-label="Kunden, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-5"/></svg></button>
+    <button data-page="team" data-tip="Mitarbeiter|Team, Farben, Kategorien" aria-label="Mitarbeiter"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+    <button data-page="schichtplan" data-tip="Schichtplan|Arbeitszeiten pro Woche" aria-label="Schichtplan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button>
+    <button data-page="leistungen" data-tip="Dienstleistungen|Leistungen, Preise, Dauer" aria-label="Dienstleistungen"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></button>
+    <button class="soon" data-tip="Ressourcen|kommt bald" aria-label="Ressourcen, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></button>
   </nav>
   <div class="top">
     <h1 id="salonTitle">Kalender</h1>
@@ -449,8 +461,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="bar">
       <button class="btn line" id="todayBtn" style="min-height:40px">Heute</button>
       <div class="nav">
-        <button class="icon" id="prevBtn" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <button class="icon" id="nextBtn" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button class="icon" id="prevBtn" aria-label="Zurück" data-tip="Zurück|Taste ←"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="icon" id="nextBtn" aria-label="Weiter" data-tip="Weiter|Taste →"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <span class="date" id="dateLabel"></span><span class="daysum" id="daySum"></span>
       <div class="sp"></div>
@@ -466,7 +478,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </div>
 
 <aside class="panel" id="panel" aria-label="Termin">
-  <header><h2 id="pTitle">Termin</h2><button class="icon" id="pClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <header><h2 id="pTitle">Termin</h2><button class="icon" id="pClose" aria-label="Schließen" data-tip="Schließen|Taste Esc"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div class="body" id="pBody"></div>
   <footer id="pFoot"></footer>
 </aside>
@@ -654,9 +666,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         ss: (Date.parse(a.starts_at) - dayStart) / 60000, se: (Date.parse(a.ends_at) - dayStart) / 60000}));
       for (const it of lanes(items)) {
         const a = it.a, sv = svc[a.service_id] || {}, ct = cat[sv.category_id] || {}, st = stf[a.staff_id] || {};
-        const w = 100 / it.lanes, left = `calc(${it.lane * w}% + 3px)`, width = `calc(${w}% - 6px)`;
-        if (it.ss > it.s) inner += `<div class="buf" data-for="${a.id}" style="top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}"></div>`;
-        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" style="top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}"></div>`;
+        // In Spalten mit mehreren Mitarbeitern rechts einen Streifen frei lassen, damit man dort neue Termine anlegen kann
+        const base = c.staff.length > 1 ? 86 : 100, w = base / it.lanes, left = `calc(${it.lane * w}% + 3px)`, width = `calc(${w}% - 6px)`;
+        const lw = `data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}"`;
+        if (it.ss > it.s) inner += `<div class="buf" data-for="${a.id}" ${lw} style="top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}"></div>`;
+        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" ${lw} style="top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}"></div>`;
         const cust = a.customer_id ? (S.customers[a.customer_id]?.name || "Kunde") : "";
         const h = Math.max((it.se - it.ss) * px, 18), col = st.color || "#6b5d72";
         const tm = `${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}`;
@@ -664,7 +678,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const txt = h < 34 ? `<span class="one">${cust ? `<b>${esc(cust)}</b> · ` : ""}${esc(sv.name || "")}</span>`
           : h < 50 ? `<span class="t one">${tm}${cust ? `<b>${esc(cust)}</b>` : ""}</span><span class="one">${esc(sv.name || "")}</span>`
           : `<span class="t">${tm}</span><b>${esc(cust || "Ohne Kunde")}</b><span>${esc(sv.name || "")}</span>`;
-        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}" data-id="${a.id}" style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
+        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
           ${txt}${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
       html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" style="height:${H}px">${inner}</div>`;
@@ -889,6 +903,37 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     return api;
   }
 
+  // ---------- Hinweise beim Drüberfahren (statt der grauen Browser-Kästchen) ----------
+  const ctip = {el: null, t: null, for: null};
+  function showCtip(target) {
+    const [title, sub] = target.dataset.tip.split("|");
+    hideCtip(); ctip.for = target;
+    const el = document.createElement("div"); el.className = "ctip"; el.setAttribute("role", "tooltip");
+    el.innerHTML = esc(title) + (sub ? `<small>${esc(sub)}</small>` : "");
+    document.body.appendChild(el); ctip.el = el;
+    const r = target.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    let side = target.closest(".rail") && innerWidth > 700 ? "r" : (r.top - h - 10 > 70 ? "t" : "b"), x, y;
+    if (side === "r") { x = r.right + 12; y = r.top + r.height / 2 - h / 2; el.style.setProperty("--from", "translateX(-6px)"); }
+    else { x = Math.min(innerWidth - w - 6, Math.max(6, r.left + r.width / 2 - w / 2)); y = side === "t" ? r.top - h - 10 : r.bottom + 10; el.style.setProperty("--from", side === "t" ? "translateY(4px)" : "translateY(-4px)"); }
+    el.classList.add(side); el.style.left = x + "px"; el.style.top = y + "px";
+    if (side !== "r") el.style.setProperty("--ax", (r.left + r.width / 2 - x - 4) + "px");
+    requestAnimationFrame(() => el.classList.add("show"));
+  }
+  function hideCtip() { clearTimeout(ctip.t); ctip.for = null; if (ctip.el) { const el = ctip.el; ctip.el = null; el.classList.remove("show"); setTimeout(() => el.remove(), 150); } }
+  if (matchMedia("(hover:hover)").matches) {
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target.closest("[data-tip]");
+      if (t === ctip.for) return;
+      if (!t) { if (ctip.for && !ctip.for.contains(e.target)) hideCtip(); return; }
+      const fast = !!ctip.el; hideCtip(); ctip.for = t;
+      ctip.t = setTimeout(() => ctip.for === t && document.body.contains(t) && showCtip(t), fast ? 0 : 280);
+    });
+    document.addEventListener("mousedown", hideCtip);
+    document.addEventListener("scroll", hideCtip, true);
+  }
+  document.addEventListener("focusin", (e) => { const t = e.target.closest(".rail [data-tip]"); if (t && t.matches(":focus-visible")) showCtip(t); });
+  document.addEventListener("focusout", (e) => { if (e.target.closest("[data-tip]")) hideCtip(); });
+
   // ---------- Termin eintragen ----------
   const normPhone = (raw) => { let p = String(raw || "").replace(/[\s\-\/()]/g, ""); if (p.startsWith("00")) p = "+" + p.slice(2); else if (p.startsWith("0")) p = "+49" + p.slice(1); return /^\+\d{8,15}$/.test(p) ? p : null; };
   const E = {open: false};
@@ -1058,7 +1103,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   }
 
   // ---------- Vorschau im Kalender ----------
-  function clearGhost() { document.querySelectorAll(".gw").forEach((g) => g.remove()); }
+  function clearGhost() { document.querySelectorAll(".gw").forEach((g) => g.remove()); unsqueeze(); }
   function ghostCol() {
     if (!E.open) return null;
     return [...document.querySelectorAll(".col")].find((c) => c.dataset.date === E.date && (c.dataset.staff === E.staffId || (!c.dataset.staff && (!S.staffId || S.staffId === E.staffId))));
@@ -1066,7 +1111,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   function updateGhost() {
     const col = ghostCol();
     document.querySelectorAll(".gw").forEach((g) => { if (g.parentNode !== col) g.remove(); });
+    unsqueeze("g"); hideHov();
     if (!col) return;
+    const multi = !col.dataset.staff, stName = (S.staff.find((x) => x.id === E.staffId) || {}).name || "";
     let gw = col.querySelector(".gw");
     if (!gw) { gw = document.createElement("div"); gw.className = "gw"; col.appendChild(gw); }
     const dayStart = zoned(E.date, "00:00"), px = S.px, y = (ms) => ((ms - dayStart) / 60000 - S.w0) * px;
@@ -1077,14 +1124,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     ch.forEach((c) => {
       if (c.s > c.bs) parts.push(["gbuf", y(c.bs), (c.s - c.bs) / 60000 * px, ""]);
       const gh = Math.max((c.e - c.s) / 60000 * px, 20), one = gh < 38, last = c === ch[ch.length - 1];
-      parts.push([`ghost${one ? " one" : ""}${clash(c) ? " clash" : ""}`, y(c.s), gh, `<span>${hhmm(c.s)}–${hhmm(c.e)}</span><b>${esc(c.sv.name)}</b>${last ? '<span class="rs" aria-hidden="true"></span>' : ""}`]);
+      parts.push([`ghost${one ? " one" : ""}${clash(c) ? " clash" : ""}`, y(c.s), gh, `<span>${hhmm(c.s)}–${hhmm(c.e)}${multi ? " · " + esc(stName) : ""}</span><b>${esc(c.sv.name)}</b>${last ? '<span class="rs" aria-hidden="true"></span>' : ""}`]);
       if (c.be > c.e) parts.push(["gbuf", y(c.e), (c.be - c.e) / 60000 * px, ""]);
     });
     while (gw.children.length > parts.length) gw.lastChild.remove();
+    // Vorschau nie über einem Termin: rechts daneben, notfalls die Termine kurz schmaler machen
+    const W = col.clientWidth, gTop = Math.min(...parts.map((x) => x[1])), gBot = Math.max(...parts.map((x) => x[1] + x[2]));
+    let L = occupiedRight(col, gTop, gBot);
+    if (L && W - L < Math.min(140, W * 0.45)) L = squeeze(col, gTop, gBot, Math.round(W * 0.55));
     parts.forEach(([cls, top, h, html], i) => {
       let el = gw.children[i];
       if (!el || el.className !== cls) { const n = document.createElement("div"); n.className = cls; el ? gw.replaceChild(n, el) : gw.appendChild(n); el = n; }
-      el.style.cssText = `top:${top}px;height:${h}px;left:3px;right:3px`;
+      el.style.cssText = `top:${top}px;height:${h}px;left:calc(${(L / W * 100).toFixed(3)}% + 3px);right:3px`;
       if (el.innerHTML !== html) el.innerHTML = html;
     });
   }
@@ -1193,7 +1244,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   // 12 gut unterscheidbare Farben (verschiedene Farbtöne), dazu eigene Farbe möglich
   const STAFF_COLORS = ["#e8505b", "#e07a3f", "#d99a14", "#8a9a1f", "#2f9e6b", "#14a3a3", "#2b8fd6", "#3f5fd1", "#8a5cd6", "#c94fb0", "#9c6b45", "#6b5d72"];
   const hm = (t) => String(t || "").slice(0, 5);
-  const avatar = (st, cls = "") => `<span class="av ${cls}" style="background:${esc(st.color || "var(--plum)")}" title="${esc(st.name)}">${esc(initials(st.name))}</span>`;
+  const avatar = (st, cls = "") => `<span class="av ${cls}" style="background:${esc(st.color || "var(--plum)")}" data-tip="${esc(st.name)}">${esc(initials(st.name))}</span>`;
 
   function go(page, push = true) {
     if (!PAGES.includes(page)) page = "kalender";
@@ -1203,7 +1254,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (push) history.replaceState(null, "", "#" + page);
     if (page === "kalender") { render.scrolled = false; refresh(); } else renderPage();
   }
-  document.querySelector(".rail").addEventListener("click", (e) => { const b = e.target.closest("[data-page]"); if (b) go(b.dataset.page); });
+  document.querySelector(".rail").addEventListener("click", (e) => { const b = e.target.closest("[data-page]"); if (b) { hideCtip(); go(b.dataset.page); } });
 
   async function loadMaster() {
     const sid = S.salon.id;
@@ -1379,8 +1430,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <div class="sec"><label class="flab" for="mName">Name</label><input id="mName" value="${esc(st.name)}" placeholder="z. B. Lina" autocomplete="off">
         <label class="flab">Farbe <span>(Streifen im Kalender)</span></label>
         <div class="swatches" id="mSw">${STAFF_COLORS.map((col) => { const u = usedBy(col);
-          return `<button type="button" class="${col === st.color.toLowerCase() ? "on" : ""}${u ? " used" : ""}" data-col="${col}" ${u ? `data-who="${esc(initials(u.name))}" title="Schon vergeben an ${esc(u.name)}"` : ""} style="background:${col}" aria-label="Farbe ${col}${u ? ", schon vergeben an " + esc(u.name) : ""}"></button>`; }).join("")}
-          <label class="${custom ? "on" : ""}" title="Eigene Farbe wählen" style="${custom ? `background:${esc(st.color)};border-style:solid` : ""}">${custom ? "" : "+"}<input type="color" id="mCustom" value="${esc(st.color)}" aria-label="Eigene Farbe wählen"></label></div>
+          return `<button type="button" class="${col === st.color.toLowerCase() ? "on" : ""}${u ? " used" : ""}" data-col="${col}" ${u ? `data-who="${esc(initials(u.name))}" data-tip="Schon vergeben|an ${esc(u.name)}"` : ""} style="background:${col}" aria-label="Farbe ${col}${u ? ", schon vergeben an " + esc(u.name) : ""}"></button>`; }).join("")}
+          <label class="${custom ? "on" : ""}" data-tip="Eigene Farbe wählen" style="${custom ? `background:${esc(st.color)};border-style:solid` : ""}">${custom ? "" : "+"}<input type="color" id="mCustom" value="${esc(st.color)}" aria-label="Eigene Farbe wählen"></label></div>
         <p class="hint" style="margin:8px 2px 0">Farben mit Kürzel sind schon vergeben. Gut unterscheidbar sind etwa 12 Farben, danach helfen die Namen im Kalender.</p></div>
       <div class="sec"><span class="lab">Bietet an</span>
         <div class="spick" id="mCats">${cats.map((c) => `<button type="button" class="pchip${on.has(c.id) ? " on" : ""}" data-cat="${c.id}" aria-pressed="${on.has(c.id)}" style="padding-left:12px"><i class="dot" style="background:${esc(c.color)};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);margin:0"></i>${esc(c.name)}</button>`).join("") || '<span class="hint">Noch keine Kategorien angelegt.</span>'}</div>
@@ -1558,6 +1609,37 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   $("todayBtn").addEventListener("click", () => { S.date = dateOf(Date.now()); render.scrolled = false; refresh(); });
   $("vDay").addEventListener("click", () => { S.view = "day"; refresh(); });
   $("vWeek").addEventListener("click", () => { S.view = "week"; refresh(); });
+  // Rechte Kante der Termine, die in einer Spalte zwischen top und bot (Pixel) liegen
+  // (gerechnet mit der gespeicherten Lage, nicht mit der gerade animierten Breite)
+  const overl = (col, top, bot) => [...col.querySelectorAll(".ap:not(.dragging), .buf")].filter((el) => el.offsetTop < bot - 1 && el.offsetTop + el.offsetHeight > top + 1);
+  function occupiedRight(col, top, bot) {
+    const W = col.clientWidth;
+    return Math.max(0, ...overl(col, top, bot).map((el) => {
+      const sq = el.dataset.sq ? +el.dataset.sqf : 1;
+      return ((+el.dataset.l + +el.dataset.w) * sq) / 100 * W; }));
+  }
+  // Termine kurz schmaler machen, damit rechts Platz für die Vorschau ist
+  function squeeze(col, top, bot, keep, kind = "g") {
+    const els = overl(col, top, bot), W = col.clientWidth;
+    const right = Math.max(0, ...els.map((el) => (+el.dataset.l + +el.dataset.w) / 100 * W)); if (!right) return 0;
+    const f = keep / right;
+    els.forEach((el) => { if (!el.dataset.sq) { el._ol = el.style.left; el._ow = el.style.width; } el.dataset.sq = kind; el.dataset.sqf = f;
+      el.style.left = `calc(${(+el.dataset.l * f).toFixed(3)}% + 3px)`; el.style.width = `calc(${(+el.dataset.w * f).toFixed(3)}% - 6px)`; });
+    return keep;
+  }
+  function unsqueeze(kind) { document.querySelectorAll(kind ? `[data-sq="${kind}"]` : "[data-sq]").forEach((el) => { el.style.left = el._ol; el.style.width = el._ow; delete el.dataset.sq; delete el.dataset.sqf; }); }
+  // In Spalten mit mehreren Mitarbeitern (Wochenansicht Team): wer ist zu der Zeit frei?
+  function pickFreeStaff(col, m0, m1, prefer) {
+    if (col.dataset.staff) return col.dataset.staff;
+    const ids = S.staffId ? [S.staffId] : S.staff.map((x) => x.id);
+    const dayStart = zoned(col.dataset.date, "00:00"), a = dayStart + m0 * 60000, b = dayStart + m1 * 60000, wd = weekday(col.dataset.date);
+    const free = ids.filter((id) => !S.apps.some((x) => x.staff_id === id && x.status !== "no_show" && Date.parse(x.block_start) < b && a < Date.parse(x.block_end)));
+    const shift = free.filter((id) => S.shifts.some((x) => x.staff_id === id && x.weekday === wd && toMin(x.starts) <= m0 && m1 <= toMin(x.ends)));
+    if (prefer && shift.includes(prefer)) return prefer;
+    return shift[0] || (prefer && free.includes(prefer) ? prefer : free[0]) || prefer || ids[0];
+  }
+  const ghostMinutes = () => { const ch = chain(); return ch.length ? Math.round((ch[ch.length - 1].be - ch[0].bs) / 60000) : (E.phDur || 30); };
+
   // Ist an dieser Stelle schon jemand beschäftigt? (Tagesspalte: dieser Mitarbeiter; Wochenspalte: alle)
   function busyAt(col, m0, m1, ignoreId) {
     const dayStart = zoned(col.dataset.date, "00:00"), a = dayStart + m0 * 60000, b = dayStart + m1 * 60000;
@@ -1585,8 +1667,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const k = Math.round(dy / (5 * S.px));
     if (G.mode === "move") {
       const col = [...document.querySelectorAll(".col")].find((c) => { const r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; });
-      if (col) { E.date = col.dataset.date; if (col.dataset.staff && col.dataset.staff !== E.staffId) { E.staffId = col.dataset.staff; E.staffDD.set(E.staffId); } }
       const st = Math.min(23 * 60 + 55, Math.max(S.w0, G.start0 + k * 5));
+      if (col) { E.date = col.dataset.date; const ns = pickFreeStaff(col, st, st + ghostMinutes(), E.staffId); if (ns !== E.staffId) { E.staffId = ns; E.staffDD.set(E.staffId); } }
       E.time = fmtMin(st); E.timeTP.set(E.time); E.dateDP.set(E.date);
     } else {
       const d = Math.max(5, G.dur0 + k * 5);
@@ -1666,7 +1748,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   // Hover: Plus an der Stelle, wo ein Klick den Termin anlegen würde
   const PLUS = '<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>';
-  const hideHov = () => document.querySelectorAll(".hov").forEach((h) => h.remove());
+  const hideHov = () => { document.querySelectorAll(".hov").forEach((h) => h.remove()); unsqueeze("h"); };
   let tipT, tipFor = null;
   function hideTip() { clearTimeout(tipT); tipFor = null; const t = $("tip"); if (t) t.remove(); }
   if (matchMedia("(hover:hover)").matches) {
@@ -1675,11 +1757,19 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       if (!col || D.a || G.on || e.target.closest(".ap,.abs,.ghost,.gbuf")) return hideHov();
       const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / S.px / 15) * 15;
       if (busyAt(col, m, m + 15)) return hideHov();
+      const gw = E.open && col.querySelector(".gw");
+      if (gw && [...gw.children].some((g) => g.offsetTop < (m + 15 - S.w0) * S.px && g.offsetTop + g.offsetHeight > (m - S.w0) * S.px)) return hideHov();
       let h = col.querySelector(".hov");
       if (!h) { hideHov(); h = document.createElement("div"); h.className = "hov"; col.appendChild(h); }
       const t = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-      h.style.top = (m - S.w0) * S.px + "px"; h.style.height = Math.max(15 * S.px, 22) + "px";
-      if (h.dataset.t !== t) { h.dataset.t = t; h.innerHTML = PLUS + t; }
+      const hTop = (m - S.w0) * S.px, hH = Math.max(15 * S.px, 22), W = col.clientWidth;
+      if (h.dataset.t !== `${m}`) unsqueeze("h");
+      let L = occupiedRight(col, hTop, hTop + hH);
+      // Plus immer rechts neben vorhandenen Terminen, notfalls Termine kurz zusammenrücken
+      if (L && W - L < Math.min(140, W * 0.45)) L = squeeze(col, hTop, hTop + hH, Math.round(W * 0.55), "h");
+      h.style.top = hTop + "px"; h.style.height = hH + "px"; h.style.left = `calc(${(L / W * 100).toFixed(3)}% + 3px)`;
+      h.classList.toggle("narrow", col.clientWidth - L < 90);
+      if (h.dataset.tt !== t) { h.dataset.tt = t; h.dataset.t = `${m}`; h.innerHTML = PLUS + t; }
     });
     $("grid").addEventListener("mouseleave", () => { hideHov(); hideTip(); });
     // Kurzinfo beim Drüberfahren über einen Termin
@@ -1714,10 +1804,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (busyAt(col, m, m + 15)) return toast("Zu dieser Zeit ist schon ein Termin. Daneben bei einem anderen Mitarbeiter ist noch Platz.");
     const time = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
     if (E.open) { // Vorschau verschieben statt neu anfangen
-      E.date = col.dataset.date; E.time = time; if (col.dataset.staff) E.staffId = col.dataset.staff;
+      E.date = col.dataset.date; E.time = time; E.staffId = pickFreeStaff(col, m, m + ghostMinutes(), E.staffId);
       E.dateDP.set(E.date); E.timeTP.set(E.time); E.staffDD.set(E.staffId); refreshMeta(); return;
     }
-    openEditor({date: col.dataset.date, time, staffId: col.dataset.staff || S.staffId});
+    openEditor({date: col.dataset.date, time, staffId: pickFreeStaff(col, m, m + 30, S.staffId)});
   });
   $("newBtn").addEventListener("click", () => {
     const now = Date.now(), d = S.date, m = d === dateOf(now) ? Math.ceil((minOfDay(now) + 1) / 15) * 15 : (work0() ?? 570) + 30;
