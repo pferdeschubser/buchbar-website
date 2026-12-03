@@ -82,19 +82,27 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--off) 0 6px,transparent 6px 12px)}
 .col .lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hour)),repeating-linear-gradient(to bottom,var(--line2) 0 1px,transparent 1px calc(var(--hour)/2));pointer-events:none}
 .work{position:absolute;left:0;right:0;background:var(--bg)}
-.abs{position:absolute;left:3px;right:3px;border-radius:8px;background:repeating-linear-gradient(135deg,light-dark(#e4dce2,#3a2f3f) 0 6px,light-dark(#efe9ed,#2c2330) 6px 12px);font-size:12px;color:var(--soft);padding:4px 6px;overflow:hidden}
+.abs[data-abs]{cursor:pointer}
+.abs[data-abs]:hover{filter:brightness(.97);box-shadow:inset 0 0 0 1.5px var(--line)}
+.abs{border-left:4px solid var(--c,#6b5d72);position:absolute;z-index:2;border-radius:8px;background:repeating-linear-gradient(135deg,light-dark(#e4dce2,#3a2f3f) 0 6px,light-dark(#efe9ed,#2c2330) 6px 12px);font-size:12px;color:var(--soft);padding:4px 6px;overflow:hidden}
 .ap{position:absolute;z-index:2;border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;border:0;border-left:4px solid;text-align:left;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .ap{container-type:inline-size}
 @container (max-width: 54px){.ap > :not(.rs){visibility:hidden}}
 .ap .one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap .one b{display:inline}
+.ap span.one > *{display:inline}
+.ghost{container-type:inline-size}
+@container (max-width: 110px){.ghost .end,.ghost .who{display:none}}
+@container (max-width: 70px){.ghost b{display:none}}
+.ap b.one{display:block}
+.ap.editing{opacity:.25;pointer-events:none}
 .ap .t b{display:inline;font-weight:650;margin-left:4px}
 .ap:hover{filter:brightness(.97)}
 .ap b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap .t{font-variant-numeric:tabular-nums;opacity:.75}
 .ap.done{opacity:.55}
-.buf{position:absolute;z-index:2;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 42%,transparent) 0 3px,color-mix(in srgb,var(--c) 10%,var(--bg)) 3px 8px);border:1px dashed color-mix(in srgb,var(--c) 70%,transparent);border-left:4px solid var(--c);border-radius:0 0 6px 6px;pointer-events:none;font-size:10px;font-weight:700;line-height:1;color:var(--ink);display:flex;align-items:center;padding-left:6px;overflow:hidden;white-space:nowrap;transition:left .18s ease,width .18s ease}
+.buf{position:absolute;z-index:2;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--bg)) 0 7px,color-mix(in srgb,var(--c) 12%,var(--bg)) 7px 14px);border-left:4px solid var(--c);border-radius:0 0 6px 6px;pointer-events:none;font-size:10px;font-weight:700;line-height:1;color:var(--ink);display:flex;align-items:center;padding-left:6px;overflow:hidden;white-space:nowrap;transition:left .18s ease,width .18s ease}
 .buf span{background:var(--bg);border-radius:4px;padding:1px 4px}
 .buf.pre{border-radius:6px 6px 0 0}
 .ap.hn{border-bottom-left-radius:0;border-bottom-right-radius:0}
@@ -170,6 +178,8 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .pill svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-size:14px;transition:background .15s,color .15s,border-color .15s}
+.modetabs{margin-bottom:12px}
+.modetabs button{flex:1}
 .tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
 .warn{background:light-dark(#fff6e0,#2c2412);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;animation:drop .18s ease-out}
 .f .err{margin:0 0 12px}
@@ -192,6 +202,13 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .btn:disabled{background:light-dark(#e9e2e7,#30283a);color:var(--soft);opacity:1;cursor:not-allowed}
 .miss{margin:0 0 8px;font-size:13px;color:var(--soft);width:100%}
 .miss b{color:var(--ink);font-weight:600}
+.ctab td small{display:block;color:var(--soft);font-size:12px;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctab td b{font-weight:600;font-size:14px}
+.ctab .num{text-align:right;font-variant-numeric:tabular-nums}
+.ctab{min-width:760px}
+.sorth{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;letter-spacing:inherit;text-transform:inherit}
+.sorth.on{color:var(--ink)}
+.cqin{width:100%;font:16px inherit;font-family:inherit;padding:11px 40px 11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
 .holtab{width:100%;border-collapse:collapse}
 .holtab td{padding:9px 6px;border-top:1px solid var(--line);font-size:14px}
 .holtab tr:first-child td{border-top:0}
@@ -469,7 +486,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffffff"/><path d="M15 31 L49 15 L33 49 L30 34 Z" fill="#ff6b57"/></svg>
     <button class="soon" data-tip="Statistiken|kommt bald" aria-label="Statistiken, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
     <button class="on" data-page="kalender" data-tip="Kalender|Termine im Überblick" aria-label="Kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
-    <button class="soon" data-tip="Kunden|kommt bald" aria-label="Kunden, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-5"/></svg></button>
+    <button data-page="kunden" data-tip="Kunden|Kartei, Verlauf, Notizen" aria-label="Kunden"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-5"/></svg></button>
     <button data-page="team" data-tip="Mitarbeiter|Team, Farben, Kategorien" aria-label="Mitarbeiter"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
     <button data-page="schichtplan" data-tip="Schichtplan|Arbeitszeiten pro Woche" aria-label="Schichtplan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button>
     <button data-page="leistungen" data-tip="Dienstleistungen|Leistungen, Preise, Dauer" aria-label="Dienstleistungen"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></button>
@@ -612,7 +629,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const sid = S.salon.id;
     const [apps, abs] = await Promise.all([
       rest(`appointments?select=id,staff_id,service_id,customer_id,starts_at,ends_at,block_start,block_end,status,source,price_cents,note,created_at&salon_id=eq.${sid}&status=in.(booked,done,no_show)&block_start=lt.${encodeURIComponent(t)}&block_end=gt.${encodeURIComponent(f)}&order=starts_at`),
-      rest(`absences?select=staff_id,kind,starts_at,ends_at,note&salon_id=eq.${sid}&starts_at=lt.${encodeURIComponent(t)}&ends_at=gt.${encodeURIComponent(f)}`)]);
+      rest(`absences?select=id,staff_id,kind,starts_at,ends_at,note&salon_id=eq.${sid}&starts_at=lt.${encodeURIComponent(t)}&ends_at=gt.${encodeURIComponent(f)}`)]);
     S.apps = apps; S.absences = abs;
     const need = [...new Set(apps.map((a) => a.customer_id).filter((id) => id && !S.customers[id]))];
     if (need.length) {
@@ -632,7 +649,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   const closureOn = (d) => (S.closures || []).find((c) => d >= c.starts_on && d <= c.ends_on);
   const closedName = (c) => c ? (c.holiday || (c.reason || "Geschlossen").replace(/^Feiertag: /, "")) : "";
-  const GUT = 46;
+  const GUT = 58;
   function columns() {
     const [from] = range();
     const staff = S.staffId ? S.staff.filter((s) => s.id === S.staffId) : S.staff;
@@ -673,7 +690,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (!cols.length) { $("grid").innerHTML = `<p class="empty">Noch keine Mitarbeiter angelegt.</p>`; return; }
     const [w0, w1] = hoursWindow();
     // Stunden so hoch machen, dass der Tag den Bildschirm füllt (mindestens 60 px pro Stunde)
-    const avail = $("grid").clientHeight - 40, hourPx = Math.max(60, Math.floor(avail / ((w1 - w0) / 60)));
+    // Feste, gut lesbare Stundenhöhe (15 Min = 25 px): man scrollt durch den Tag; nur auf sehr hohen Bildschirmen wird gestreckt
+    const avail = $("grid").clientHeight - 40, hourPx = Math.max(100, Math.floor(avail / ((w1 - w0) / 60)));
     $("grid").style.setProperty("--hour", hourPx + "px");
     const px = hourPx / 60, H = (w1 - w0) * px; S.px = px;
     const tpl = `56px repeat(${cols.length}, minmax(${S.view === "day" ? 150 : 110}px, 1fr))`;
@@ -696,19 +714,23 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       // Arbeitszeit (hell), sonst schraffiert
       const work = S.shifts.filter((s) => s.weekday === wd && mine(s.staff_id)).map((s) => [toMin(s.starts), toMin(s.ends)]);
       for (const [a, b] of work) inner += `<div class="work" style="top:${y(a)}px;height:${(b - a) * px}px"></div>`;
-      // Abwesenheiten
-      for (const ab of S.absences.filter((x) => mine(x.staff_id))) {
-        const s = Math.max(Date.parse(ab.starts_at), dayStart), e = Math.min(Date.parse(ab.ends_at), zoned(addDays(c.date, 1), "00:00"));
-        if (e <= s) continue;
-        const sm = (s - dayStart) / 60000, em = (e - dayStart) / 60000;
-        const kind = {vacation: "Urlaub", sick: "Krank", block: "Geblockt", other: "Abwesend"}[ab.kind] || "Abwesend";
-        inner += `<div class="abs" style="top:${y(sm)}px;height:${(em - sm) * px}px">${kind}${ab.note ? " · " + esc(ab.note) : ""}${S.view === "week" && c.staff.length > 1 ? " · " + esc(stf[ab.staff_id]?.name) : ""}</div>`;
-      }
+      // Abwesenheiten (nur der Teil an diesem Tag, auf die angezeigten Stunden begrenzt) – werden wie Termine nebeneinander gelegt
+      const absItems = S.absences.filter((x) => mine(x.staff_id)).map((ab) => {
+        const s0 = Math.max(Date.parse(ab.starts_at), dayStart), e0 = Math.min(Date.parse(ab.ends_at), zoned(addDays(c.date, 1), "00:00"));
+        if (e0 <= s0) return null;
+        const sm = Math.max(w0, (s0 - dayStart) / 60000), em = Math.min(w1, (e0 - dayStart) / 60000);
+        return em > sm ? {ab, s: sm, e: em, ss: sm, se: em} : null; }).filter(Boolean);
       // Termine
       const items = S.apps.filter((a) => mine(a.staff_id) && dateOf(Date.parse(a.starts_at)) === c.date).map((a) => ({
         a, s: (Date.parse(a.block_start) - dayStart) / 60000, e: (Date.parse(a.block_end) - dayStart) / 60000,
         ss: (Date.parse(a.starts_at) - dayStart) / 60000, se: (Date.parse(a.ends_at) - dayStart) / 60000}));
-      for (const it of lanes(items)) {
+      for (const it of lanes(items.concat(absItems))) {
+        if (it.ab) {
+          const ab = it.ab, gut = c.staff.length > 1 ? GUT : 0, w = 100 / it.lanes;
+          const kind = {vacation: "Urlaub", sick: "Krank", block: "Geblockt", other: "Abwesend"}[ab.kind] || "Abwesend";
+          inner += `<div class="abs" data-abs="${ab.id}" data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}" data-g="${it.g}" style="--c:${esc((stf[ab.staff_id] || {}).color || "#6b5d72")};top:${y(it.s)}px;height:${(it.e - it.s) * px}px;left:calc((100% - ${gut}px) * ${(it.lane * w / 100).toFixed(5)} + 3px);width:calc((100% - ${gut}px) * ${(w / 100).toFixed(5)} - 6px)">${kind}${ab.note ? " · " + esc(ab.note) : ""}${c.staff.length > 1 ? " · " + esc(stf[ab.staff_id]?.name || "") : ""}</div>`;
+          continue;
+        }
         const a = it.a, sv = svc[a.service_id] || {}, ct = cat[sv.category_id] || {}, st = stf[a.staff_id] || {};
         // In Spalten mit mehreren Mitarbeitern rechts einen Streifen frei lassen, damit man dort neue Termine anlegen kann
         // In Spalten mit mehreren Mitarbeitern bleibt rechts ein Streifen frei, dort kann man neue Termine anlegen
@@ -724,10 +746,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const preM = Math.round(it.ss - it.s), postM = Math.round(it.e - it.se);
         const tm = `${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}`, bufTxt = preM || postM ? `<small class="bt">${preM ? `+${preM} vorher` : ""}${preM && postM ? " · " : ""}${postM ? `+${postM} nachher` : ""}</small>` : "";
         // je nach Höhe: eine Zeile (Kunde · Leistung), zwei Zeilen oder drei Zeilen
-        const txt = h < 34 ? `<span class="one">${cust ? `<b>${esc(cust)}</b> · ` : ""}${esc(sv.name || "")}</span>`
-          : h < 50 ? `<span class="t one">${tm}${cust ? `<b>${esc(cust)}</b>` : ""}</span><span class="one">${esc(sv.name || "")}</span>`
-          : `<span class="t">${tm}${bufTxt}</span><b>${esc(cust || "Ohne Kunde")}</b><span>${esc(sv.name || "")}</span>`;
-        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
+        // Uhrzeit und Leistung immer; der Kundenname nur, wenn Platz ist
+        const startT = hhmm(Date.parse(a.starts_at));
+        const txt = h < 34 ? `<span class="one"><span class="t">${startT}</span> <b>${esc(sv.name || "")}</b></span>`
+          : h < 54 ? `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b>`
+          : `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b><span class="one">${esc(cust || "Ohne Kunde")}</span>`;
+        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${E.open && a.id === E.editId ? " editing" : ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
           ${txt}${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
       html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" data-gut="${c.staff.length > 1 ? GUT : 0}" style="height:${H}px">${inner}</div>`;
@@ -804,7 +828,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           <span class="fcustom">in <input id="fWeeks" type="number" min="1" max="52" inputmode="numeric" placeholder="5" aria-label="Anzahl Wochen"> Wochen <button type="button" class="btn soft" id="fGo">Los</button></span></div>
         <p class="hint" style="margin:8px 2px 0">Gleiche Leistungen, gleiche Uhrzeit, gleicher Mitarbeiter. Vor dem Speichern noch änderbar.</p></div>
       <div id="pConfirm"></div>`;
-    $("pFoot").innerHTML = a.status === "booked" ? `<button class="btn danger" id="cancelBtn">Termin absagen</button>` : "";
+    $("pFoot").innerHTML = a.status === "booked" ? `<div class="ftrow"><button class="btn danger" id="cancelBtn">Termin absagen</button><button class="btn" id="editBtn">Bearbeiten</button></div>` : "";
     if (c && $("waBtn")) {
       const grp = visitGroup(a), names = grp.map((x) => svcById(x.service_id).name).filter(Boolean).join(", ");
       const msg = `Hallo ${c.name.split(" ")[0]}, wir möchten Sie an Ihren Termin bei ${S.salon.name} erinnern: ${label(dateOf(sMs), {weekday: "long", day: "numeric", month: "long"})} um ${hhmm(Date.parse(grp[0].starts_at))} Uhr${names ? ` (${names})` : ""}. Falls Sie nicht kommen können, geben Sie uns bitte kurz Bescheid. Viele Grüße, ${S.salon.name}`;
@@ -835,7 +859,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   function showPanel(wide) {
     const p = $("panel"); p.classList.toggle("wide", wide); p.classList.add("open"); document.body.classList.add("panel-open");
   }
-  const closePanel = () => { $("panel").classList.remove("open"); document.body.classList.remove("panel-open"); S.sel = null; E.open = false; S.pm = null; clearGhost(); };
+  const closePanel = () => { const wasEdit = E.open && E.editId; $("panel").classList.remove("open"); document.body.classList.remove("panel-open"); S.sel = null; E.open = false; E.editId = null; S.pm = null; clearGhost(); if (wasEdit) render(); };
 
   function toast(msg, action) {
     const t = $("toast"); t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action.label)}</button>` : ""}`;
@@ -939,7 +963,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const hs = S.hours.length ? Math.min(...S.hours.map((h) => toMin(h.opens))) : 480, he = S.hours.length ? Math.max(...S.hours.map((h) => toMin(h.closes))) : 1200;
     const list = []; for (let m = Math.max(0, Math.floor(hs / 60) * 60 - 60); m <= Math.min(23 * 60 + 45, he + 60); m += 15) list.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
     host.classList.add("dd", "tp");
-    host.innerHTML = `<input id="eTime" type="text" inputmode="numeric" autocomplete="off" aria-label="Uhrzeit"><span class="uhr">Uhr</span><div class="dd-menu" role="listbox" hidden></div>`;
+    host.innerHTML = `<input id="${cfg.id || "eTime"}" type="text" inputmode="numeric" autocomplete="off" aria-label="${esc(cfg.label || "Uhrzeit")}"><span class="uhr">Uhr</span><div class="dd-menu" role="listbox" hidden></div>`;
     const inp = host.querySelector("input"), menu = host.querySelector(".dd-menu");
     const drawList = () => { menu.innerHTML = list.map((t) => `<button type="button" role="option" tabindex="-1" class="dd-opt${t === api.value ? " on" : ""}" data-t="${t}">${t}</button>`).join(""); };
     api.set = (v) => { api.value = v; inp.value = v; inp.removeAttribute("aria-invalid"); };
@@ -1024,10 +1048,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     }
     S.pm = null;
     E.phDur = 30;
-    Object.assign(E, {open: true, items: pre.items ? pre.items.map((x) => ({...x})) : [], customer: pre.customer || null, newCust: false, hits: [], busy: false, source: "phone",
-      date: pre.date, time: pre.time, staffId: pre.staffId || S.staff[0].id, picker: !pre.items, pq: "", hist: null});
-    $("pTitle").textContent = "Neuer Termin";
+    Object.assign(E, {open: true, items: pre.items ? pre.items.map((x) => ({...x})) : [], customer: pre.customer || null, newCust: false, hits: [], busy: false, source: pre.source || "phone",
+      date: pre.date, time: pre.time, staffId: pre.staffId || S.staff[0].id, picker: !pre.items, pq: "", hist: null, editId: pre.editId || null});
+    const edit = !!E.editId;
+    $("pTitle").textContent = edit ? "Termin bearbeiten" : "Neuer Termin";
     $("pBody").innerHTML = `<form class="f" id="ef" novalidate>
+      ${edit ? "" : `<div class="tabs modetabs"><button type="button" class="on">Termin</button><button type="button" id="toAbs">Abwesenheit / Blocker</button></div>`}
       <div class="sec"><div class="staffdd" id="eStaffDD"></div></div>
       <div class="sec"><span class="lab">Kunde</span><div id="custBox"></div></div>
       <div class="sec"><span class="lab">Leistungen</span><div id="items"></div><div id="pickBox"></div></div>
@@ -1036,12 +1062,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           <div class="inputs"><div id="eDateDD"></div><div id="eTimeDD"></div></div>
           <span class="pill" id="ePill"></span><span class="range" id="eRange"></span></div></div>
       <div class="sec"><span class="lab">Wie kam der Termin?</span>
-        <div class="tabs" id="srcTabs"><button type="button" data-s="phone" class="on">Telefon</button><button type="button" data-s="walk_in">Vor Ort</button></div></div>
-      <div class="sec"><span class="lab">Interne Notiz</span><textarea id="eNote" placeholder="Notiz hinzufügen …" aria-label="Interne Notiz"></textarea>
+        <div class="tabs" id="srcTabs">${E.source === "online" ? `<button type="button" data-s="online" class="on">Online</button>` : ""}<button type="button" data-s="phone" class="${E.source === "phone" ? "on" : ""}">Telefon</button><button type="button" data-s="walk_in" class="${E.source === "walk_in" ? "on" : ""}">Vor Ort</button></div></div>
+      <div class="sec"><span class="lab">Interne Notiz</span><textarea id="eNote" placeholder="Notiz hinzufügen …" aria-label="Interne Notiz">${esc(pre.note || "")}</textarea>
         <p class="hint" style="margin:6px 2px 0">Nur intern sichtbar.</p></div>
       <div id="eWarn"></div><p class="err hidden" id="eErr" role="alert"></p>
     </form>`;
-    $("pFoot").innerHTML = `<p class="miss" id="eMiss"></p><div class="sum"><span>Gesamt</span><b id="eSum">0,00 €</b></div><button class="btn wide" id="eSave" style="margin-top:4px" disabled>Termin erstellen</button>`;
+    $("pFoot").innerHTML = `<p class="miss" id="eMiss"></p><div class="sum"><span>Gesamt</span><b id="eSum">0,00 €</b></div><button class="btn wide" id="eSave" style="margin-top:4px" disabled>${edit ? "Änderungen speichern" : "Termin erstellen"}</button>`;
     E.ghostShown = false;
     const staffOpt = () => S.staff.map((s) => ({value: s.id, label: s.name, color: s.color}));
     E.staffDD = dropdown($("eStaffDD"), {label: "Mitarbeiter", value: E.staffId, options: staffOpt(),
@@ -1052,6 +1078,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     E.timeTP = timePicker($("eTimeDD"), {value: E.time, onChange: (v) => { E.time = v; refreshMeta(); goToGhost(false); }});
     renderCust(); renderItems(); renderPicker(); refreshMeta();
     showPanel(true);
+    if (edit) render();
     goToGhost(true);
     setTimeout(() => $("pq") && $("pq").focus(), 280);
   }
@@ -1119,7 +1146,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   }
   function renderPicker() {
     const box = $("pickBox");
-    if (!E.picker) { box.innerHTML = `<button type="button" class="addsvc" id="addSvc">+ ${E.items.length ? "Weitere Dienstleistung hinzufügen" : "Dienstleistung hinzufügen"}</button>`; return; }
+    if (!E.picker) { box.innerHTML = `<button type="button" class="addsvc" id="addSvc">${E.editId ? "Andere Leistung wählen" : `+ ${E.items.length ? "Weitere Dienstleistung hinzufügen" : "Dienstleistung hinzufügen"}`}</button>`; return; }
     box.innerHTML = `<div class="picker"><input id="pq" type="search" placeholder="Dienstleistung suchen …" autocomplete="off" aria-label="Dienstleistung suchen" value="${esc(E.pq)}"><div class="list" id="plist"></div>
       ${E.items.length ? `<button type="button" class="link" id="pickClose" style="padding-left:6px">Fertig</button>` : ""}</div>`;
     renderPickList();
@@ -1151,8 +1178,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const clash = S.apps.some((x) => x.staff_id === E.staffId && ch.some((c) => Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end)));
       if (clash) warns.push(`${esc(st.name)} hat zu dieser Zeit schon einen Termin.`);
     }
+    const KIND = {vacation: "Urlaub", sick: "krank", block: "geblockt", other: "abwesend"};
+    const abs = ch.length && S.absences.find((x) => x.staff_id === E.staffId && Date.parse(x.starts_at) < ch[ch.length - 1].be && ch[0].bs < Date.parse(x.ends_at));
+    if (abs) warns.unshift(`${esc(st.name)} ist zu dieser Zeit ${KIND[abs.kind] || "abwesend"}${abs.note ? ` (${esc(abs.note)})` : ""}.`);
     const cl = closureOn(E.date); if (cl) warns.unshift(`Der Salon ist an diesem Tag geschlossen (${esc(closedName(cl))}).`);
-    E.clash = ch.some((c) => S.apps.some((x) => x.staff_id === E.staffId && x.status !== "no_show" && Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end)));
+    E.clash = ch.some((c) => S.apps.some((x) => x.staff_id === E.staffId && occ(x) && Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end)));
     $("eWarn").innerHTML = warns.length ? `<div class="warn">${warns.join("<br>")}</div>` : "";
     updateSaveState();
     updateGhost();
@@ -1198,12 +1228,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const dayStart = zoned(E.date, "00:00"), px = S.px, y = (ms) => ((ms - dayStart) / 60000 - S.w0) * px;
     let ch = chain();
     if (!ch.length && E.date && E.time) { const s = zoned(E.date, E.time), d = (E.phDur || 30) * 60000; ch = [{s, e: s + d, bs: s, be: s + d, sv: {name: "Neuer Termin"}}]; }
-    const clash = (c) => S.apps.some((x) => x.staff_id === E.staffId && x.status !== "no_show" && Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end));
+    const clash = (c) => S.apps.some((x) => x.staff_id === E.staffId && occ(x) && Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end));
     const parts = [];
     ch.forEach((c) => {
       if (c.s > c.bs) parts.push(["gbuf", y(c.bs), (c.s - c.bs) / 60000 * px, ""]);
       const gh = Math.max((c.e - c.s) / 60000 * px, 20), one = gh < 38, last = c === ch[ch.length - 1];
-      parts.push([`ghost${one ? " one" : ""}${clash(c) ? " clash" : ""}`, y(c.s), gh, `<span>${hhmm(c.s)}–${hhmm(c.e)}${multi ? " · " + esc(stName) : ""}</span><b>${esc(c.sv.name)}</b>${last ? '<span class="rs" aria-hidden="true"></span>' : ""}`]);
+      parts.push([`ghost${one ? " one" : ""}${clash(c) ? " clash" : ""}`, y(c.s), gh, `<span>${hhmm(c.s)}<span class="end">–${hhmm(c.e)}</span>${multi ? `<span class="who"> · ${esc(stName)}</span>` : ""}</span><b>${esc(c.sv.name)}</b>${last ? '<span class="rs" aria-hidden="true"></span>' : ""}`]);
       if (c.be > c.e) parts.push(["gbuf", y(c.e), (c.be - c.e) / 60000 * px, ""]);
     });
     while (gw.children.length > parts.length) gw.lastChild.remove();
@@ -1260,6 +1290,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         E.customer = c; E.newCust = false; renderCust(); customerId = c.id;
       }
       const items = chain().map((c) => ({staff_id: E.staffId, service_id: c.service_id, starts_at: new Date(c.s).toISOString(), duration_min: c.duration, price_cents: c.price, prep_min: c.prep || 0, post_min: c.post || 0}));
+      if (E.editId) {
+        const it = items[0];
+        await rest("rpc/update_appointment", {method: "POST", body: JSON.stringify({p_id: E.editId, p_staff_id: it.staff_id, p_service_id: it.service_id, p_starts_at: it.starts_at,
+          p_duration_min: it.duration_min, p_price_cents: it.price_cents, p_prep_min: it.prep_min, p_post_min: it.post_min, p_customer_id: customerId, p_note: $("eNote").value.trim() || null, p_source: E.source})});
+        const id = E.editId; closePanel(); toast("Termin geändert"); await refresh(); openPanel(id); return;
+      }
       await rest("rpc/create_appointments_manual", {method: "POST", body: JSON.stringify({
         p_salon_id: S.salon.id, p_items: items, p_customer_id: customerId, p_note: $("eNote").value.trim() || null, p_source: E.source})});
       closePanel(); toast(items.length > 1 ? `Termin mit ${items.length} Leistungen eingetragen` : "Termin eingetragen");
@@ -1292,6 +1328,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   $("pBody").addEventListener("click", (e) => {
     if (!E.open) return;
     const q = (sel) => e.target.closest(sel);
+    if (q("#toAbs")) { const pre = {staffId: E.staffId, date: E.date, time: E.time}; closePanel(); return openAbsence(pre); }
     if (q("[data-s]")) { E.source = q("[data-s]").dataset.s; document.querySelectorAll("#srcTabs button").forEach((b) => b.classList.toggle("on", b.dataset.s === E.source)); return; }
     if (q("[data-cid]")) { E.customer = E.hits.find((h) => h.id === q("[data-cid]").dataset.cid); renderCust(); return; }
     if (q("#custClear")) { E.customer = null; renderCust(); $("eQ").focus(); return; }
@@ -1305,6 +1342,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (q("[data-newname]")) { const v = $("eQ").value.trim(), isNum = /^[\d\s+\-\/()]+$/.test(v); E.newCust = true; renderCust();
       $(isNum ? "nPhone" : "nName").value = v; $(isNum ? "nName" : "nPhone").focus(); return; }
     if (q("[data-add]")) { const sv = svcById(q("[data-add]").dataset.add);
+      if (E.editId) E.items = [];
       E.items.push({service_id: sv.id, duration: sv.duration_min, price: sv.price_cents, prep: sv.prep_min || 0, post: sv.post_min || 0}); E.picker = false; E.pq = "";
       renderItems(); renderPicker(); refreshMeta(); return; }
     if (q("[data-del]")) { E.items.splice(+q("[data-del]").dataset.del, 1); if (!E.items.length) E.picker = true; renderItems(); renderPicker(); refreshMeta(); return; }
@@ -1314,8 +1352,58 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   $("pBody").addEventListener("submit", (e) => { e.preventDefault(); if (S.pm) S.pm.save(); else if (E.open && !$("eSave").disabled) saveEditor(); });
   ["input", "click", "change"].forEach((ev) => $("pBody").addEventListener(ev, () => { if (E.open) setTimeout(updateSaveState, 0); }));
 
+  // ---------- Abwesenheiten: Urlaub, Krankheit, Blocker ----------
+  const ABS_KINDS = [["block", "Blocker"], ["vacation", "Urlaub"], ["sick", "Krank"], ["other", "Sonstiges"]];
+  function openAbsence(pre, ex) {
+    S.sel = null; E.open = false; clearGhost();
+    const sMs = ex ? Date.parse(ex.starts_at) : zoned(pre.date, pre.time || "09:00"), eMs = ex ? Date.parse(ex.ends_at) : sMs + 60 * 60000;
+    const allDay = ex ? (hhmm(sMs) === "00:00" && hhmm(eMs) === "00:00") : false;
+    const A = {kind: ex ? ex.kind : "block", allDay, staffId: ex ? ex.staff_id : (pre.staffId || S.staff[0].id),
+      fromD: dateOf(sMs), fromT: hhmm(sMs), toD: allDay ? addDays(dateOf(eMs), -1) : dateOf(eMs), toT: hhmm(eMs)};
+    S.pm = {type: "abs"};
+    pageFrame(ex ? "Abwesenheit bearbeiten" : "Abwesenheit eintragen", `
+      ${ex ? "" : `<div class="tabs modetabs"><button type="button" id="toApp">Termin</button><button type="button" class="on">Abwesenheit / Blocker</button></div>`}
+      <div class="sec"><div class="staffdd" id="aStaffDD"></div></div>
+      <div class="sec"><span class="lab">Art</span><div class="tabs" id="aKinds">${ABS_KINDS.map(([k, l]) => `<button type="button" data-kind="${k}" class="${k === A.kind ? "on" : ""}">${l}</button>`).join("")}</div>
+        <p class="hint" style="margin:8px 2px 0">In dieser Zeit kann bei der Person niemand online buchen.</p></div>
+      <div class="sec"><span class="lab">Zeitraum</span>
+        <label class="sw" style="margin-bottom:8px"><input type="checkbox" id="aAll" ${A.allDay ? "checked" : ""}><span></span>Ganztägig</label>
+        <div class="grid2"><div><label class="flab">Von</label><div id="aFromD"></div><div id="aFromT" style="margin-top:6px"></div></div>
+          <div><label class="flab">Bis</label><div id="aToD"></div><div id="aToT" style="margin-top:6px"></div></div></div></div>
+      <div class="sec"><label class="flab" for="aNote">Notiz <span>(optional)</span></label><input id="aNote" value="${esc(ex ? ex.note || "" : "")}" placeholder="z. B. Arzttermin, Schulung, Sommerurlaub"></div>`,
+      {save: ex ? "Speichern" : "Eintragen", del: ex ? "Löschen" : "", noFocus: true});
+    dropdown($("aStaffDD"), {label: "Mitarbeiter", value: A.staffId, options: S.staff.map((x) => ({value: x.id, label: x.name, color: x.color})),
+      btn: (o) => `<span class="av" style="background:${esc(o.color || "var(--plum)")}">${esc(initials(o.label))}</span><span class="who2"><small>MITARBEITER</small><b>${esc(o.label)}</b></span>`,
+      optIcon: (o) => `<span class="av" style="background:${esc(o.color || "var(--plum)")}">${esc(initials(o.label))}</span>`, onChange: (v) => (A.staffId = v)});
+    const fd = datePicker($("aFromD"), {id: "aFromDate", label: "Von Datum", value: A.fromD, onChange: (v) => { A.fromD = v; if (A.toD < v) { A.toD = v; td.set(v); } }});
+    const td = datePicker($("aToD"), {id: "aToDate", label: "Bis Datum", value: A.toD, onChange: (v) => (A.toD = v)});
+    timePicker($("aFromT"), {id: "aFromTime", label: "Von Uhrzeit", value: A.fromT, onChange: (v) => (A.fromT = v)});
+    timePicker($("aToT"), {id: "aToTime", label: "Bis Uhrzeit", value: A.toT, onChange: (v) => (A.toT = v)});
+    const showTimes = () => { $("aFromT").style.display = $("aToT").style.display = A.allDay ? "none" : ""; };
+    showTimes();
+    S.pm.change = (t) => { if (t.id === "aAll") { A.allDay = t.checked; showTimes(); } };
+    S.pm.click = (e) => {
+      const k = e.target.closest("[data-kind]");
+      if (k) { A.kind = k.dataset.kind; document.querySelectorAll("#aKinds button").forEach((b) => b.classList.toggle("on", b === k));
+        if ((A.kind === "vacation" || A.kind === "sick") && !A.allDay) { A.allDay = true; $("aAll").checked = true; showTimes(); } return; }
+      if (e.target.id === "toApp") { const p2 = {date: A.fromD, time: A.fromT, staffId: A.staffId}; closePanel(); go("kalender"); openEditor(p2); }
+    };
+    S.pm.save = () => {
+      const s0 = A.allDay ? zoned(A.fromD, "00:00") : zoned(A.fromD, A.fromT), e0 = A.allDay ? zoned(addDays(A.toD, 1), "00:00") : zoned(A.toD, A.toT);
+      if (!(e0 > s0)) return mErr("„Bis“ muss nach „Von“ liegen.");
+      const body = {staff_id: A.staffId, kind: A.kind, starts_at: new Date(s0).toISOString(), ends_at: new Date(e0).toISOString(), note: $("aNote").value.trim() || null};
+      return busy(async () => {
+        if (ex) await rest(`absences?id=eq.${ex.id}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify(body)});
+        else await rest("absences", {method: "POST", headers: {Prefer: "return=minimal"}, body: JSON.stringify({...body, salon_id: S.salon.id})});
+        const label2 = ABS_KINDS.find((x) => x[0] === A.kind)[1];
+        closePanel(); toast(`${label2} eingetragen`); if (S.page === "kalender") refresh(); else { S.futAbs = null; renderPage(); }
+      });
+    };
+    S.pm.del = () => busy(async () => { await rest(`absences?id=eq.${ex.id}`, {method: "DELETE"}); closePanel(); toast("Abwesenheit gelöscht"); if (S.page === "kalender") refresh(); else { S.futAbs = null; renderPage(); } });
+  }
+
   // ---------- Seiten: Dienstleistungen, Mitarbeiter, Schichtplan ----------
-  const PAGES = ["kalender", "leistungen", "team", "schichtplan"];
+  const PAGES = ["kalender", "kunden", "leistungen", "team", "schichtplan"];
   S.page = "kalender";
   const canEdit = () => ["owner", "admin"].includes(S.role);
   const bySort = (a, b) => (a.sort || 0) - (b.sort || 0) || a.name.localeCompare(b.name, "de");
@@ -1346,13 +1434,93 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   async function renderPage() {
     const el = $("page");
+    if (S.page === "schichtplan" && !S.futAbs && S.salon) rest(`absences?select=id,staff_id,kind,starts_at,ends_at,note&salon_id=eq.${S.salon.id}&ends_at=gt.${encodeURIComponent(new Date().toISOString())}&order=starts_at`)
+      .then((r) => { S.futAbs = r; if (S.page === "schichtplan") renderPage(); }).catch(() => { S.futAbs = []; });
+    if (S.page === "kunden" && !S.cust && S.salon) { loadCustomers().then(() => S.page === "kunden" && renderPage()); }
     if (!S.sc) { el.innerHTML = `<div class="pin"><p class="empty">Wird geladen …</p></div>`;
       try { await loadMaster(); } catch (e) { if (e.message !== "not_logged_in") el.innerHTML = `<div class="pin"><p class="empty">Konnte nicht geladen werden. Bitte Seite neu laden.</p></div>`; return; } }
     const keep = el.scrollTop;
-    el.innerHTML = `<div class="pin">${{leistungen: pageServices, team: pageTeam, schichtplan: pageShifts}[S.page]()}</div>`;
+    const focusQ = document.activeElement && document.activeElement.id === "cq", caret = focusQ ? document.activeElement.selectionStart : 0;
+    el.innerHTML = `<div class="pin">${{kunden: pageCustomers, leistungen: pageServices, team: pageTeam, schichtplan: pageShifts}[S.page]()}</div>`;
     el.scrollTop = keep;
+    if (focusQ && $("cq")) { $("cq").focus(); $("cq").setSelectionRange(caret, caret); }
   }
   const roNote = () => canEdit() ? "" : `<div class="ro">Nur Inhaber und Admins können hier etwas ändern.</div>`;
+
+  // ----- Kunden -----
+  async function loadCustomers() {
+    const sid = S.salon.id;
+    const [cs, ap] = await Promise.all([
+      rest(`customers?select=id,name,phone,email,note,created_at&salon_id=eq.${sid}&order=name&limit=5000`),
+      rest(`appointments?select=customer_id,staff_id,starts_at,status,price_cents&salon_id=eq.${sid}&customer_id=not.is.null&status=in.(booked,done,no_show)&limit=50000`)]);
+    const now = Date.now(), st = {};
+    for (const a of ap) { const k = a.customer_id, t = Date.parse(a.starts_at), x = st[k] || (st[k] = {days: new Set(), last: 0, next: 0, rev: 0, ns: 0});
+      if (a.status === "no_show") { x.ns++; continue; }
+      if (t <= now) { x.days.add(dateOf(t)); x.last = Math.max(x.last, t); x.rev += a.price_cents || 0; }
+      else if (a.status === "booked" && (!x.next || t < x.next)) x.next = t; }
+    S.cust = cs.map((c) => { const x = st[c.id] || {days: new Set(), last: 0, next: 0, rev: 0, ns: 0}; S.customers[c.id] = c;
+      return {...c, visits: x.days.size, last: x.last, next: x.next, rev: x.rev, ns: x.ns}; });
+  }
+  S.cq = ""; S.csort = "name";
+  function pageCustomers() {
+    if (!S.cust) return `<div class="phead"><div><h2>Kunden</h2><p>Wird geladen …</p></div></div>`;
+    const q = S.cq.trim().toLowerCase(), qd = q.replace(/\D/g, "").replace(/^0/, "");
+    let list = S.cust.filter((c) => !q || c.name.toLowerCase().includes(q) || (c.email || "").toLowerCase().includes(q) || (qd.length >= 3 && (c.phone || "").includes(qd)));
+    const sorts = {name: (a, b) => a.name.localeCompare(b.name, "de"), last: (a, b) => b.last - a.last, rev: (a, b) => b.rev - a.rev, visits: (a, b) => b.visits - a.visits};
+    list.sort(sorts[S.csort]);
+    const total = list.length; list = list.slice(0, 300);
+    const d = (t) => t ? new Date(t).toLocaleDateString("de-DE", {timeZone: TZ, day: "2-digit", month: "2-digit", year: "2-digit"}) : "–";
+    const th = (k, t, cls = "") => `<th class="${cls}"><button type="button" class="sorth${S.csort === k ? " on" : ""}" data-csort="${k}">${t}${S.csort === k ? " ↓" : ""}</button></th>`;
+    return `<div class="phead"><div><h2>Kunden</h2><p>${S.cust.length} Kunden${q ? ` · ${total} gefunden` : ""}</p></div><button class="btn" data-new-cust>+ Kunde</button></div>
+      <div class="search" style="margin-bottom:14px;max-width:420px"><input id="cq" type="search" value="${esc(S.cq)}" placeholder="Name, Telefonnummer oder E-Mail" autocomplete="off" aria-label="Kunden suchen" class="cqin">${ICON.user}</div>
+      ${list.length ? `<div class="shwrap"><table class="sht ctab"><thead><tr>${th("name", "Name")}<th>Telefon</th>${th("last", "Letzter Besuch")}<th>Nächster Termin</th>${th("visits", "Besuche", "num")}${th("rev", "Umsatz", "num")}<th class="num">Nicht erschienen</th></tr></thead><tbody>
+        ${list.map((c) => `<tr class="st" data-cust="${c.id}" tabindex="0"><td><b>${esc(c.name)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ""}</td><td>${esc(fmtPhone(c.phone) || c.email || "–")}</td>
+          <td>${d(c.last)}</td><td>${c.next ? `<span class="pill2" style="background:var(--bg2)">${d(c.next)}</span>` : "–"}</td><td class="num">${c.visits}</td><td class="num">${euro(c.rev).replace(",00", "")}</td>
+          <td class="num">${c.ns ? `<span style="color:var(--err);font-weight:650">${c.ns}</span>` : "0"}</td></tr>`).join("")}</tbody></table></div>
+        ${total > list.length ? `<p class="hint" style="margin:10px 4px">${total - list.length} weitere. Bitte die Suche nutzen.</p>` : ""}`
+      : `<div class="emptybox">${q ? "Kein Kunde gefunden." : "Noch keine Kunden. Sie entstehen automatisch bei Online-Buchungen oder wenn du einen Termin mit neuem Kunden einträgst."}</div>`}`;
+  }
+  function openCustomer(id) {
+    const c = id ? S.cust.find((x) => x.id === id) : {name: "", phone: "", email: "", note: ""};
+    S.pm = {type: "cust"};
+    pageFrame(id ? c.name : "Neuer Kunde", `
+      <div class="sec"><label class="flab" for="mName">Name</label><input id="mName" value="${esc(c.name)}" autocomplete="off">
+        <div class="grid2"><div><label class="flab" for="cPhone">Handynummer</label><input id="cPhone" type="tel" value="${esc(fmtPhone(c.phone))}" autocomplete="off"></div>
+          <div><label class="flab" for="cMail">E-Mail</label><input id="cMail" type="email" value="${esc(c.email || "")}" autocomplete="off"></div></div>
+        <label class="flab" for="cNote2">Notiz</label><textarea id="cNote2" placeholder="z. B. Farbe 7.1 + 20 Vol., mag es kurz im Nacken">${esc(c.note || "")}</textarea></div>
+      ${id ? `<div class="sec"><div class="kpis" style="margin-top:0"><div><b>${c.visits}</b><span>Besuche</span></div><div><b>${euro(c.rev).replace(",00", "")}</b><span>Umsatz</span></div><div class="${c.ns ? "bad" : ""}"><b>${c.ns}</b><span>Nicht erschienen</span></div></div>
+        <div class="acts" style="margin-bottom:12px">${c.phone ? `<a class="btn soft" href="tel:${esc(c.phone)}">${PHONE}Anrufen</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone.replace(/\D/g, ""))}">${WA}WhatsApp</a>` : ""}<button type="button" class="btn soft" id="cBook">+ Termin anlegen</button></div>
+        <span class="lab" style="margin-left:0">Verlauf</span><div class="hist" id="cHist2"><div><span>Wird geladen …</span></div></div></div>` : ""}`,
+      {save: id ? "Speichern" : "Kunde anlegen", del: id ? "Kunde löschen" : ""});
+    if (id) customerHistory(id).then((h) => { if (!$("cHist2")) return; const now = Date.now();
+      $("cHist2").innerHTML = h.length ? h.slice(0, 20).map((x) => { const stf = S.allStaff.find((s) => s.id === x.staff_id), t = Date.parse(x.starts_at);
+        return `<div><b style="font-weight:500">${esc(svcById(x.service_id).name || "Leistung")}${stf ? ` <span>· ${esc(stf.name)}</span>` : ""}${x.status === "no_show" ? ` <span style="color:var(--err)">· nicht erschienen</span>` : t > now ? ` <span style="color:var(--coralDark)">· geplant</span>` : ""}</b><span>${new Date(t).toLocaleDateString("de-DE", {timeZone: TZ, day: "2-digit", month: "2-digit", year: "2-digit"})} ${hhmm(t)}</span></div>`; }).join("") : `<div><span>Noch keine Termine</span></div>`; }).catch(() => {});
+    S.pm.click = (e) => {
+      if (e.target.closest("#cBook")) { const cust = S.customers[id]; closePanel(); go("kalender"); const now = Date.now(), m = Math.ceil((minOfDay(now) + 1) / 15) * 15;
+        openEditor({date: dateOf(now), time: fmtMin(Math.min(m, 20 * 60)), staffId: S.staffId, customer: cust}); return; }
+      if (e.target.id === "cDelNo") return $("cDelAsk").remove();
+      if (e.target.id === "cDelYes") return busy(async () => { await rest(`customers?id=eq.${id}`, {method: "DELETE"}); delete S.customers[id]; S.cust = null; closePanel(); toast("Kunde gelöscht"); renderPage(); });
+    };
+    S.pm.del = () => { if ($("cDelAsk")) return;
+      $("mf").insertAdjacentHTML("beforeend", `<div class="confirm" id="cDelAsk"><p style="margin:0 0 10px"><b>${esc(c.name)}</b> mit allen Kontaktdaten und Notizen endgültig löschen? Die Termine bleiben im Kalender, aber ohne Namen (DSGVO-Löschung).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="cDelYes" style="background:var(--err)">Ja, endgültig löschen</button><button type="button" class="btn line" id="cDelNo">Abbrechen</button></div></div>`);
+      $("cDelAsk").scrollIntoView({block: "nearest", behavior: "smooth"}); };
+    S.pm.save = () => {
+      const name = $("mName").value.trim(), rawP = $("cPhone").value.trim(), phone = rawP ? normPhone(rawP) : null, email = $("cMail").value.trim() || null;
+      if (name.length < 2) return mErr("Bitte einen Namen eingeben.", $("mName"));
+      if (rawP && !phone) return mErr("Die Handynummer sieht nicht richtig aus.", $("cPhone"));
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return mErr("Die E-Mail-Adresse sieht nicht richtig aus.", $("cMail"));
+      if (!phone && !email) return mErr("Bitte eine Handynummer oder E-Mail eingeben.", $("cPhone"));
+      const body = {name, phone, email, note: $("cNote2").value.trim() || null};
+      return busy(async () => {
+        try {
+          if (id) await rest(`customers?id=eq.${id}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify(body)});
+          else await rest("customers", {method: "POST", headers: {Prefer: "return=minimal"}, body: JSON.stringify({...body, salon_id: S.salon.id})});
+        } catch (ex) { if (/duplicate|unique/i.test(ex.message)) throw new Error(phone && /phone/.test(ex.message) ? "Diese Handynummer gehört schon zu einem anderen Kunden." : "Diese Telefonnummer oder E-Mail gehört schon zu einem anderen Kunden."); throw ex; }
+        S.cust = null; closePanel(); toast(id ? "Kunde gespeichert" : "Kunde angelegt"); await loadCustomers(); renderPage();
+      });
+    };
+  }
 
   // ----- Dienstleistungen -----
   function pageServices() {
@@ -1394,7 +1562,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   async function busy(fn) {
     const b = $("mSave"); if (b.disabled) return; b.disabled = true; const t = b.textContent; b.textContent = "Wird gespeichert …";
     $("mErr").classList.add("hidden");
-    try { await fn(); } catch (ex) { if (ex.message !== "not_logged_in") { console.error(ex); const msg = /kommende Termin/.test(ex.message) ? ex.message : errText(ex); mErr(msg); toast(msg); } }
+    try { await fn(); } catch (ex) { if (ex.message !== "not_logged_in") { console.error(ex); const msg = /kommende Termin|gehört schon/.test(ex.message) ? ex.message : errText(ex); mErr(msg); toast(msg); } }
     finally { const bb = $("mSave"); if (bb) { bb.disabled = false; bb.textContent = t; } }
   }
   async function afterSave(msg) { await reloadAll(); closePanel(); renderPage(); toast(msg); }
@@ -1591,6 +1759,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           <td class="tot">${fmtHours(weekMinutes(st.id))} Std.</td></tr>`).join("")}
       </tbody></table></div>${ed ? `<p class="hint" style="margin:10px 4px">Zum Bearbeiten auf eine Zeile klicken.</p>` : ""}`
       : `<div class="emptybox">Noch keine aktiven Mitarbeiter.</div>`}
+      <section class="group" style="margin-top:30px"><div class="ghead"><h3>Urlaub, Krankheit, Blocker</h3>${ed ? `<button class="link" data-new-abs>+ Eintragen</button>` : ""}</div>
+        <div class="rows">${(S.futAbs || []).length ? S.futAbs.map((x) => { const st = S.allStaff.find((y) => y.id === x.staff_id) || {}, a0 = Date.parse(x.starts_at), a1 = Date.parse(x.ends_at), allDay = hhmm(a0) === "00:00" && hhmm(a1) === "00:00";
+          const when = allDay ? (dateOf(a0) === addDays(dateOf(a1), -1) ? label(dateOf(a0), {weekday: "short", day: "numeric", month: "short"}) : `${label(dateOf(a0), {day: "numeric", month: "short"})} – ${label(addDays(dateOf(a1), -1), {day: "numeric", month: "short", year: "numeric"})}`)
+            : `${label(dateOf(a0), {weekday: "short", day: "numeric", month: "short"})}, ${hhmm(a0)}–${dateOf(a0) === dateOf(a1) ? hhmm(a1) : label(dateOf(a1), {day: "numeric", month: "short"}) + " " + hhmm(a1)}`;
+          return `<button class="srow" data-edit-abs="${x.id}" ${ed ? "" : "disabled"} style="grid-template-columns:minmax(0,1fr) auto"><span class="stripe" style="background:${esc(st.color || "#ccc")}"></span>
+            <span><b>${esc(st.name || "–")} · ${ABS_KINDS.find((k) => k[0] === x.kind)?.[1] || "Abwesend"}</b><small>${esc(x.note || "")}</small></span><span class="sdur">${when}</span></button>`; }).join("")
+          : `<p class="hint" style="padding:14px 18px;margin:0">${S.futAbs ? "Keine kommenden Abwesenheiten." : "Wird geladen …"}</p>`}</div></section>
       <section class="group" style="margin-top:30px"><div class="ghead"><h3>Feiertage (NRW)</h3></div>
         <p class="hint" style="margin:0 4px 10px">Gesetzliche Feiertage sind automatisch geschlossen, auch bei der Online-Buchung. Hast du an einem Feiertag geöffnet, schalte ihn hier aus.</p>
         <div class="rows" style="padding:4px 14px"><table class="holtab"><tbody>${upcomingHolidays().map((h) => { const c = (S.closures || []).find((x) => x.starts_on <= h.day && x.ends_on >= h.day);
@@ -1663,8 +1838,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   // Klicks in den Seiten
   $("page").addEventListener("click", (e) => {
-    if (!canEdit()) return;
     const q = (sel) => e.target.closest(sel);
+    // Kunden dürfen alle Mitglieder pflegen
+    if (q("[data-csort]")) { S.csort = q("[data-csort]").dataset.csort; return renderPage(); }
+    if (q("[data-new-cust]")) return openCustomer();
+    if (q("[data-cust]")) return openCustomer(q("[data-cust]").dataset.cust);
+    if (!canEdit()) return;
     if (q("[data-new-cat]")) return editCategory();
     if (q("[data-edit-cat]")) return editCategory(q("[data-edit-cat]").dataset.editCat);
     if (q("[data-new-svc]")) return editService(null, q("[data-new-svc]").dataset.newSvc);
@@ -1672,6 +1851,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (q("[data-new-staff]")) return editStaff();
     if (q("[data-edit-staff]")) return editStaff(q("[data-edit-staff]").dataset.editStaff);
     if (q("[data-edit-shift]")) return editShifts(q("[data-edit-shift]").dataset.editShift);
+    if (q("[data-new-abs]")) return openAbsence({date: dateOf(Date.now()), time: "09:00"});
+    if (q("[data-edit-abs]")) return openAbsence(null, S.futAbs.find((x) => x.id === q("[data-edit-abs]").dataset.editAbs));
   });
   $("page").addEventListener("change", async (e) => {
     const t = e.target; if (!t.dataset.hol || !canEdit()) return;
@@ -1684,7 +1865,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     } catch (ex) { t.checked = !t.checked; toast(errText(ex)); }
     renderPage();
   });
-  $("page").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset.editShift && canEdit()) editShifts(e.target.dataset.editShift); });
+  $("page").addEventListener("input", (e) => { if (e.target.id === "cq") { S.cq = e.target.value; clearTimeout(S.cqT); S.cqT = setTimeout(renderPage, 120); } });
+  $("page").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.dataset.cust) openCustomer(e.target.dataset.cust); if (e.key === "Enter" && e.target.dataset.editShift && canEdit()) editShifts(e.target.dataset.editShift); });
   $("pBody").addEventListener("click", (e) => { if (S.pm && S.pm.click) S.pm.click(e); });
   $("pBody").addEventListener("input", (e) => { if (S.pm && S.pm.input) S.pm.input(e.target); });
   $("pBody").addEventListener("change", (e) => { if (S.pm && S.pm.change) S.pm.change(e.target); });
@@ -1752,9 +1935,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   $("todayBtn").addEventListener("click", () => { S.date = dateOf(Date.now()); render.scrolled = false; refresh(); });
   $("vDay").addEventListener("click", () => { S.view = "day"; refresh(); });
   $("vWeek").addEventListener("click", () => { S.view = "week"; refresh(); });
+  const occ = (x) => x.status !== "no_show" && !(E.open && x.id === E.editId);
+  const absentAt = (sid, a, b) => (S.absences || []).some((x) => x.staff_id === sid && Date.parse(x.starts_at) < b && a < Date.parse(x.ends_at));
   // Rechte Kante der Termine, die in einer Spalte zwischen top und bot (Pixel) liegen
   // (gerechnet mit der gespeicherten Lage, nicht mit der gerade animierten Breite)
-  const overl = (col, top, bot) => [...col.querySelectorAll(".ap:not(.dragging), .buf")].filter((el) => el.offsetTop < bot - 1 && el.offsetTop + el.offsetHeight > top + 1);
+  const overl = (col, top, bot) => [...col.querySelectorAll(".ap:not(.dragging):not(.editing), .buf:not(.editing), .abs")].filter((el) => el.offsetTop < bot - 1 && el.offsetTop + el.offsetHeight > top + 1);
   function occupiedRight(col, top, bot) {
     const A = col.clientWidth - (+col.dataset.gut || 0);
     return Math.max(0, ...overl(col, top, bot).map((el) => {
@@ -1765,7 +1950,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   function squeeze(col, top, bot, keep, kind = "g") {
     // die ganze Gruppe nebeneinander liegender Termine zusammenrücken, nicht nur die in dieser Zeile
     const gids = new Set(overl(col, top, bot).map((el) => el.dataset.g));
-    const els = [...col.querySelectorAll(".ap:not(.dragging), .buf")].filter((el) => gids.has(el.dataset.g)), gut = +col.dataset.gut || 0, A = col.clientWidth - gut;
+    const els = [...col.querySelectorAll(".ap:not(.dragging), .buf, .abs")].filter((el) => gids.has(el.dataset.g)), gut = +col.dataset.gut || 0, A = col.clientWidth - gut;
     const right = Math.max(0, ...els.map((el) => (+el.dataset.l + +el.dataset.w) / 100 * A)); if (!right) return 0;
     const f = keep / right;
     els.forEach((el) => { if (!el.dataset.sq) { el._ol = el.style.left; el._ow = el.style.width; } el.dataset.sq = kind; el.dataset.sqf = f;
@@ -1778,7 +1963,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (col.dataset.staff) return col.dataset.staff;
     const ids = S.staffId ? [S.staffId] : S.staff.map((x) => x.id);
     const dayStart = zoned(col.dataset.date, "00:00"), a = dayStart + m0 * 60000, b = dayStart + m1 * 60000, wd = weekday(col.dataset.date);
-    const free = ids.filter((id) => !S.apps.some((x) => x.staff_id === id && x.status !== "no_show" && Date.parse(x.block_start) < b && a < Date.parse(x.block_end)));
+    const free = ids.filter((id) => !absentAt(id, a, b) && !S.apps.some((x) => x.staff_id === id && occ(x) && Date.parse(x.block_start) < b && a < Date.parse(x.block_end)));
     const shift = free.filter((id) => S.shifts.some((x) => x.staff_id === id && x.weekday === wd && toMin(x.starts) <= m0 && m1 <= toMin(x.ends)));
     if (prefer && shift.includes(prefer)) return prefer;
     return shift[0] || (prefer && free.includes(prefer) ? prefer : free[0]) || prefer || ids[0];
@@ -1789,7 +1974,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   function busyAt(col, m0, m1, ignoreId) {
     const dayStart = zoned(col.dataset.date, "00:00"), a = dayStart + m0 * 60000, b = dayStart + m1 * 60000;
     const staff = col.dataset.staff ? [col.dataset.staff] : (S.staffId ? [S.staffId] : S.staff.map((x) => x.id));
-    return staff.every((sid) => S.apps.some((x) => x.id !== ignoreId && x.staff_id === sid && x.status !== "no_show" && Date.parse(x.block_start) < b && a < Date.parse(x.block_end)));
+    return staff.every((sid) => absentAt(sid, a, b) || S.apps.some((x) => x.id !== ignoreId && x.staff_id === sid && occ(x) && Date.parse(x.block_start) < b && a < Date.parse(x.block_end)));
   }
 
   // ---------- Ziehen: Termin verschieben und Länge ändern (Maus) ----------
@@ -1944,6 +2129,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   $("grid").addEventListener("click", (e) => {
     if (S.noClick && Date.now() - S.noClick < 400) return;
     const b = e.target.closest(".ap"); if (b) return openPanel(b.dataset.id);
+    const ab = e.target.closest(".abs[data-abs]"); if (ab && !E.open) return openAbsence(null, S.absences.find((x) => x.id === ab.dataset.abs));
     const col = e.target.closest(".col"); if (!col || e.target.closest(".abs,.ghost,.gbuf")) return;
     const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / S.px / 15) * 15;
     if (closureOn(col.dataset.date) && !E.open) return toast(`Der Salon ist an diesem Tag geschlossen (${closedName(closureOn(col.dataset.date))}). Öffnen kannst du ihn unter Schichtplan → Feiertage.`);
@@ -1970,6 +2156,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   $("pFoot").addEventListener("click", async (e) => {
     if (e.target.id === "eSave") return saveEditor();
+    if (e.target.id === "editBtn" && S.sel) { const a = S.sel, sMs = Date.parse(a.starts_at);
+      return openEditor({editId: a.id, date: dateOf(sMs), time: hhmm(sMs), staffId: a.staff_id, customer: a.customer_id ? S.customers[a.customer_id] : null, source: a.source, note: a.note,
+        items: [{service_id: a.service_id, duration: Math.round((Date.parse(a.ends_at) - sMs) / 60000), price: a.price_cents || 0,
+          prep: Math.round((sMs - Date.parse(a.block_start)) / 60000), post: Math.round((Date.parse(a.block_end) - Date.parse(a.ends_at)) / 60000)}]}); }
     if (e.target.id === "mSave") return S.pm && S.pm.save();
     if (e.target.id === "mDel") return S.pm && S.pm.del && S.pm.del();
     if (e.target.id === "cancelBtn") {
