@@ -102,8 +102,11 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap .t{font-variant-numeric:tabular-nums;opacity:.75}
 .ap.done{opacity:.55}
-.buf{position:absolute;z-index:2;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--bg)) 0 7px,color-mix(in srgb,var(--c) 12%,var(--bg)) 7px 14px);border-left:4px solid var(--c);border-radius:0 0 6px 6px;pointer-events:none;font-size:10px;font-weight:700;line-height:1;color:var(--ink);display:flex;align-items:center;padding-left:6px;overflow:hidden;white-space:nowrap;transition:left .18s ease,width .18s ease}
-.buf span{background:var(--bg);border-radius:4px;padding:1px 4px}
+.buf{position:absolute;z-index:2;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--bg)) 0 7px,color-mix(in srgb,var(--c) 12%,var(--bg)) 7px 14px);border-left:4px solid var(--c);border-radius:0 0 6px 6px;pointer-events:none;font-size:10px;font-weight:700;line-height:1;color:var(--ink);display:flex;align-items:center;padding-left:6px;overflow:hidden;white-space:nowrap;transition:left .09s ease-out,width .09s ease-out}
+.buf .rs{position:absolute;left:0;right:0;bottom:0;height:9px;cursor:ns-resize;pointer-events:auto}
+.buf .rs::after{content:"";position:absolute;left:50%;bottom:2px;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:rgba(29,20,34,.35);opacity:0;transition:opacity .15s}
+.buf:hover .rs::after,.buf .rs:hover::after{opacity:1}
+.buf{pointer-events:none}
 .buf.pre{border-radius:6px 6px 0 0}
 .ap.hn{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .ap.hp{border-top-left-radius:0;border-top-right-radius:0}
@@ -222,7 +225,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ctip.r::before{left:-4px;top:calc(50% - 4px)}
 .ctip.t::before{left:var(--ax,calc(50% - 4px));bottom:-4px}
 .ctip.b::before{left:var(--ax,calc(50% - 4px));top:-4px}
-.ap{transition:left .18s ease,width .18s ease}
+.ap{transition:left .09s ease-out,width .09s ease-out}
 .tip{position:fixed;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px -14px rgba(42,22,51,.45);padding:10px 12px;font-size:13px;line-height:1.45;max-width:260px;pointer-events:none;animation:fadein .12s ease-out}
 .tip b{display:block;font-size:14px}
 .tip span{color:var(--soft)}
@@ -231,7 +234,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .swatches label{width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;border:1.5px dashed light-dark(#c9bcc6,#5a4d60);position:relative;margin:0;font-size:18px;color:var(--soft)}
 .swatches label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .swatches label.on{border-style:solid;border-color:var(--coral)}
-.hov{position:absolute;left:3px;right:3px;border-radius:8px;background:rgba(255,107,87,.08);border:1.5px solid rgba(255,107,87,.4);display:flex;align-items:center;gap:7px;padding:0 6px;pointer-events:none;z-index:1;font-size:12px;font-weight:600;color:var(--coralDark);font-variant-numeric:tabular-nums;transition:top .07s ease-out;overflow:hidden}
+.hov{position:absolute;left:3px;right:3px;border-radius:8px;background:rgba(255,107,87,.08);border:1.5px solid rgba(255,107,87,.4);display:flex;align-items:center;gap:7px;padding:0 6px;pointer-events:none;z-index:1;font-size:12px;font-weight:600;color:var(--coralDark);font-variant-numeric:tabular-nums;overflow:hidden}
 .hov.slim{font-size:10px;gap:3px;padding:0 3px}
 .hov.slim i{width:14px;height:14px}
 .hov.slim i svg{width:9px;height:9px}
@@ -293,6 +296,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ap .rs{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize}
 .ap .rs::after{content:"";position:absolute;left:50%;bottom:2px;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:rgba(29,20,34,.25);opacity:0;transition:opacity .15s}
 .ap:hover .rs::after{opacity:1}
+.buf.dragging{z-index:6;transition:none}
 .ap.dragging{z-index:6;cursor:grabbing;box-shadow:0 14px 30px -10px rgba(42,22,51,.45);opacity:.95;transition:none}
 #grid.dragmode{cursor:grabbing;user-select:none}
 #grid.dragmode .hov{display:none}
@@ -724,7 +728,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const items = S.apps.filter((a) => mine(a.staff_id) && dateOf(Date.parse(a.starts_at)) === c.date).map((a) => ({
         a, s: (Date.parse(a.block_start) - dayStart) / 60000, e: (Date.parse(a.block_end) - dayStart) / 60000,
         ss: (Date.parse(a.starts_at) - dayStart) / 60000, se: (Date.parse(a.ends_at) - dayStart) / 60000}));
-      for (const it of lanes(items.concat(absItems))) {
+      const all = items.concat(absItems);
+      if (c.staff.length > 1) {
+        // Jeder Mitarbeiter, der an diesem Tag etwas hat, bekommt seine eigene Spur – immer dieselbe, von morgens bis abends
+        const used = c.staff.filter((st) => all.some((it) => (it.a || it.ab).staff_id === st.id));
+        all.forEach((it) => { it.lane = used.findIndex((st) => st.id === (it.a || it.ab).staff_id); it.lanes = used.length; it.g = 0; });
+      } else lanes(all);
+      for (const it of all) {
         if (it.ab) {
           const ab = it.ab, gut = c.staff.length > 1 ? GUT : 0, w = 100 / it.lanes;
           const kind = {vacation: "Urlaub", sick: "Krank", block: "Geblockt", other: "Abwesend"}[ab.kind] || "Abwesend";
@@ -738,9 +748,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const left = `calc((100% - ${gut}px) * ${(it.lane * w / 100).toFixed(5)} + 3px)`, width = `calc((100% - ${gut}px) * ${(w / 100).toFixed(5)} - 6px)`;
         const lw = `data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}" data-g="${it.g}"`;
         const bufCol = (stf[a.staff_id] || {}).color || "#6b5d72";
-        const bufLbl = (min, word) => (min * px >= 13 ? `<span>${word} ${Math.round(min)} Min</span>` : "");
+        const bufLbl = () => "";
         if (it.ss > it.s) inner += `<div class="buf pre" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}" >${bufLbl(it.ss - it.s, "Vorbereitung")}</div>`;
-        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}">${bufLbl(it.e - it.se, "Nachbereitung")}</div>`;
+        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}">${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</div>`;
         const cust = a.customer_id ? (S.customers[a.customer_id]?.name || "Kunde") : "";
         const h = Math.max((it.se - it.ss) * px, 18), col = st.color || "#6b5d72";
         const preM = Math.round(it.ss - it.s), postM = Math.round(it.e - it.se);
@@ -752,7 +762,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           : h < 54 ? `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b>`
           : `<span class="t one">${tm}${bufTxt}</span><b class="one">${esc(sv.name || "")}</b><span class="one">${esc(cust || "Ohne Kunde")}</span>`;
         inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${E.open && a.id === E.editId ? " editing" : ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
-          ${txt}${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
+          ${txt}${a.status === "booked" && !postM ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
       html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" data-gut="${c.staff.length > 1 ? GUT : 0}" style="height:${H}px">${inner}</div>`;
     }
@@ -2013,11 +2023,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
   $("grid").addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch" || e.button !== 0) return;
-    const el = e.target.closest(".ap"); if (!el) return;
+    const bh = e.target.closest(".buf .rs");
+    const el = bh ? document.querySelector(`.ap[data-id="${bh.parentNode.dataset.for}"]`) : e.target.closest(".ap"); if (!el) return;
     hideTip();
     const a = S.apps.find((x) => x.id === el.dataset.id); if (!a || a.status !== "booked") return;
     const dayStart = zoned(dateOf(Date.parse(a.starts_at)), "00:00");
-    Object.assign(D, {a, el, mode: e.target.closest(".rs") ? "resize" : "move", x0: e.clientX, y0: e.clientY, top0: parseFloat(el.style.top), h0: parseFloat(el.style.height),
+    const bufs = [...document.querySelectorAll(`.buf[data-for="${a.id}"]`)];
+    Object.assign(D, {a, el, pre: bufs.find((b) => b.classList.contains("pre")), post: bufs.find((b) => !b.classList.contains("pre")), mode: e.target.closest(".rs") ? "resize" : "move", x0: e.clientX, y0: e.clientY, top0: parseFloat(el.style.top), h0: parseFloat(el.style.height),
       ss0: (Date.parse(a.starts_at) - dayStart) / 60000, dur0: Math.round((Date.parse(a.ends_at) - Date.parse(a.starts_at)) / 60000), moved: false,
       date: dateOf(Date.parse(a.starts_at)), staff: a.staff_id});
     D.start = D.ss0; D.dur = D.dur0;
@@ -2028,13 +2040,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (!D.moved) {
       if (Math.hypot(dx, dy) < 5) return;
       D.moved = true; D.el.classList.add("dragging"); $("grid").classList.add("dragmode"); hideHov();
-      document.querySelectorAll(`.buf[data-for="${D.a.id}"]`).forEach((b) => b.remove());
-      if (D.mode === "move") { D.el.style.left = "3px"; D.el.style.width = "calc(100% - 6px)"; }
+      [D.pre, D.post].forEach((b) => b && b.classList.add("dragging"));
+      if (D.mode === "move") [D.el, D.pre, D.post].forEach((x) => { if (x) { x.style.left = "3px"; x.style.width = "calc(100% - 6px)"; } });
     }
     const k = Math.round(dy / (5 * S.px));
     if (D.mode === "move") {
       const col = [...document.querySelectorAll(".col")].find((c) => { const r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; }) || D.el.parentNode;
-      if (col !== D.el.parentNode) col.appendChild(D.el);
+      if (col !== D.el.parentNode) [D.pre, D.el, D.post].forEach((x) => x && col.appendChild(x));
       const maxStart = S.w0 + col.offsetHeight / S.px - D.dur;
       D.start = Math.min(maxStart, Math.max(S.w0, D.ss0 + k * 5));
       D.el.style.top = (D.start - S.w0) * S.px + "px";
@@ -2043,6 +2055,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       D.dur = Math.max(5, D.dur0 + k * 5);
       D.el.style.height = Math.max(D.dur * S.px, 18) + "px";
     }
+    // Vor- und Nachbereitung kleben am Termin
+    const top = parseFloat(D.el.style.top);
+    if (D.pre) D.pre.style.top = top - parseFloat(D.pre.style.height) + "px";
+    if (D.post) D.post.style.top = top + D.dur * S.px + "px";
     const t = D.el.querySelector(".t"); if (t) t.textContent = `${fmtMin(D.start)}–${fmtMin(D.start + D.dur)}`;
     // Autoscroll am Rand
     const g = $("grid").getBoundingClientRect();
@@ -2128,6 +2144,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => S.salon && S.page === "kalender" && render(), 150); });
   $("grid").addEventListener("click", (e) => {
     if (S.noClick && Date.now() - S.noClick < 400) return;
+    if (e.target.closest(".buf")) return;
     const b = e.target.closest(".ap"); if (b) return openPanel(b.dataset.id);
     const ab = e.target.closest(".abs[data-abs]"); if (ab && !E.open) return openAbsence(null, S.absences.find((x) => x.id === ab.dataset.abs));
     const col = e.target.closest(".col"); if (!col || e.target.closest(".abs,.ghost,.gbuf")) return;
