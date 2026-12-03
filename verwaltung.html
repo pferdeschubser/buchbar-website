@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>buchbar Verwaltung</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232a1633'/%3E%3Cpath d='M15 31 L49 15 L33 49 L30 34 Z' fill='%23ff6b57'/%3E%3C/svg%3E">
+<style>
+/* VOICE work tool for a salon owner: calm, dense, exact
+   IDEA the salon's appointment book: one column per chair, hours down the side
+   PICTURE the calendar grid itself, filling the screen under a slim toolbar
+   COLOUR white ground, plum rail and header, coral for actions and the now-line, category tints for appointments
+   TYPE system sans in two weights, tabular numbers for times
+   LAYOUT icon rail left, toolbar on top, grid fills the rest; on phones the rail becomes a bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141017);--bg2:light-dark(#f7f3f6,#1a141d);--ink:light-dark(#1d1422,#f3edf5);--soft:light-dark(#6b5d72,#b9aebf);--line:light-dark(#ece3ea,#2f2534);--line2:light-dark(#f5eff3,#231b27);--card:light-dark(#ffffff,#1c1520);--off:light-dark(#f1ecef,#1f1823);--plum:#2a1633;--coral:#ff6b57;--coralDark:#e0523f;--err:light-dark(#b42318,#ff8a7a);--hour:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffb4a8;outline-offset:2px}
+.hidden{display:none!important}
+
+/* Login */
+.login{height:100%;display:grid;place-items:center;background:var(--plum);padding:16px;overflow:auto}
+.login form{width:min(380px,100%);background:var(--bg);border-radius:20px;padding:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;margin-bottom:18px}
+.brand svg{width:34px;height:34px}
+.brand em{font-style:normal;color:var(--coral)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.wide{width:100%;margin-top:20px;min-height:48px}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.danger{background:transparent;color:var(--err);border:1.5px solid currentColor}
+.err{color:var(--err);font-size:14px;margin-top:12px}
+.hint{color:var(--soft);font-size:13px;margin-top:12px}
+
+/* App-Rahmen */
+.app{height:100%;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr)}
+.rail{grid-row:1/3;background:var(--plum);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
+.rail .logo{width:36px;height:36px;margin-bottom:12px}
+.rail button{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#cdbcd3}
+.rail button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail button.on{background:rgba(255,255,255,.12);color:#fff}
+.rail button:disabled{opacity:.35;cursor:default}
+.top{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;margin:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.who{position:relative}
+.who > button{display:flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;min-height:44px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.menu{position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px -12px rgba(0,0,0,.3);padding:6px;min-width:220px;z-index:30}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:40px}
+.menu button:hover{background:var(--bg2)}
+.menu small{display:block;padding:8px 12px;color:var(--soft)}
+
+/* Kalender */
+.cal{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar .nav{display:flex;align-items:center;gap:4px}
+.icon{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.date{font-weight:650;font-size:16px;margin:0 8px;white-space:nowrap}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:0 14px;min-height:37px;cursor:pointer}
+.seg button.on{background:var(--plum);color:#fff}
+.bar select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
+.bar .sp{flex:1}
+.grid{overflow:auto;position:relative;background:var(--bg)}
+.gh{position:sticky;top:0;z-index:5;display:grid;background:var(--bg);border-bottom:1px solid var(--line)}
+.gh div{padding:8px 6px;font-size:13px;font-weight:600;text-align:center;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh div.today{color:var(--coralDark)}
+.gh .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.gb{display:grid;position:relative}
+.times{position:sticky;left:0;z-index:4;background:var(--bg)}
+.times div{height:var(--hour);font-size:12px;color:var(--soft);text-align:right;padding-right:8px;transform:translateY(-8px);font-variant-numeric:tabular-nums}
+.col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--off) 0 6px,transparent 6px 12px)}
+.col .lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hour)),repeating-linear-gradient(to bottom,var(--line2) 0 1px,transparent 1px calc(var(--hour)/2));pointer-events:none}
+.work{position:absolute;left:0;right:0;background:var(--bg)}
+.abs{position:absolute;left:3px;right:3px;border-radius:8px;background:repeating-linear-gradient(135deg,light-dark(#e4dce2,#3a2f3f) 0 6px,light-dark(#efe9ed,#2c2330) 6px 12px);font-size:12px;color:var(--soft);padding:4px 6px;overflow:hidden}
+.ap{position:absolute;border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;border:0;border-left:4px solid;text-align:left;color:#1d1422;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.ap:hover{filter:brightness(.97)}
+.ap b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .t{font-variant-numeric:tabular-nums;opacity:.75}
+.ap.done{opacity:.55}
+.buf{position:absolute;background:repeating-linear-gradient(135deg,rgba(42,22,51,.10) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none}
+.now{position:absolute;left:0;right:0;height:2px;background:var(--coral);z-index:3;pointer-events:none}
+.now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.empty{padding:40px 16px;text-align:center;color:var(--soft)}
+
+/* Detail-Fenster */
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 40px -24px rgba(0,0,0,.35);z-index:40;display:flex;flex-direction:column}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel header h2{font-size:17px;margin:0}
+.panel .body{padding:16px;overflow:auto;flex:1}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.row span:first-child{color:var(--soft)}
+.row a{color:inherit}
+.panel footer{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.confirm{background:var(--bg2);border-radius:14px;padding:12px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:10px 16px;border-radius:12px;z-index:50;font-size:14px}
+
+@media(max-width:700px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(0,1fr) 60px}
+  .rail{grid-row:3;grid-column:1;flex-direction:row;justify-content:space-around;padding:6px 4px}
+  .rail .logo{display:none}
+  .top{padding:0 12px}
+  .date{font-size:15px;margin:0 4px}
+  .bar{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div class="login hidden" id="loginView">
+  <form id="loginForm" novalidate>
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2a1633"/><path d="M15 31 L49 15 L33 49 L30 34 Z" fill="#ff6b57"/></svg><span>buch<em>bar</em></span></div>
+    <h2 style="margin:0 0 4px;font-size:20px">Anmelden</h2>
+    <p class="hint" style="margin:0">Verwaltung für Ihren Salon</p>
+    <label for="em">E-Mail</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err hidden" id="loginErr" role="alert"></p>
+    <button class="btn wide" id="loginBtn" type="submit">Anmelden</button>
+    <p class="hint">Passwort vergessen? Bitte melden Sie sich bei kontakt@buchbar-duesseldorf.de.</p>
+  </form>
+</div>
+
+<!-- App -->
+<div class="app hidden" id="appView">
+  <nav class="rail" aria-label="Bereiche">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffffff"/><path d="M15 31 L49 15 L33 49 L30 34 Z" fill="#ff6b57"/></svg>
+    <button title="Statistiken (bald)" aria-label="Statistiken" disabled><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+    <button class="on" title="Kalender" aria-label="Kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+    <button title="Kunden (bald)" aria-label="Kunden" disabled><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-5"/></svg></button>
+    <button title="Mitarbeiter und Schichtplan (bald)" aria-label="Mitarbeiter" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+    <button title="Dienstleistungen (bald)" aria-label="Dienstleistungen" disabled><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></button>
+    <button title="Ressourcen (bald)" aria-label="Ressourcen" disabled><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></button>
+  </nav>
+  <div class="top">
+    <h1 id="salonTitle">Kalender</h1>
+    <div class="sp"></div>
+    <div class="who">
+      <button id="whoBtn" aria-haspopup="true" aria-expanded="false"><span class="av" id="avatar">?</span><span id="whoName" style="font-size:14px"></span></button>
+      <div class="menu hidden" id="whoMenu">
+        <small id="whoMail"></small>
+        <button disabled>Einstellungen (bald)</button>
+        <button id="logoutBtn">Abmelden</button>
+      </div>
+    </div>
+  </div>
+  <section class="cal">
+    <div class="bar">
+      <button class="btn line" id="todayBtn" style="min-height:40px">Heute</button>
+      <div class="nav">
+        <button class="icon" id="prevBtn" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="icon" id="nextBtn" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <span class="date" id="dateLabel"></span>
+      <div class="sp"></div>
+      <select id="staffSel" aria-label="Mitarbeiter"></select>
+      <div class="seg" role="group" aria-label="Ansicht">
+        <button id="vDay" class="on">Tag</button><button id="vWeek">Woche</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<aside class="panel hidden" id="panel" aria-label="Termin">
+  <header><h2 id="pTitle">Termin</h2><button class="icon" id="pClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="body" id="pBody"></div>
+  <footer id="pFoot"></footer>
+</aside>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+{
+  const SUPABASE_URL = "https://lrksbonqpxsdmypqldio.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_0zwoV4RMXerc-9bhjlMGYQ_Y0dDJY-r";
+  const SESSION_KEY = "buchbar-verwaltung-session";
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const euro = (c) => (c / 100).toLocaleString("de-DE", {style: "currency", currency: "EUR"});
+
+  // ---------- Anmeldung (Supabase Auth über REST) ----------
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch {}
+  const saveSession = (s) => { session = s; try { s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY); } catch {} };
+
+  async function auth(grant, body) {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, {
+      method: "POST", headers: {"Content-Type": "application/json", apikey: SUPABASE_KEY}, body: JSON.stringify(body)});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.error_description || d.msg || "Anmeldung fehlgeschlagen"), {status: r.status});
+    return {access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + (d.expires_in || 3600) * 1000, user: d.user};
+  }
+
+  async function token() {
+    if (!session) throw new Error("not_logged_in");
+    if (Date.now() > session.expires_at - 60000) {
+      try { saveSession(await auth("refresh_token", {refresh_token: session.refresh_token})); }
+      catch { saveSession(null); showLogin(); throw new Error("not_logged_in"); }
+    }
+    return session.access_token;
+  }
+
+  async function rest(path, opts = {}) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      ...opts,
+      headers: {apikey: SUPABASE_KEY, Authorization: "Bearer " + await token(), "Content-Type": "application/json", ...(opts.headers || {})}});
+    if (r.status === 401) { saveSession(null); showLogin(); throw new Error("not_logged_in"); }
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "Fehler " + r.status);
+    return r.status === 204 ? null : r.json();
+  }
+
+  // ---------- Zeit-Hilfen (Zeitzone des Salons) ----------
+  let TZ = "Europe/Berlin";
+  const fmtCache = {};
+  const parts = (ms) => {
+    const f = fmtCache[TZ] || (fmtCache[TZ] = new Intl.DateTimeFormat("en-US", {timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"}));
+    const p = {}; for (const {type, value} of f.formatToParts(new Date(ms))) p[type] = +value || value; return p;
+  };
+  const dateOf = (ms) => { const p = parts(ms); return `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`; };
+  const minOfDay = (ms) => { const p = parts(ms); return p.hour * 60 + p.minute; };
+  const hhmm = (ms) => { const p = parts(ms); return `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`; };
+  const zoned = (date, time) => {
+    const [y, m, d] = date.split("-").map(Number), [h, mi] = time.split(":").map(Number);
+    const guess = Date.UTC(y, m - 1, d, h, mi);
+    const off = (ms) => { const p = parts(ms); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(ms / 60000) * 60000; };
+    let ms = guess - off(guess); ms = guess - off(ms); return ms;
+  };
+  const addDays = (d, n) => { const [y, m, dd] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, dd + n)).toISOString().slice(0, 10); };
+  const weekday = (d) => { const w = new Date(d + "T12:00:00Z").getUTCDay(); return w === 0 ? 7 : w; };
+  const label = (d, o) => new Date(d + "T12:00:00Z").toLocaleDateString("de-DE", {timeZone: "UTC", ...o});
+  const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+
+  // ---------- Zustand ----------
+  const S = {salon: null, staff: [], services: [], cats: [], hours: [], shifts: [], absences: [], apps: [], customers: {},
+             date: null, view: "day", staffId: "", sel: null};
+
+  async function loadBase() {
+    const members = await rest(`salon_members?select=salon_id,role&user_id=eq.${session.user.id}`);
+    if (!members.length) throw new Error("no_salon");
+    const sid = members[0].salon_id;
+    const [salons, staff, services, cats, hours, shifts] = await Promise.all([
+      rest(`salons?select=id,name,timezone,phone&id=eq.${sid}`),
+      rest(`staff?select=id,name,color,sort,active&salon_id=eq.${sid}&active=eq.true&order=sort,name`),
+      rest(`services?select=id,name,category_id,duration_min,price_cents&salon_id=eq.${sid}`),
+      rest(`categories?select=id,name,color&salon_id=eq.${sid}`),
+      rest(`opening_hours?select=weekday,opens,closes&salon_id=eq.${sid}`),
+      rest(`shifts?select=staff_id,weekday,starts,ends&salon_id=eq.${sid}`)]);
+    S.salon = salons[0]; S.staff = staff; S.services = services; S.cats = cats; S.hours = hours; S.shifts = shifts;
+    S.role = members[0].role;
+    TZ = S.salon.timezone || "Europe/Berlin";
+  }
+
+  function range() {
+    if (S.view === "day") return [S.date, addDays(S.date, 1)];
+    const start = addDays(S.date, 1 - weekday(S.date));
+    return [start, addDays(start, 7)];
+  }
+
+  async function loadRange() {
+    const [from, to] = range();
+    const f = new Date(zoned(from, "00:00")).toISOString(), t = new Date(zoned(to, "00:00")).toISOString();
+    const sid = S.salon.id;
+    const [apps, abs] = await Promise.all([
+      rest(`appointments?select=id,staff_id,service_id,customer_id,starts_at,ends_at,block_start,block_end,status,source,price_cents,note,created_at&salon_id=eq.${sid}&status=in.(booked,done,no_show)&block_start=lt.${encodeURIComponent(t)}&block_end=gt.${encodeURIComponent(f)}&order=starts_at`),
+      rest(`absences?select=staff_id,kind,starts_at,ends_at,note&salon_id=eq.${sid}&starts_at=lt.${encodeURIComponent(t)}&ends_at=gt.${encodeURIComponent(f)}`)]);
+    S.apps = apps; S.absences = abs;
+    const need = [...new Set(apps.map((a) => a.customer_id).filter((id) => id && !S.customers[id]))];
+    if (need.length) {
+      const cs = await rest(`customers?select=id,name,phone,email,note&id=in.(${need.join(",")})`);
+      for (const c of cs) S.customers[c.id] = c;
+    }
+  }
+
+  // ---------- Darstellung ----------
+  function hoursWindow() {
+    let a = 8 * 60, b = 19 * 60;
+    const all = S.hours.map((h) => [toMin(h.opens), toMin(h.closes)]).concat(S.shifts.map((s) => [toMin(s.starts), toMin(s.ends)]));
+    if (all.length) { a = Math.min(...all.map((x) => x[0])); b = Math.max(...all.map((x) => x[1])); }
+    for (const ap of S.apps) { a = Math.min(a, minOfDay(Date.parse(ap.block_start))); b = Math.max(b, minOfDay(Date.parse(ap.block_end)) || 24 * 60); }
+    return [Math.max(0, Math.floor(a / 60) * 60 - 60), Math.min(24 * 60, Math.ceil(b / 60) * 60 + 60)];
+  }
+
+  function columns() {
+    const [from] = range();
+    const staff = S.staffId ? S.staff.filter((s) => s.id === S.staffId) : S.staff;
+    if (S.view === "day") return staff.map((s) => ({date: S.date, staff: [s], head: `<span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}`}));
+    const today = dateOf(Date.now());
+    return Array.from({length: 7}, (_, i) => { const d = addDays(from, i);
+      return {date: d, staff, today: d === today, head: label(d, {weekday: "short", day: "numeric", month: "numeric"})}; });
+  }
+
+  // Überlappende Termine in einer Spalte nebeneinander legen
+  function lanes(items) {
+    items.sort((x, y) => x.s - y.s || y.e - x.e);
+    const groups = []; let cur = [], end = -1;
+    for (const it of items) { if (it.s >= end && cur.length) { groups.push(cur); cur = []; } cur.push(it); end = Math.max(end, it.e); }
+    if (cur.length) groups.push(cur);
+    for (const g of groups) { const ends = []; for (const it of g) { let l = ends.findIndex((e) => e <= it.s); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = it.e; it.lane = l; } g.forEach((it) => (it.lanes = ends.length)); }
+    return items;
+  }
+
+  function render() {
+    const [from, to] = range();
+    $("dateLabel").textContent = S.view === "day"
+      ? label(S.date, {weekday: "long", day: "numeric", month: "long", year: "numeric"})
+      : `${label(from, {day: "numeric", month: "short"})} – ${label(addDays(to, -1), {day: "numeric", month: "short", year: "numeric"})}`;
+    $("vDay").classList.toggle("on", S.view === "day"); $("vWeek").classList.toggle("on", S.view === "week");
+
+    const cols = columns();
+    if (!cols.length) { $("grid").innerHTML = `<p class="empty">Noch keine Mitarbeiter angelegt.</p>`; return; }
+    const [w0, w1] = hoursWindow(), px = 64 / 60, H = (w1 - w0) * px;
+    const tpl = `56px repeat(${cols.length}, minmax(${S.view === "day" ? 150 : 110}px, 1fr))`;
+    const svc = Object.fromEntries(S.services.map((s) => [s.id, s]));
+    const cat = Object.fromEntries(S.cats.map((c) => [c.id, c]));
+    const stf = Object.fromEntries(S.staff.map((s) => [s.id, s]));
+    const y = (m) => (m - w0) * px;
+    const nowMs = Date.now(), nowDate = dateOf(nowMs);
+
+    let html = `<div class="gh" style="grid-template-columns:${tpl}"><div style="border:0"></div>${cols.map((c) => `<div class="${c.today ? "today" : ""}">${c.head}</div>`).join("")}</div>`;
+    html += `<div class="gb" style="grid-template-columns:${tpl};height:${H}px"><div class="times">${
+      Array.from({length: (w1 - w0) / 60}, (_, i) => `<div>${i ? String((w0 / 60) + i).padStart(2, "0") + ":00" : ""}</div>`).join("")}</div>`;
+
+    for (const c of cols) {
+      const dayStart = zoned(c.date, "00:00"), wd = weekday(c.date);
+      const mine = (staffId) => c.staff.some((s) => s.id === staffId);
+      let inner = `<div class="lines"></div>`;
+      // Arbeitszeit (hell), sonst schraffiert
+      const work = S.shifts.filter((s) => s.weekday === wd && mine(s.staff_id)).map((s) => [toMin(s.starts), toMin(s.ends)]);
+      for (const [a, b] of work) inner += `<div class="work" style="top:${y(a)}px;height:${(b - a) * px}px"></div>`;
+      // Abwesenheiten
+      for (const ab of S.absences.filter((x) => mine(x.staff_id))) {
+        const s = Math.max(Date.parse(ab.starts_at), dayStart), e = Math.min(Date.parse(ab.ends_at), zoned(addDays(c.date, 1), "00:00"));
+        if (e <= s) continue;
+        const sm = (s - dayStart) / 60000, em = (e - dayStart) / 60000;
+        const kind = {vacation: "Urlaub", sick: "Krank", block: "Geblockt", other: "Abwesend"}[ab.kind] || "Abwesend";
+        inner += `<div class="abs" style="top:${y(sm)}px;height:${(em - sm) * px}px">${kind}${ab.note ? " · " + esc(ab.note) : ""}${S.view === "week" && c.staff.length > 1 ? " · " + esc(stf[ab.staff_id]?.name) : ""}</div>`;
+      }
+      // Termine
+      const items = S.apps.filter((a) => mine(a.staff_id) && dateOf(Date.parse(a.starts_at)) === c.date).map((a) => ({
+        a, s: (Date.parse(a.block_start) - dayStart) / 60000, e: (Date.parse(a.block_end) - dayStart) / 60000,
+        ss: (Date.parse(a.starts_at) - dayStart) / 60000, se: (Date.parse(a.ends_at) - dayStart) / 60000}));
+      for (const it of lanes(items)) {
+        const a = it.a, sv = svc[a.service_id] || {}, ct = cat[sv.category_id] || {}, st = stf[a.staff_id] || {};
+        const w = 100 / it.lanes, left = `calc(${it.lane * w}% + 3px)`, width = `calc(${w}% - 6px)`;
+        if (it.ss > it.s) inner += `<div class="buf" style="top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}"></div>`;
+        if (it.e > it.se) inner += `<div class="buf" style="top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}"></div>`;
+        const cust = a.customer_id ? (S.customers[a.customer_id]?.name || "Kunde") : "Kein Kunde";
+        const h = Math.max((it.se - it.ss) * px, 18);
+        inner += `<button class="ap${a.status !== "booked" ? " done" : ""}" data-id="${a.id}" style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:${esc(ct.color || "#f1e4ec")};border-left-color:${esc(st.color || "#2a1633")}" title="${esc(hhmm(Date.parse(a.starts_at)))} ${esc(cust)} · ${esc(sv.name)}">
+          <span class="t">${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}${S.view === "week" && c.staff.length > 1 ? " · " + esc(st.name) : ""}</span>${h > 30 ? `<b>${esc(cust)}</b>` : ""}${h > 44 ? `<span>${esc(sv.name)}</span>` : ""}</button>`;
+      }
+      if (c.date === nowDate) { const m = minOfDay(nowMs); if (m >= w0 && m <= w1) inner += `<div class="now" style="top:${y(m)}px"></div>`; }
+      html += `<div class="col" style="height:${H}px">${inner}</div>`;
+    }
+    html += `</div>`;
+    const g = $("grid"), keep = g.scrollTop;
+    g.innerHTML = html;
+    if (!render.scrolled) { // beim ersten Mal zur aktuellen Uhrzeit bzw. zum Arbeitsbeginn scrollen
+      const target = S.date === nowDate ? minOfDay(nowMs) - 90 : (work0() ?? w0);
+      g.scrollTop = Math.max(0, y(target)); render.scrolled = true;
+    } else g.scrollTop = keep;
+  }
+  const work0 = () => { const wd = weekday(S.date); const m = S.shifts.filter((s) => s.weekday === wd).map((s) => toMin(s.starts)); return m.length ? Math.min(...m) - 30 : null; };
+
+  // ---------- Termin-Details ----------
+  function openPanel(id) {
+    const a = S.apps.find((x) => x.id === id); if (!a) return;
+    S.sel = a;
+    const sv = S.services.find((s) => s.id === a.service_id) || {}, st = S.staff.find((s) => s.id === a.staff_id) || {};
+    const c = a.customer_id ? S.customers[a.customer_id] : null;
+    const src = {online: "Online gebucht", phone: "Telefonisch", walk_in: "Laufkundschaft"}[a.source] || a.source;
+    const status = {booked: "Gebucht", done: "Erledigt", no_show: "Nicht erschienen"}[a.status] || a.status;
+    const sMs = Date.parse(a.starts_at);
+    $("pTitle").textContent = sv.name || "Termin";
+    $("pBody").innerHTML = [
+      ["Wann", `${label(dateOf(sMs), {weekday: "short", day: "numeric", month: "long"})}, ${hhmm(sMs)}–${hhmm(Date.parse(a.ends_at))} Uhr`],
+      ["Mitarbeiter", esc(st.name || "–")],
+      ["Kunde", c ? esc(c.name) : "Kein Kunde"],
+      c && c.phone ? ["Telefon", `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`] : null,
+      c && c.email ? ["E-Mail", `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`] : null,
+      c && c.note ? ["Kundennotiz", esc(c.note)] : null,
+      ["Preis", euro(a.price_cents || 0)],
+      ["Quelle", esc(src)],
+      ["Status", esc(status)],
+      a.note ? ["Notiz", esc(a.note)] : null,
+    ].filter(Boolean).map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join("") + `<div id="pConfirm"></div>`;
+    $("pFoot").innerHTML = a.status === "booked" ? `<button class="btn danger" id="cancelBtn">Termin absagen</button>` : "";
+    $("panel").classList.remove("hidden");
+    $("pClose").focus();
+  }
+  const closePanel = () => { $("panel").classList.add("hidden"); S.sel = null; };
+
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add("hidden"), 3000); }
+
+  // ---------- Ablauf ----------
+  async function refresh() {
+    try { await loadRange(); render(); }
+    catch (e) { if (e.message !== "not_logged_in") toast("Termine konnten nicht geladen werden."); }
+  }
+
+  function showLogin() { $("appView").classList.add("hidden"); closePanel(); $("loginView").classList.remove("hidden"); $("em").focus(); }
+
+  async function showApp() {
+    $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
+    $("grid").innerHTML = `<p class="empty">Kalender wird geladen …</p>`;
+    try { await loadBase(); }
+    catch (e) {
+      if (e.message === "no_salon") $("grid").innerHTML = `<p class="empty">Dieses Konto ist noch keinem Salon zugeordnet. Bitte melden Sie sich bei kontakt@buchbar-duesseldorf.de.</p>`;
+      else if (e.message !== "not_logged_in") $("grid").innerHTML = `<p class="empty">Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.</p>`;
+      return;
+    }
+    const mail = session.user.email || "";
+    $("whoMail").textContent = mail; $("whoName").textContent = S.salon.name;
+    $("avatar").textContent = (mail[0] || "?").toUpperCase();
+    $("salonTitle").textContent = S.salon.name;
+    $("staffSel").innerHTML = `<option value="">Team-Übersicht</option>` + S.staff.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+    S.date = dateOf(Date.now());
+    if (matchMedia("(max-width:700px)").matches && S.staff.length > 2) S.staffId = S.staff[0].id, $("staffSel").value = S.staffId;
+    await refresh();
+    clearInterval(showApp.timer); showApp.timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  }
+
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("em").value.trim(), password = $("pw").value;
+    const err = $("loginErr"); err.classList.add("hidden");
+    if (!email || !password) { err.textContent = "Bitte E-Mail und Passwort eingeben."; err.classList.remove("hidden"); return; }
+    $("loginBtn").disabled = true; $("loginBtn").textContent = "Einen Moment …";
+    try { saveSession(await auth("password", {email, password})); $("pw").value = ""; await showApp(); }
+    catch (ex) { err.textContent = ex.status === 400 ? "E-Mail oder Passwort stimmt nicht." : "Anmeldung gerade nicht möglich. Bitte versuchen Sie es gleich noch einmal."; err.classList.remove("hidden"); }
+    $("loginBtn").disabled = false; $("loginBtn").textContent = "Anmelden";
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    try { await fetch(`${SUPABASE_URL}/auth/v1/logout`, {method: "POST", headers: {apikey: SUPABASE_KEY, Authorization: "Bearer " + session.access_token}}); } catch {}
+    saveSession(null); $("whoMenu").classList.add("hidden"); render.scrolled = false; showLogin();
+  });
+  $("whoBtn").addEventListener("click", () => { const m = $("whoMenu"); m.classList.toggle("hidden"); $("whoBtn").setAttribute("aria-expanded", String(!m.classList.contains("hidden"))); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".who")) $("whoMenu").classList.add("hidden"); });
+
+  const step = (n) => { S.date = addDays(S.date, S.view === "day" ? n : 7 * n); render.scrolled = false; refresh(); };
+  $("prevBtn").addEventListener("click", () => step(-1));
+  $("nextBtn").addEventListener("click", () => step(1));
+  $("todayBtn").addEventListener("click", () => { S.date = dateOf(Date.now()); render.scrolled = false; refresh(); });
+  $("vDay").addEventListener("click", () => { S.view = "day"; refresh(); });
+  $("vWeek").addEventListener("click", () => { S.view = "week"; refresh(); });
+  $("staffSel").addEventListener("change", (e) => { S.staffId = e.target.value; render(); });
+  $("grid").addEventListener("click", (e) => { const b = e.target.closest(".ap"); if (b) openPanel(b.dataset.id); });
+  $("pClose").addEventListener("click", closePanel);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePanel();
+    if ($("appView").classList.contains("hidden") || e.target.closest("input,select,textarea")) return;
+    if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
+  });
+
+  $("pFoot").addEventListener("click", async (e) => {
+    if (e.target.id === "cancelBtn") {
+      $("pConfirm").innerHTML = `<div class="confirm"><p style="margin:0 0 10px">Termin wirklich absagen? Er verschwindet aus dem Kalender und die Zeit wird wieder frei.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cancelYes">Ja, absagen</button><button class="btn line" id="cancelNo">Nein</button></div></div>`;
+      $("cancelYes").focus();
+    }
+  });
+  $("pBody").addEventListener("click", async (e) => {
+    if (e.target.id === "cancelNo") $("pConfirm").innerHTML = "";
+    if (e.target.id === "cancelYes" && S.sel) {
+      e.target.disabled = true;
+      try {
+        await rest(`appointments?id=eq.${S.sel.id}`, {method: "PATCH", headers: {Prefer: "return=minimal"},
+          body: JSON.stringify({status: "cancelled", cancelled_at: new Date().toISOString()})});
+        closePanel(); toast("Termin abgesagt"); refresh();
+      } catch { toast("Absagen hat nicht geklappt. Bitte noch einmal versuchen."); e.target.disabled = false; }
+    }
+  });
+
+  if (session) showApp(); else showLogin();
+}
+</script>
+</body>
+</html>
