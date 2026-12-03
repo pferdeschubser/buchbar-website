@@ -102,25 +102,84 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .row a{color:inherit}
 .panel footer{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
 .confirm{background:var(--bg2);border-radius:14px;padding:12px;margin-top:14px}
-.f label{margin:14px 0 6px}
-.f input,.f select,.f textarea{width:100%;font:16px/1.3 inherit;font-family:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
-.f textarea{min-height:70px;resize:vertical}
-.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.f .two label{margin-top:14px}
+.panel{transform:translateX(105%);visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s}
+.panel.open{transform:none;visibility:visible;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:1000px){.app{transition:padding-right .26s cubic-bezier(.2,.8,.2,1)}body.panel-open .app{padding-right:440px}}
+.panel.wide{width:min(440px,100%)}
+.sec{background:var(--bg2);border-radius:16px;padding:12px;margin-bottom:12px}
+.sec > .lab{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:2px 2px 8px}
+.f input,.f select,.f textarea{width:100%;font:16px/1.3 inherit;font-family:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,87,.18)}
+.f textarea{min-height:64px;resize:vertical}
 .f [aria-invalid=true]{border-color:#c0392b}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-size:14px}
-.tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
-.hits{border:1.5px solid var(--line);border-radius:12px;margin-top:6px;overflow:hidden}
+.staffcard{display:flex;align-items:center;gap:12px}
+.staffcard .av{width:44px;height:44px;font-size:15px;flex:none;transition:background .2s}
+.staffcard select{border:0!important;background:transparent!important;font-weight:650;padding:2px 0!important;box-shadow:none!important;cursor:pointer}
+.staffcard small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+.search{position:relative}
+.search svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--soft);fill:none;stroke-width:1.8;pointer-events:none}
+.link{border:0;background:none;color:var(--coralDark);font-weight:600;font-size:14px;cursor:pointer;padding:8px 2px 0;min-height:32px}
+.hits{border:1.5px solid var(--line);border-radius:12px;margin-top:6px;overflow:hidden;background:var(--card);animation:drop .16s ease-out}
 .hits button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line2);background:var(--card);padding:9px 12px;cursor:pointer}
 .hits button:first-child{border-top:0}
-.hits button:hover{background:var(--bg2)}
+.hits button:hover,.hits button:focus-visible{background:var(--bg2)}
 .hits small{color:var(--soft)}
-.chosen{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border-radius:12px;padding:10px 12px}
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:12px;padding:10px 12px;animation:pop .18s ease-out}
 .chosen button{border:0;background:none;color:var(--coralDark);font-weight:600;cursor:pointer;min-height:36px}
-.warn{background:light-dark(#fff6e0,#2c2412);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
-.f .err{margin-top:12px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:10px 16px;border-radius:12px;z-index:50;font-size:14px}
+.newc{display:grid;gap:8px;animation:drop .18s ease-out}
+.item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;background:var(--card);border-radius:14px;padding:10px 10px 10px 18px;margin-bottom:8px;border:1px solid var(--line);animation:pop .2s ease-out;overflow:hidden}
+.item .stripe{position:absolute;left:0;top:0;bottom:0;width:5px}
+.item .cat{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.item .nm{font-weight:650;margin:1px 0 4px}
+.item .meta{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px}
+.item .meta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.mini{width:auto!important;border:1px solid transparent!important;background:transparent!important;padding:2px 4px!important;border-radius:8px!important;font-size:14px!important;font-variant-numeric:tabular-nums}
+.mini:hover{border-color:var(--line)!important}
+.mini:focus{background:var(--card)!important;border-color:var(--coral)!important}
+.dur{width:2.9em!important;text-align:center;-moz-appearance:textfield}
+.dur::-webkit-inner-spin-button,.dur::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.price{width:5em!important;text-align:right;font-weight:650;font-size:15px!important;color:var(--ink)}
+.item .right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:6px}
+.item .del{border:0;background:none;width:32px;height:32px;border-radius:8px;cursor:pointer;display:grid;place-items:center;color:var(--soft)}
+.item .del:hover{background:var(--bg2);color:var(--err)}
+.item .del svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.addsvc{width:100%;border:1.5px dashed light-dark(#d9ccd5,#463a4b);background:transparent;border-radius:14px;min-height:46px;cursor:pointer;color:var(--coralDark);font-weight:600;transition:background .15s}
+.addsvc:hover{background:var(--card)}
+.picker{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px;animation:drop .18s ease-out}
+.picker .list{max-height:260px;overflow:auto;margin-top:6px}
+.picker h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:10px 6px 4px}
+.picker .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 8px;cursor:pointer}
+.picker .opt:hover,.picker .opt:focus-visible{background:var(--bg2)}
+.picker .opt i{width:10px;height:10px;border-radius:50%;flex:none}
+.picker .opt span{flex:1}
+.picker .opt small{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.when{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
+.when .ic{width:44px;height:44px;border-radius:50%;background:light-dark(#ece6f1,#2f2534);display:grid;place-items:center}
+.when .ic svg{width:20px;height:20px;stroke:var(--plum);fill:none;stroke-width:1.8}
+:root[data-theme=dark] .when .ic svg{stroke:#fff}
+.when .inputs{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.when .range{grid-column:2/4;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.pill{background:var(--plum);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:650;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.pill svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-size:14px;transition:background .15s,color .15s,border-color .15s}
+.tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.warn{background:light-dark(#fff6e0,#2c2412);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;animation:drop .18s ease-out}
+.f .err{margin:0 0 12px}
+.sum{display:flex;align-items:baseline;justify-content:space-between;width:100%}
+.sum span{color:var(--soft)}
+.sum b{font-size:24px;font-variant-numeric:tabular-nums}
+.ghost{position:absolute;border:2px dashed var(--coral);background:rgba(255,107,87,.12);border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;color:var(--ink);pointer-events:none;z-index:2;transition:top .18s ease,height .18s ease;animation:fadein .18s ease-out}
+.ghost b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghost span{font-variant-numeric:tabular-nums;opacity:.8}
+.gbuf{position:absolute;background:repeating-linear-gradient(135deg,rgba(255,107,87,.22) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none;z-index:2;transition:top .18s ease,height .18s ease}
+.col{cursor:copy}
+@keyframes pop{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.toast{transition:opacity .2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.toast{.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:10px 16px;border-radius:12px;z-index:50;font-size:14px}
 
 @media(max-width:700px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(0,1fr) 60px}
@@ -190,7 +249,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
   </section>
 </div>
 
-<aside class="panel hidden" id="panel" aria-label="Termin">
+<aside class="panel" id="panel" aria-label="Termin">
   <header><h2 id="pTitle">Termin</h2><button class="icon" id="pClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div class="body" id="pBody"></div>
   <footer id="pFoot"></footer>
@@ -390,12 +449,14 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
       const target = S.date === nowDate ? minOfDay(nowMs) - 90 : (work0() ?? w0);
       g.scrollTop = Math.max(0, y(target)); render.scrolled = true;
     } else g.scrollTop = keep;
+    updateGhost();
   }
   const work0 = () => { const wd = weekday(S.date); const m = S.shifts.filter((s) => s.weekday === wd).map((s) => toMin(s.starts)); return m.length ? Math.min(...m) - 30 : null; };
 
   // ---------- Termin-Details ----------
   function openPanel(id) {
     const a = S.apps.find((x) => x.id === id); if (!a) return;
+    E.open = false; clearGhost();
     S.sel = a;
     const sv = S.services.find((s) => s.id === a.service_id) || {}, st = S.staff.find((s) => s.id === a.staff_id) || {};
     const c = a.customer_id ? S.customers[a.customer_id] : null;
@@ -416,80 +477,91 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
       a.note ? ["Notiz", esc(a.note)] : null,
     ].filter(Boolean).map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join("") + `<div id="pConfirm"></div>`;
     $("pFoot").innerHTML = a.status === "booked" ? `<button class="btn danger" id="cancelBtn">Termin absagen</button>` : "";
-    $("panel").classList.remove("hidden");
+    showPanel(false);
     $("pClose").focus();
   }
-  const closePanel = () => { $("panel").classList.add("hidden"); S.sel = null; };
+  function showPanel(wide) {
+    const p = $("panel"); p.classList.toggle("wide", wide); p.classList.add("open"); document.body.classList.add("panel-open");
+  }
+  const closePanel = () => { $("panel").classList.remove("open"); document.body.classList.remove("panel-open"); S.sel = null; E.open = false; clearGhost(); };
 
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add("hidden"), 3000); }
 
   // ---------- Termin eintragen ----------
   const normPhone = (raw) => { let p = String(raw || "").replace(/[\s\-\/()]/g, ""); if (p.startsWith("00")) p = "+" + p.slice(2); else if (p.startsWith("0")) p = "+49" + p.slice(1); return /^\+\d{8,15}$/.test(p) ? p : null; };
-  const E = {};
+  const E = {open: false};
   const canDo = (staffId, serviceId) => !S.can || S.can.some((x) => x.staff_id === staffId && x.service_id === serviceId);
   const activeServices = () => S.services.filter((s) => s.active !== false);
+  const svcById = (id) => S.services.find((s) => s.id === id) || {};
+  const catOf = (sv) => S.cats.find((c) => c.id === sv.category_id) || {};
+  const fmtEuro = (c) => (c / 100).toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const parseEuro = (t) => { const v = parseFloat(String(t || "0").replace(/\s|€/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")); return isFinite(v) ? Math.round(v * 100) : NaN; };
+  const initials = (n) => String(n || "?").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const ICON = {
+    user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
+    cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
+
+  // Zeiten der Leistungen hintereinander: nächste beginnt nach Nachbereitung + Vorbereitung
+  function chain() {
+    if (!E.date || !E.time) return [];
+    let cursor = zoned(E.date, E.time);
+    return E.items.map((it, i) => {
+      const sv = svcById(it.service_id), prep = sv.prep_min || 0, post = sv.post_min || 0;
+      if (i > 0) cursor += prep * 60000;
+      const s = cursor, e = s + (it.duration || 0) * 60000;
+      cursor = e + post * 60000;
+      return {...it, sv, s, e, bs: s - prep * 60000, be: cursor};
+    });
+  }
 
   function openEditor(pre) {
     S.sel = null;
-    const svcs = activeServices();
-    Object.assign(E, {mode: "search", customer: null, hits: [], error: "", busy: false, bad: ""});
-    const first = svcs.find((s) => !pre.staffId || canDo(pre.staffId, s.id)) || svcs[0];
-    $("pTitle").textContent = "Neuer Termin";
-    if (!svcs.length || !S.staff.length) {
+    if (!activeServices().length || !S.staff.length) {
+      $("pTitle").textContent = "Neuer Termin";
       $("pBody").innerHTML = `<p class="empty">Bitte zuerst Mitarbeiter und Dienstleistungen anlegen.</p>`; $("pFoot").innerHTML = "";
-      $("panel").classList.remove("hidden"); return;
+      return showPanel(false);
     }
-    const groups = S.cats.map((c) => [c, svcs.filter((s) => s.category_id === c.id)]).filter(([, l]) => l.length);
-    const loose = svcs.filter((s) => !S.cats.some((c) => c.id === s.category_id));
-    const opt = (s) => `<option value="${s.id}">${esc(s.name)}</option>`;
+    Object.assign(E, {open: true, items: [], customer: null, newCust: false, hits: [], busy: false, source: "phone",
+      date: pre.date, time: pre.time, staffId: pre.staffId || S.staff[0].id, picker: true, pq: ""});
+    $("pTitle").textContent = "Neuer Termin";
     $("pBody").innerHTML = `<form class="f" id="ef" novalidate>
-      <label>Kunde</label>
-      <div class="tabs" id="custTabs"><button type="button" data-m="search" class="on">Kunde suchen</button><button type="button" data-m="new">Neuer Kunde</button><button type="button" data-m="none">Ohne Kunde</button></div>
-      <div id="custBox"></div>
-      <label for="eSvc">Leistung</label>
-      <select id="eSvc">${groups.map(([c, l]) => `<optgroup label="${esc(c.name)}">${l.map(opt).join("")}</optgroup>`).join("")}${loose.map(opt).join("")}</select>
-      <label for="eStaff">Mitarbeiter</label><select id="eStaff"></select>
-      <div class="two"><div><label for="eDate">Datum</label><input id="eDate" type="date" value="${pre.date}"></div>
-        <div><label for="eTime">Uhrzeit</label><input id="eTime" type="time" step="300" value="${pre.time}"></div></div>
-      <div class="two"><div><label for="eDur">Dauer (Min.)</label><input id="eDur" type="number" min="5" step="5" inputmode="numeric"></div>
-        <div><label for="ePrice">Preis (€)</label><input id="ePrice" type="text" inputmode="decimal"></div></div>
-      <label>Wie kam der Termin?</label>
-      <div class="tabs" id="srcTabs"><button type="button" data-s="phone" class="on">Telefon</button><button type="button" data-s="walk_in">Vor Ort</button></div>
-      <label for="eNote">Notiz <span style="font-weight:400;color:var(--soft)">(optional)</span></label><textarea id="eNote"></textarea>
+      <div class="sec"><div class="staffcard"><span class="av" id="eAv"></span><div style="flex:1;min-width:0"><small>MITARBEITER</small>
+        <select id="eStaff" aria-label="Mitarbeiter">${S.staff.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div></div></div>
+      <div class="sec"><span class="lab">Kunde</span><div id="custBox"></div></div>
+      <div class="sec"><span class="lab">Leistungen</span><div id="items"></div><div id="pickBox"></div></div>
+      <div class="sec"><span class="lab">Datum &amp; Uhrzeit</span>
+        <div class="when"><span class="ic">${ICON.cal}</span>
+          <div class="inputs"><input id="eDate" type="date" aria-label="Datum"><input id="eTime" type="time" step="300" aria-label="Uhrzeit"></div>
+          <span class="pill" id="ePill"></span><span class="range" id="eRange"></span></div></div>
+      <div class="sec"><span class="lab">Wie kam der Termin?</span>
+        <div class="tabs" id="srcTabs"><button type="button" data-s="phone" class="on">Telefon</button><button type="button" data-s="walk_in">Vor Ort</button></div></div>
+      <div class="sec"><span class="lab">Interne Notiz</span><textarea id="eNote" placeholder="Notiz hinzufügen …" aria-label="Interne Notiz"></textarea>
+        <p class="hint" style="margin:6px 2px 0">Nur intern sichtbar.</p></div>
       <div id="eWarn"></div><p class="err hidden" id="eErr" role="alert"></p>
     </form>`;
-    $("pFoot").innerHTML = `<button class="btn" id="eSave">Termin speichern</button><button class="btn line" id="eCancel">Abbrechen</button>`;
-    E.source = "phone";
-    $("eSvc").value = first.id;
-    fillStaff(pre.staffId); fillDefaults(); renderCust(); checkWarn();
-    $("panel").classList.remove("hidden");
-    setTimeout(() => $("eQ") && $("eQ").focus(), 50);
+    $("pFoot").innerHTML = `<div class="sum"><span>Gesamt</span><b id="eSum">0,00 €</b></div><button class="btn wide" id="eSave" style="margin-top:4px">Termin erstellen</button>`;
+    $("eStaff").value = E.staffId; $("eDate").value = E.date; $("eTime").value = E.time;
+    renderCust(); renderItems(); renderPicker(); refreshMeta();
+    showPanel(true);
+    goToGhost(true);
+    setTimeout(() => $("pq") && $("pq").focus(), 280);
   }
 
-  function fillStaff(want) {
-    const sv = $("eSvc").value, cur = want || $("eStaff").value;
-    const ok = S.staff.filter((s) => canDo(s.id, sv));
-    const list = ok.length ? ok : S.staff;
-    $("eStaff").innerHTML = list.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
-    if (list.some((s) => s.id === cur)) $("eStaff").value = cur;
-  }
-  function fillDefaults() {
-    const sv = S.services.find((s) => s.id === $("eSvc").value) || {};
-    $("eDur").value = sv.duration_min || 30;
-    $("ePrice").value = ((sv.price_cents || 0) / 100).toLocaleString("de-DE", {minimumFractionDigits: 2});
-  }
   function renderCust() {
-    document.querySelectorAll("#custTabs button").forEach((b) => b.classList.toggle("on", b.dataset.m === E.mode));
-    const box = $("custBox"), bad = (k) => E.bad === k ? ' aria-invalid="true"' : "";
-    if (E.mode === "search") {
-      if (E.customer) { const c = E.customer;
-        box.innerHTML = `<div class="chosen" style="margin-top:8px"><span><b>${esc(c.name)}</b><br><small style="color:var(--soft)">${esc([c.phone, c.email].filter(Boolean).join(" · "))}</small></span><button type="button" id="custClear">Ändern</button></div>`; return; }
-      box.innerHTML = `<input id="eQ" type="search" placeholder="Name oder Telefonnummer" autocomplete="off" style="margin-top:8px"${bad("q")}><div id="hits"></div>`;
-    } else if (E.mode === "new") {
-      box.innerHTML = `<input id="nName" type="text" placeholder="Name" autocomplete="off" style="margin-top:8px"${bad("name")}>
-        <input id="nPhone" type="tel" placeholder="Handynummer" autocomplete="off" style="margin-top:8px"${bad("phone")}>
-        <input id="nMail" type="email" placeholder="E-Mail (optional)" autocomplete="off" style="margin-top:8px">`;
-    } else box.innerHTML = `<p class="hint" style="margin:8px 0 0">Der Termin wird ohne Kundendaten eingetragen.</p>`;
+    const box = $("custBox");
+    if (E.customer) { const c = E.customer;
+      box.innerHTML = `<div class="chosen"><span><b>${esc(c.name)}</b><br><small style="color:var(--soft)">${esc([c.phone, c.email].filter(Boolean).join(" · ") || "ohne Kontaktdaten")}</small></span><button type="button" id="custClear">Ändern</button></div>`; return; }
+    if (E.newCust) {
+      box.innerHTML = `<div class="newc"><input id="nName" type="text" placeholder="Name" autocomplete="off">
+        <input id="nPhone" type="tel" placeholder="Handynummer" autocomplete="off">
+        <input id="nMail" type="email" placeholder="E-Mail (optional)" autocomplete="off"></div>
+        <button type="button" class="link" id="custBack">Doch bestehenden Kunden suchen</button>`; return;
+    }
+    box.innerHTML = `<div class="search"><input id="eQ" type="search" placeholder="Kunde suchen …" autocomplete="off" aria-label="Kunde suchen">${ICON.user}</div>
+      <div id="hits"></div><button type="button" class="link" id="custNew">+ Neuen Kunden anlegen</button>
+      <span class="hint" style="display:block;margin:2px 2px 0">Leer lassen für einen Termin ohne Kunde.</span>`;
   }
   function renderHits() {
     const h = $("hits"); if (!h) return;
@@ -500,7 +572,7 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
   }
   async function search(q) {
     const t = ++search.n;
-    const clean = q.replace(/[,()*]/g, " ").trim(); if (clean.length < 2) { E.hits = []; return renderHits(); }
+    const clean = q.replace(/[,()*:]/g, " ").trim(); if (clean.length < 2) { E.hits = []; return renderHits(); }
     const digits = clean.replace(/\D/g, "");
     const ors = [`name.ilike.*${clean}*`, `email.ilike.*${clean}*`];
     if (digits.length >= 3) ors.push(`phone.like.*${digits.replace(/^0/, "")}*`);
@@ -511,81 +583,169 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
   }
   search.n = 0;
 
-  function checkWarn() {
-    const w = $("eWarn"); if (!w) return;
-    const d = $("eDate").value, t = $("eTime").value, dur = +$("eDur").value || 0, st = $("eStaff").value;
-    if (!d || !t) { w.innerHTML = ""; return; }
-    const a = toMin(t), b = a + dur, wd = weekday(d);
-    const sh = S.shifts.filter((s) => s.staff_id === st && s.weekday === wd);
-    const inShift = sh.some((s) => toMin(s.starts) <= a && b <= toMin(s.ends));
-    const name = S.staff.find((s) => s.id === st)?.name || "";
-    w.innerHTML = inShift ? "" : `<div class="warn">${esc(name)} arbeitet um diese Zeit laut Schichtplan nicht. Sie können den Termin trotzdem speichern.</div>`;
+  function renderItems() {
+    $("items").innerHTML = E.items.map((it, i) => { const sv = svcById(it.service_id), ct = catOf(sv);
+      return `<div class="item" data-i="${i}"><span class="stripe" style="background:${esc(ct.color || "#e9dfe6")}"></span>
+        <div><div class="cat">${esc(ct.name || "")}</div><div class="nm">${esc(sv.name)}</div>
+          <div class="meta">${ICON.clock}<input class="mini dur" data-dur="${i}" type="number" min="5" step="5" inputmode="numeric" value="${it.duration}" aria-label="Dauer in Minuten"> Min</div></div>
+        <div class="right"><button type="button" class="del" data-del="${i}" aria-label="${esc(sv.name)} entfernen">${ICON.trash}</button>
+          <span><input class="mini price" data-price="${i}" type="text" inputmode="decimal" value="${fmtEuro(it.price)}" aria-label="Preis in Euro"> €</span></div></div>`; }).join("");
+  }
+  function renderPicker() {
+    const box = $("pickBox");
+    if (!E.picker) { box.innerHTML = `<button type="button" class="addsvc" id="addSvc">+ ${E.items.length ? "Weitere Dienstleistung hinzufügen" : "Dienstleistung hinzufügen"}</button>`; return; }
+    box.innerHTML = `<div class="picker"><input id="pq" type="search" placeholder="Dienstleistung suchen …" autocomplete="off" aria-label="Dienstleistung suchen" value="${esc(E.pq)}"><div class="list" id="plist"></div>
+      ${E.items.length ? `<button type="button" class="link" id="pickClose" style="padding-left:6px">Fertig</button>` : ""}</div>`;
+    renderPickList();
+  }
+  function renderPickList() {
+    const q = E.pq.trim().toLowerCase(), svcs = activeServices().filter((s) => !q || s.name.toLowerCase().includes(q));
+    const groups = S.cats.map((c) => [c, svcs.filter((s) => s.category_id === c.id)]).filter(([, l]) => l.length);
+    const loose = svcs.filter((s) => !S.cats.some((c) => c.id === s.category_id));
+    if (loose.length) groups.push([{name: "Sonstige", color: "#e9dfe6"}, loose]);
+    $("plist").innerHTML = groups.map(([c, l]) => `<h4>${esc(c.name)}</h4>` + l.map((s) =>
+      `<button type="button" class="opt" data-add="${s.id}"><i style="background:${esc(c.color || "#e9dfe6")}"></i><span>${esc(s.name)}</span><small>${s.duration_min} Min · ${s.price_is_from ? "ab " : ""}${fmtEuro(s.price_cents)} €</small></button>`).join("")).join("")
+      || `<p class="hint" style="margin:10px 6px">Nichts gefunden.</p>`;
+  }
+
+  // Alles, was sich aus den Eingaben ergibt: Zeiten, Summe, Vorschau, Hinweise
+  function refreshMeta() {
+    const st = S.staff.find((s) => s.id === E.staffId) || {};
+    $("eAv").textContent = initials(st.name); $("eAv").style.background = st.color || "var(--plum)";
+    const ch = chain(), total = E.items.reduce((a, it) => a + (it.duration || 0), 0);
+    $("ePill").innerHTML = `${ICON.clock}${total || "–"} Min`;
+    $("eRange").textContent = ch.length ? `${label(E.date, {weekday: "short", day: "numeric", month: "short"})}, ${hhmm(ch[0].s)} – ${hhmm(ch[ch.length - 1].e)} Uhr` : "Noch keine Leistung gewählt";
+    $("eSum").textContent = fmtEuro(E.items.reduce((a, it) => a + (it.price || 0), 0)) + " €";
+    const warns = [];
+    const cant = E.items.filter((it) => !canDo(E.staffId, it.service_id)).map((it) => svcById(it.service_id).name);
+    if (cant.length) warns.push(`${esc(st.name)} bietet ${esc(cant.join(", "))} normalerweise nicht an.`);
+    if (ch.length) {
+      const a = minOfDay(ch[0].s), b = a + (ch[ch.length - 1].e - ch[0].s) / 60000, wd = weekday(E.date);
+      if (!S.shifts.some((s) => s.staff_id === E.staffId && s.weekday === wd && toMin(s.starts) <= a && b <= toMin(s.ends)))
+        warns.push(`${esc(st.name)} arbeitet zu dieser Zeit laut Schichtplan nicht.`);
+      const clash = S.apps.some((x) => x.staff_id === E.staffId && ch.some((c) => Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end)));
+      if (clash) warns.push(`${esc(st.name)} hat zu dieser Zeit schon einen Termin.`);
+    }
+    $("eWarn").innerHTML = warns.length ? `<div class="warn">${warns.join("<br>")}</div>` : "";
+    updateGhost();
+  }
+
+  // ---------- Vorschau im Kalender ----------
+  function clearGhost() { document.querySelectorAll(".gw").forEach((g) => g.remove()); }
+  function ghostCol() {
+    if (!E.open) return null;
+    return [...document.querySelectorAll(".col")].find((c) => c.dataset.date === E.date && (c.dataset.staff === E.staffId || (!c.dataset.staff && (!S.staffId || S.staffId === E.staffId))));
+  }
+  function updateGhost() {
+    const col = ghostCol();
+    document.querySelectorAll(".gw").forEach((g) => { if (g.parentNode !== col) g.remove(); });
+    if (!col) return;
+    let gw = col.querySelector(".gw");
+    if (!gw) { gw = document.createElement("div"); gw.className = "gw"; col.appendChild(gw); }
+    const dayStart = zoned(E.date, "00:00"), px = 64 / 60, y = (ms) => ((ms - dayStart) / 60000 - S.w0) * px;
+    let ch = chain();
+    if (!ch.length && E.date && E.time) { const s = zoned(E.date, E.time); ch = [{s, e: s + 30 * 60000, bs: s, be: s + 30 * 60000, sv: {name: "Neuer Termin"}}]; }
+    const parts = [];
+    ch.forEach((c) => {
+      if (c.s > c.bs) parts.push(["gbuf", y(c.bs), (c.s - c.bs) / 60000 * px, ""]);
+      parts.push(["ghost", y(c.s), Math.max((c.e - c.s) / 60000 * px, 18), `<span>${hhmm(c.s)}–${hhmm(c.e)}</span><b>${esc(c.sv.name)}</b>`]);
+      if (c.be > c.e) parts.push(["gbuf", y(c.e), (c.be - c.e) / 60000 * px, ""]);
+    });
+    while (gw.children.length > parts.length) gw.lastChild.remove();
+    parts.forEach(([cls, top, h, html], i) => {
+      let el = gw.children[i];
+      if (!el || el.className !== cls) { const n = document.createElement("div"); n.className = cls; el ? gw.replaceChild(n, el) : gw.appendChild(n); el = n; }
+      el.style.cssText = `top:${top}px;height:${h}px;left:3px;right:3px`;
+      if (el.innerHTML !== html) el.innerHTML = html;
+    });
+  }
+  // Kalender zum Datum der Vorschau bringen und hinscrollen
+  async function goToGhost(scroll) {
+    const viewFrom = range()[0], viewTo = range()[1];
+    if (!(E.date >= viewFrom && E.date < viewTo)) { S.date = E.date; render.scrolled = true; await refresh(); }
+    updateGhost();
+    const g = document.querySelector(".gw > .ghost");
+    if (scroll && g) { const grid = $("grid"), r = g.getBoundingClientRect(), gr = grid.getBoundingClientRect();
+      if (r.top < gr.top + 40 || r.bottom > gr.bottom - 20) grid.scrollTo({top: grid.scrollTop + r.top - gr.top - 120, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); }
   }
 
   const ERR = {staff_busy: "Zu dieser Zeit hat der Mitarbeiter schon einen Termin. Bitte eine andere Uhrzeit wählen.",
-    resource_full: "Das benötigte Gerät ist zu dieser Zeit schon belegt.", invalid_values: "Bitte Dauer und Preis prüfen.",
+    resource_full: "Das benötigte Gerät ist zu dieser Zeit schon belegt.", invalid_values: "Bitte Dauer und Preise prüfen.",
     not_allowed: "Sie haben keine Berechtigung für diesen Salon."};
 
   async function saveEditor() {
     if (E.busy) return;
-    const err = (msg, bad, focus) => { E.bad = bad || ""; if (bad) renderCust(); $("eErr").textContent = msg; $("eErr").classList.remove("hidden"); const el = focus && $(focus); if (el) el.focus(); };
+    const fail = (msg, focusEl) => { $("eErr").textContent = msg; $("eErr").classList.remove("hidden"); if (focusEl) { focusEl.setAttribute("aria-invalid", "true"); focusEl.focus(); } };
     $("eErr").classList.add("hidden");
-    // Eingaben merken, falls renderCust neu zeichnet
-    const keep = E.mode === "new" ? {n: $("nName").value, p: $("nPhone").value, m: $("nMail").value} : null;
-    const restore = () => { if (keep) { $("nName").value = keep.n; $("nPhone").value = keep.p; $("nMail").value = keep.m; } };
-    const d = $("eDate").value, t = $("eTime").value, dur = parseInt($("eDur").value, 10);
-    const price = Math.round(parseFloat(($("ePrice").value || "0").replace(/\./g, "").replace(",", ".")) * 100);
-    if (E.mode === "search" && !E.customer) return err("Bitte einen Kunden auswählen, einen neuen anlegen oder „Ohne Kunde“ wählen.", "q", "eQ");
     let newCust = null;
-    if (E.mode === "new") {
-      const name = keep.n.trim(), phone = normPhone(keep.p), email = keep.m.trim();
-      if (name.length < 2) { err("Bitte den Namen eingeben.", "name"); restore(); return $("nName").focus(); }
-      if (!phone && !(keep.p.trim() === "" && email)) { err(keep.p.trim() ? "Die Handynummer sieht nicht richtig aus." : "Bitte eine Handynummer oder E-Mail eingeben.", "phone"); restore(); return $("nPhone").focus(); }
+    if (E.newCust) {
+      const name = $("nName").value.trim(), rawP = $("nPhone").value.trim(), phone = normPhone(rawP), email = $("nMail").value.trim();
+      if (name.length < 2) return fail("Bitte den Namen eingeben.", $("nName"));
+      if (rawP && !phone) return fail("Die Handynummer sieht nicht richtig aus.", $("nPhone"));
+      if (!phone && !email) return fail("Bitte eine Handynummer oder E-Mail eingeben.", $("nPhone"));
       newCust = {salon_id: S.salon.id, name, phone, email: email || null};
-    }
-    if (!d || !t) return err("Bitte Datum und Uhrzeit wählen.", "", "eDate");
-    if (!(dur >= 5)) return err("Die Dauer muss mindestens 5 Minuten sein.", "", "eDur");
-    if (!(price >= 0)) return err("Bitte einen gültigen Preis eingeben, z. B. 25,00.", "", "ePrice");
+    } else if (!E.customer && $("eQ") && $("eQ").value.trim()) return fail("Bitte den Kunden aus der Liste wählen oder das Feld leeren.", $("eQ"));
+    if (!E.items.length) { E.picker = true; renderPicker(); return fail("Bitte mindestens eine Dienstleistung hinzufügen.", $("pq")); }
+    const badDur = E.items.findIndex((it) => !(it.duration >= 5)); if (badDur >= 0) return fail("Die Dauer muss mindestens 5 Minuten sein.", document.querySelector(`[data-dur="${badDur}"]`));
+    const badPrice = E.items.findIndex((it) => !(it.price >= 0)); if (badPrice >= 0) return fail("Bitte einen gültigen Preis eingeben, z. B. 25,00.", document.querySelector(`[data-price="${badPrice}"]`));
+    if (!E.date || !E.time) return fail("Bitte Datum und Uhrzeit wählen.", $("eDate"));
 
-    E.busy = true; $("eSave").disabled = true; $("eSave").textContent = "Wird gespeichert …";
+    E.busy = true; const btn = $("eSave"); btn.disabled = true; btn.textContent = "Wird gespeichert …";
     try {
-      let customerId = E.mode === "search" ? E.customer.id : null;
+      let customerId = E.customer ? E.customer.id : null;
       if (newCust) {
-        // gibt es die Nummer schon? Dann diesen Kunden nehmen
-        const ex = newCust.phone ? await rest(`customers?select=id,name&salon_id=eq.${S.salon.id}&phone=eq.${encodeURIComponent(newCust.phone)}`) : [];
-        if (ex.length) customerId = ex[0].id;
-        else customerId = (await rest("customers", {method: "POST", headers: {Prefer: "return=representation"}, body: JSON.stringify(newCust)}))[0].id;
+        const ex = newCust.phone ? await rest(`customers?select=id,name,phone,email,note&salon_id=eq.${S.salon.id}&phone=eq.${encodeURIComponent(newCust.phone)}`) : [];
+        const c = ex.length ? ex[0] : (await rest("customers", {method: "POST", headers: {Prefer: "return=representation"}, body: JSON.stringify(newCust)}))[0];
+        // ab jetzt als gewählten Kunden behandeln, damit ein zweiter Versuch keinen doppelten anlegt
+        E.customer = c; E.newCust = false; renderCust(); customerId = c.id;
       }
-      await rest("rpc/create_appointment_manual", {method: "POST", body: JSON.stringify({
-        p_salon_id: S.salon.id, p_staff_id: $("eStaff").value, p_service_id: $("eSvc").value,
-        p_starts_at: new Date(zoned(d, t)).toISOString(), p_duration_min: dur, p_price_cents: price,
-        p_customer_id: customerId, p_note: $("eNote").value.trim() || null, p_source: E.source})});
-      closePanel(); toast("Termin eingetragen");
-      if (S.date !== d && S.view === "day") S.date = d;
+      const items = chain().map((c) => ({staff_id: E.staffId, service_id: c.service_id, starts_at: new Date(c.s).toISOString(), duration_min: c.duration, price_cents: c.price}));
+      await rest("rpc/create_appointments_manual", {method: "POST", body: JSON.stringify({
+        p_salon_id: S.salon.id, p_items: items, p_customer_id: customerId, p_note: $("eNote").value.trim() || null, p_source: E.source})});
+      closePanel(); toast(items.length > 1 ? `Termin mit ${items.length} Leistungen eingetragen` : "Termin eingetragen");
       refresh();
     } catch (ex) {
       if (ex.message === "not_logged_in") return;
-      err(ERR[ex.message] || (/duplicate|unique/i.test(ex.message) ? "Diese E-Mail gehört schon zu einem anderen Kunden. Bitte über „Kunde suchen“ auswählen." : "Speichern hat nicht geklappt. Bitte noch einmal versuchen."));
-      restore();
-    } finally { E.busy = false; const b = $("eSave"); if (b) { b.disabled = false; b.textContent = "Termin speichern"; } }
+      fail(ERR[ex.message] || (/duplicate|unique/i.test(ex.message) ? "Diese E-Mail gehört schon zu einem anderen Kunden. Bitte über die Suche auswählen." : "Speichern hat nicht geklappt. Bitte noch einmal versuchen."));
+    } finally { E.busy = false; const b = $("eSave"); if (b) { b.disabled = false; b.textContent = "Termin erstellen"; } }
   }
 
   $("pBody").addEventListener("input", (e) => {
-    if (e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); E.bad = ""; }
-    if (e.target.id === "eQ") { clearTimeout(search.h); const q = e.target.value; renderHits(); search.h = setTimeout(() => search(q), 200); }
-    if (["eDate", "eTime", "eDur"].includes(e.target.id)) checkWarn();
+    const t = e.target;
+    if (t.getAttribute("aria-invalid")) t.removeAttribute("aria-invalid");
+    if (!E.open) return;
+    if (t.id === "eQ") { clearTimeout(search.h); const q = t.value; renderHits(); search.h = setTimeout(() => search(q), 180); }
+    if (t.id === "pq") { E.pq = t.value; renderPickList(); }
+    if (t.dataset.dur) { E.items[+t.dataset.dur].duration = parseInt(t.value, 10) || 0; refreshMeta(); }
+    if (t.dataset.price) { E.items[+t.dataset.price].price = parseEuro(t.value); refreshMeta(); }
+    if (t.id === "eTime") { E.time = t.value; refreshMeta(); }
   });
   $("pBody").addEventListener("change", (e) => {
-    if (e.target.id === "eSvc") { fillStaff(); fillDefaults(); checkWarn(); }
-    if (e.target.id === "eStaff") checkWarn();
+    if (!E.open) return;
+    const t = e.target;
+    if (t.id === "eStaff") { E.staffId = t.value; refreshMeta(); goToGhost(true); }
+    if (t.id === "eDate" && t.value) { E.date = t.value; refreshMeta(); goToGhost(true); }
+    if (t.dataset.price && E.items[+t.dataset.price].price >= 0) t.value = fmtEuro(E.items[+t.dataset.price].price);
+  });
+  $("pBody").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.id === "pq") { e.preventDefault(); const f = document.querySelector("#plist [data-add]"); if (f) f.click(); }
   });
   $("pBody").addEventListener("click", (e) => {
-    const m = e.target.closest("[data-m]"); if (m) { E.mode = m.dataset.m; E.customer = null; E.bad = ""; renderCust(); const f = $("eQ") || $("nName"); if (f) f.focus(); return; }
-    const s = e.target.closest("[data-s]"); if (s) { E.source = s.dataset.s; document.querySelectorAll("#srcTabs button").forEach((b) => b.classList.toggle("on", b === s)); return; }
-    const c = e.target.closest("[data-cid]"); if (c) { E.customer = E.hits.find((h) => h.id === c.dataset.cid); E.bad = ""; renderCust(); return; }
-    if (e.target.closest("[data-newname]")) { const q = $("eQ").value.trim(); E.mode = "new"; renderCust();
-      if (/^[\d\s+\-\/()]+$/.test(q)) $("nPhone").value = q; else $("nName").value = q; $(/^[\d\s+\-\/()]+$/.test(q) ? "nName" : "nPhone").focus(); return; }
-    if (e.target.id === "custClear") { E.customer = null; renderCust(); $("eQ").focus(); }
+    if (!E.open) return;
+    const q = (sel) => e.target.closest(sel);
+    if (q("[data-s]")) { E.source = q("[data-s]").dataset.s; document.querySelectorAll("#srcTabs button").forEach((b) => b.classList.toggle("on", b.dataset.s === E.source)); return; }
+    if (q("[data-cid]")) { E.customer = E.hits.find((h) => h.id === q("[data-cid]").dataset.cid); renderCust(); return; }
+    if (q("#custClear")) { E.customer = null; renderCust(); $("eQ").focus(); return; }
+    if (q("#custNew")) { E.newCust = true; renderCust(); $("nName").focus(); return; }
+    if (q("#custBack")) { E.newCust = false; renderCust(); $("eQ").focus(); return; }
+    if (q("[data-newname]")) { const v = $("eQ").value.trim(), isNum = /^[\d\s+\-\/()]+$/.test(v); E.newCust = true; renderCust();
+      $(isNum ? "nPhone" : "nName").value = v; $(isNum ? "nName" : "nPhone").focus(); return; }
+    if (q("[data-add]")) { const sv = svcById(q("[data-add]").dataset.add);
+      E.items.push({service_id: sv.id, duration: sv.duration_min, price: sv.price_cents}); E.picker = false; E.pq = "";
+      renderItems(); renderPicker(); refreshMeta(); return; }
+    if (q("[data-del]")) { E.items.splice(+q("[data-del]").dataset.del, 1); if (!E.items.length) E.picker = true; renderItems(); renderPicker(); refreshMeta(); return; }
+    if (q("#addSvc")) { E.picker = true; renderPicker(); $("pq").focus(); return; }
+    if (q("#pickClose")) { E.picker = false; E.pq = ""; renderPicker(); return; }
   });
   $("pBody").addEventListener("submit", (e) => { e.preventDefault(); saveEditor(); });
 
@@ -646,7 +806,12 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
     const b = e.target.closest(".ap"); if (b) return openPanel(b.dataset.id);
     const col = e.target.closest(".col"); if (!col || e.target.closest(".abs")) return;
     const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / (64 / 60) / 15) * 15;
-    openEditor({date: col.dataset.date, time: `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, staffId: col.dataset.staff || S.staffId});
+    const time = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    if (E.open) { // Vorschau verschieben statt neu anfangen
+      E.date = col.dataset.date; E.time = time; if (col.dataset.staff) E.staffId = col.dataset.staff;
+      $("eDate").value = E.date; $("eTime").value = E.time; $("eStaff").value = E.staffId; refreshMeta(); return;
+    }
+    openEditor({date: col.dataset.date, time, staffId: col.dataset.staff || S.staffId});
   });
   $("newBtn").addEventListener("click", () => {
     const now = Date.now(), d = S.date, m = d === dateOf(now) ? Math.ceil((minOfDay(now) + 1) / 15) * 15 : (work0() ?? 570) + 30;
@@ -661,7 +826,6 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 
   $("pFoot").addEventListener("click", async (e) => {
     if (e.target.id === "eSave") return saveEditor();
-    if (e.target.id === "eCancel") return closePanel();
     if (e.target.id === "cancelBtn") {
       $("pConfirm").innerHTML = `<div class="confirm"><p style="margin:0 0 10px">Termin wirklich absagen? Er verschwindet aus dem Kalender und die Zeit wird wieder frei.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cancelYes">Ja, absagen</button><button class="btn line" id="cancelNo">Nein</button></div></div>`;
