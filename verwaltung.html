@@ -44,6 +44,8 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .rail .logo{width:36px;height:36px;margin-bottom:12px}
 .rail button{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#cdbcd3}
 .rail button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail button.bottom{margin-top:auto}
+.isStaff .rail [data-page]:not([data-page=kalender]):not([data-page=kunden]),.isStaff #staffDD{display:none!important}
 .rail button.on{background:rgba(255,255,255,.12);color:#fff}
 .rail button.soon{opacity:.35;cursor:default}
 .rail button:not(.soon):not(.on):hover{background:rgba(255,255,255,.07);color:#fff}
@@ -63,6 +65,14 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .cal{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .bar .nav{display:flex;align-items:center;gap:4px}
+.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gapres{display:grid;gap:6px;margin-top:14px}
+.gapres .gd{font-size:13px;font-weight:700;color:var(--soft);margin:10px 0 2px}
+.gapres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;font-size:14px;color:inherit}
+.gapres button:hover{border-color:var(--coral)}
+.gapres b{font-variant-numeric:tabular-nums}
+.linkrow{display:flex;gap:8px}
+.linkrow input{flex:1;font-size:14px}
 .icon{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
 .icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .date{font-weight:650;font-size:16px;margin:0 8px;white-space:nowrap}
@@ -484,6 +494,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   .bar{padding:8px 12px}
   .toast{bottom:76px}
   .rail button{width:40px}
+  .rail button.bottom{margin-top:0}
 }
 </style>
 </head>
@@ -513,8 +524,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <button data-page="team" data-tip="Mitarbeiter|Team, Farben, Kategorien" aria-label="Mitarbeiter"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
     <button data-page="schichtplan" data-tip="Schichtplan|Arbeitszeiten pro Woche" aria-label="Schichtplan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button>
     <button data-page="leistungen" data-tip="Dienstleistungen|Leistungen, Preise, Dauer" aria-label="Dienstleistungen"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></button>
-    <button data-page="einstellungen" data-tip="Einstellungen|Salon, Öffnungszeiten, Buchungsregeln" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="soon" data-tip="Ressourcen|kommt bald" aria-label="Ressourcen, kommt bald" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></button>
+    <button class="bottom" data-page="einstellungen" data-tip="Einstellungen|Salon, Öffnungszeiten, Buchungsregeln" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </nav>
   <div class="top">
     <h1 id="salonTitle">Kalender</h1>
@@ -523,7 +534,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <button id="whoBtn" aria-haspopup="true" aria-expanded="false"><span class="av" id="avatar">?</span><span id="whoName" style="font-size:14px"></span></button>
       <div class="menu hidden" id="whoMenu">
         <small id="whoMail"></small>
-        <button disabled>Einstellungen (bald)</button>
         <button id="logoutBtn">Abmelden</button>
       </div>
     </div>
@@ -537,6 +547,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       </div>
       <div id="jumpDD" class="jump"></div><span class="daysum" id="daySum"></span>
       <div class="sp"></div>
+      <button class="icon" id="gapBtn" aria-label="Freie Zeit finden" data-tip="Freie Zeit finden|z. B. nächster Termin für 45 Min bei Lina"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v3l2 1.5"/></svg></button>
+      <button class="icon" id="printBtn" aria-label="Tagesliste drucken" data-tip="Tagesliste drucken|Alle Termine des Tages auf Papier"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
       <button class="btn" id="newBtn" style="min-height:40px">+ Termin</button>
       <div class="dd right" id="staffDD"></div>
       <div class="seg" role="group" aria-label="Ansicht">
@@ -622,7 +634,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
              date: null, view: "day", staffId: "", sel: null};
 
   async function loadBase() {
-    const members = await rest(`salon_members?select=salon_id,role&user_id=eq.${session.user.id}`);
+    const members = await rest(`salon_members?select=salon_id,role,staff_id&user_id=eq.${session.user.id}`);
     if (!members.length) throw new Error("no_salon");
     const sid = members[0].salon_id;
     const [salons, staff, services, cats, hours, shifts] = await Promise.all([
@@ -637,7 +649,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (!S.holChecked) { S.holChecked = true; try { await rest("rpc/ensure_holidays", {method: "POST", body: JSON.stringify({p_salon_id: sid})}); } catch {} }
     try { S.closures = await rest(`closures?select=id,starts_on,ends_on,reason,holiday&salon_id=eq.${sid}&order=starts_on`); } catch { S.closures = []; }
     S.salon = salons[0]; S.allStaff = staff; S.staff = staff.filter((x) => x.active !== false); S.services = services; S.cats = cats; S.hours = hours; S.shifts = shifts;
-    S.role = members[0].role;
+    S.role = members[0].role; S.myStaff = members[0].staff_id || null;
     TZ = S.salon.timezone || "Europe/Berlin";
   }
 
@@ -1459,7 +1471,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   const avatar = (st, cls = "") => `<span class="av ${cls}" style="background:${esc(st.color || "var(--plum)")}" data-tip="${esc(st.name)}">${esc(initials(st.name))}</span>`;
 
   function go(page, push = true) {
-    if (!PAGES.includes(page)) page = "kalender";
+    if (!PAGES.includes(page) || (document.body.classList.contains("isStaff") && !"kalender kunden".includes(page))) page = "kalender";
     closePanel(); S.page = page;
     if (page === "kunden") S.cust = null;   // Zahlen immer frisch laden
     document.querySelectorAll(".rail [data-page]").forEach((b) => { const on = b.dataset.page === page; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
@@ -1511,6 +1523,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         <label class="flab" for="sCancel">Kunden können absagen bis</label><div class="unit"><input id="sCancel" type="number" min="0" max="168" inputmode="numeric" value="${Math.round((sl.cancel_until_minutes ?? 1440) / 60)}"${dis}><span>Std. vorher</span></div>
         <p class="hint">Feiertage: Nordrhein-Westfalen, werden automatisch eingetragen.</p>
       </section>
+      <section class="sec"><h3>Buchungslink</h3>
+        <p class="hint" style="margin:4px 0 10px">Diesen Link in die Instagram-Bio, bei Google Maps (Unternehmensprofil → Buchungen → Terminlink) und auf WhatsApp teilen.</p>
+        <div class="linkrow"><input id="sLink" readonly value="https://buchbar-duesseldorf.de/buchen.html?salon=${esc(sl.slug || "")}"><button type="button" class="btn" id="sCopy">Kopieren</button></div>
+        <p class="hint"><a href="https://buchbar-duesseldorf.de/buchen.html?salon=${esc(sl.slug || "")}" target="_blank" rel="noopener">Buchungsseite ansehen →</a></p>
+      </section>
       <section class="sec"><h3>Öffnungszeiten und Kalender</h3>
         <table class="oht"><thead><tr><th></th><th>Geöffnet</th><th>von</th><th>bis</th><th>Im Kalender</th></tr></thead><tbody>
         ${[1, 2, 3, 4, 5, 6, 7].map((d) => { const x = day(d); return `<tr data-d="${d}"><td><b>${DAYS_LONG[d - 1]}</b></td>
@@ -1524,7 +1541,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       </div>
       ${ed ? `<div class="setfoot"><button class="btn primary" id="setSave">Speichern</button></div>` : ""}`;
   }
-  $("page").addEventListener("click", (e) => { if (e.target.id === "setSave") saveSettings(); });
+  $("page").addEventListener("click", async (e) => {
+    if (e.target.id === "setSave") saveSettings();
+    if (e.target.id === "sCopy") { const v = $("sLink").value; try { await navigator.clipboard.writeText(v); } catch { $("sLink").select(); document.execCommand("copy"); } e.target.textContent = "Kopiert ✓"; setTimeout(() => { if ($("sCopy")) $("sCopy").textContent = "Kopieren"; }, 1800); }
+  });
   $("page").addEventListener("change", (e) => { if (e.target.classList.contains("ohOn")) { const tr = e.target.closest("tr"); tr.querySelectorAll(".ohF,.ohT").forEach((i) => (i.disabled = !e.target.checked)); } });
   async function saveSettings() {
     const val = (id) => $(id).value.trim(), num = (id, lo, hi) => { const n = parseInt($(id).value, 10); return isNaN(n) ? null : Math.min(hi, Math.max(lo, n)); };
@@ -1835,6 +1855,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       });
       prevClick(e);
     };
+    if (ex && canEdit()) { $("pBody").insertAdjacentHTML("beforeend", `<div class="sec" id="mLogin" style="margin-top:16px"><h3>Zugang zur Verwaltung</h3><p class="hint">Wird geladen …</p></div>`); staffLoginBox(id); }
     S.pm.save = () => {
       const name = $("mName").value.trim(); if (name.length < 2) return mErr("Bitte einen Namen eingeben.", $("mName"));
       const want = new Set([...document.querySelectorAll("#mCats .pchip.on")].map((b) => b.dataset.cat));
@@ -1993,6 +2014,123 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     catch (e) { if (e.message !== "not_logged_in") toast("Termine konnten nicht geladen werden."); }
   }
 
+  // ----- Lücken-Finder: nächste freie Zeit für X Minuten -----
+  $("gapBtn").addEventListener("click", () => {
+    const own = document.body.classList.contains("isStaff");
+    S.pm = {type: "gap", staff: own ? S.myStaff : (S.staffId || "")};
+    pageFrame("Freie Zeit finden", `
+      <label class="flab" for="gDur">Wie lange?</label><div class="unit"><input id="gDur" type="number" min="5" max="600" step="5" inputmode="numeric" value="45"><span>Min</span></div>
+      ${own ? "" : `<label class="flab">Bei wem?</label><div id="gStaff"></div>`}
+      <label class="flab">Ab wann?</label><div id="gFrom"></div>
+      <div class="gapres" id="gapRes"></div>`, {save: "Suchen", noFocus: true});
+    if (!own) dropdown($("gStaff"), {label: "Mitarbeiter", value: S.pm.staff, options: [{value: "", label: "Egal wer"}, ...S.staff.map((x) => ({value: x.id, label: x.name, color: x.color}))],
+      optIcon: (o) => o.color ? `<i class="dot" style="background:${esc(o.color)}"></i>` : "", onChange: (v) => (S.pm.staff = v)});
+    S.pm.from = S.date < dateOf(Date.now()) ? dateOf(Date.now()) : S.date;
+    datePicker($("gFrom"), {id: "gFromDate", label: "Ab Datum", value: S.pm.from, onChange: (v) => (S.pm.from = v)});
+    S.pm.save = findGaps;
+    setTimeout(() => $("gDur") && $("gDur").select(), 280);
+  });
+  async function findGaps() {
+    const pm = S.pm, dur = Math.max(5, parseInt($("gDur").value, 10) || 30), days = 21, step = 15;
+    const from = pm.from, to = addDays(from, days), sid = S.salon.id;
+    const iso = (ms) => encodeURIComponent(new Date(ms).toISOString()), t0 = zoned(from, "00:00"), t1 = zoned(to, "00:00");
+    $("gapRes").innerHTML = `<p class="hint">Suche …</p>`;
+    let apps, abs;
+    try {
+      [apps, abs] = await Promise.all([
+        rest(`appointments?select=staff_id,block_start,block_end&salon_id=eq.${sid}&status=neq.cancelled&block_end=gt.${iso(t0)}&block_start=lt.${iso(t1)}&limit=5000`),
+        rest(`absences?select=staff_id,starts_at,ends_at&salon_id=eq.${sid}&ends_at=gt.${iso(t0)}&starts_at=lt.${iso(t1)}`)]);
+    } catch (ex) { if (ex.message !== "not_logged_in") $("gapRes").innerHTML = `<p class="err">Konnte nicht suchen. Bitte noch einmal versuchen.</p>`; return; }
+    const busyL = [...apps.map((a) => [a.staff_id, Date.parse(a.block_start), Date.parse(a.block_end)]), ...abs.map((a) => [a.staff_id, Date.parse(a.starts_at), Date.parse(a.ends_at)])];
+    const who = pm.staff ? S.staff.filter((x) => x.id === pm.staff) : S.staff, now = Date.now(), out = [];
+    for (let i = 0; i < days && out.length < 12; i++) {
+      const d = addDays(from, i); if (closureOn(d)) continue;
+      const wd = weekday(d), first = {};
+      for (const st of who) {
+        for (const sh of S.shifts.filter((x) => x.staff_id === st.id && x.weekday === wd).sort((a, b) => toMin(a.starts) - toMin(b.starts))) {
+          if (first[st.id] != null) break;
+          for (let m = Math.ceil(toMin(sh.starts) / step) * step; m + dur <= toMin(sh.ends); m += step) {
+            const a = zoned(d, fmtMin(m)), b = a + dur * 60000;
+            if (a < now || busyL.some(([s2, x, y]) => s2 === st.id && x < b && a < y)) continue;
+            first[st.id] = m; break;   // pro Mitarbeiter und Tag die erste freie Zeit
+          }
+        }
+      }
+      who.filter((st) => first[st.id] != null).sort((x, y) => first[x.id] - first[y.id]).forEach((st) => { if (out.length < 12) out.push({d, m: first[st.id], st}); });
+    }
+    if (!out.length) { $("gapRes").innerHTML = `<p class="hint">In den nächsten ${days} Tagen ist keine passende Lücke frei.</p>`; return; }
+    let last = "";
+    $("gapRes").innerHTML = out.map((x) => { const h = x.d !== last ? `<div class="gd">${label(x.d, {weekday: "long", day: "numeric", month: "long"})}</div>` : ""; last = x.d;
+      return `${h}<button type="button" data-gap="${x.d}|${fmtMin(x.m)}|${x.st.id}"><span><b>ab ${fmtMin(x.m)}</b> · ${esc(x.st.name)}</span><span style="color:var(--coral);font-weight:650">Eintragen →</span></button>`; }).join("");
+    pm.click = async (e) => { const b = e.target.closest("[data-gap]"); if (!b) return; const [d, t, st] = b.dataset.gap.split("|");
+      closePanel(); S.date = d; S.view = "day"; render.scrolled = false; await refresh(); openEditor({date: d, time: t, staffId: st}); };
+  }
+
+  // ----- Tagesliste drucken -----
+  $("printBtn").addEventListener("click", () => {
+    const d = S.date, svc = Object.fromEntries(S.services.map((x) => [x.id, x])), stf = Object.fromEntries(S.allStaff.map((x) => [x.id, x]));
+    const list = S.apps.filter((a) => a.status !== "cancelled" && dateOf(Date.parse(a.starts_at)) === d && (!S.staffId || a.staff_id === S.staffId))
+      .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at) || (stf[a.staff_id]?.sort || 0) - (stf[b.staff_id]?.sort || 0));
+    const rows = list.map((a) => { const c = a.customer_id ? S.customers[a.customer_id] || {} : {};
+      return `<tr><td>${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}</td><td>${esc(stf[a.staff_id]?.name || "")}</td><td><b>${esc(c.name || "Ohne Kunde")}</b>${c.phone ? `<br><small>${esc(c.phone)}</small>` : ""}</td>
+        <td>${esc(svc[a.service_id]?.name || "")}${a.note ? `<br><small>${esc(a.note)}</small>` : ""}</td><td class="r">${fmtEuro(a.price_cents || 0)} €</td><td class="ck"></td></tr>`; }).join("");
+    const sum = list.reduce((x, a) => x + (a.price_cents || 0), 0);
+    const w = window.open("", "_blank"); if (!w) return toast("Bitte Pop-ups für diese Seite erlauben.");
+    w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Tagesliste ${esc(label(d, {day: "numeric", month: "numeric", year: "numeric"}))}</title><style>
+      body{font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;margin:24px}h1{font-size:20px;margin:0}p{margin:2px 0 14px;color:#555}
+      table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text-transform:uppercase;color:#666;border-bottom:2px solid #111;padding:6px}
+      td{border-bottom:1px solid #ccc;padding:7px 6px;vertical-align:top}small{color:#555}.r{text-align:right;white-space:nowrap}.ck{width:22px}.ck::after{content:"";display:block;width:14px;height:14px;border:1.5px solid #111;border-radius:3px}
+      tfoot td{border:0;font-weight:700}@page{margin:14mm}</style></head><body>
+      <h1>${esc(S.salon.name)} · ${esc(label(d, {weekday: "long", day: "numeric", month: "long", year: "numeric"}))}</h1>
+      <p>${list.length} ${list.length === 1 ? "Termin" : "Termine"}${S.staffId ? " · " + esc(stf[S.staffId]?.name || "") : ""}</p>
+      ${list.length ? `<table><thead><tr><th>Zeit</th><th>Bei</th><th>Kunde</th><th>Leistung</th><th class="r">Preis</th><th></th></tr></thead><tbody>${rows}</tbody>
+      <tfoot><tr><td colspan="4">Summe</td><td class="r">${fmtEuro(sum)} €</td><td></td></tr></tfoot></table>` : "<p>Keine Termine.</p>"}
+      <script>setTimeout(function(){print()},200)<\/script></body></html>`);
+    w.document.close();
+  });
+
+  // ----- Zugang zur Verwaltung für einen Mitarbeiter -----
+  async function staffLoginBox(staffId) {
+    const box = $("mLogin"); if (!box) return;
+    let list = [];
+    try { list = await rest("rpc/staff_logins", {method: "POST", body: JSON.stringify({p_salon_id: S.salon.id})}); }
+    catch (ex) { if ($("mLogin")) box.innerHTML = `<h3>Zugang zur Verwaltung</h3><p class="hint">${/function|schema|PGRST/i.test(ex.message) ? "Dafür bitte zuerst das neue SQL-Update in Supabase ausführen." : "Konnte nicht geladen werden."}</p>`; return; }
+    if (!$("mLogin")) return;
+    const mine = list.filter((x) => x.staff_id === staffId && x.role !== "owner");
+    if (mine.length) {
+      box.innerHTML = `<h3>Zugang zur Verwaltung</h3><p style="margin:6px 0 10px">${mine.map((x) => `<b>${esc(x.email)}</b> · ${x.role === "admin" ? "Admin, sieht alles" : "sieht nur den eigenen Kalender"}`).join("<br>")}</p>
+        <button type="button" class="btn line" id="lgDel">Zugang entfernen</button>`;
+      $("lgDel").onclick = async () => { try { await rest("rpc/unlink_staff_login", {method: "POST", body: JSON.stringify({p_staff_id: staffId})}); toast("Zugang entfernt"); staffLoginBox(staffId); } catch (ex) { toast(errText(ex)); } };
+      return;
+    }
+    box.innerHTML = `<h3>Zugang zur Verwaltung</h3><p class="hint" style="margin:4px 0 8px">Damit kann sich die Person selbst anmelden. Sie sieht nur ihren eigenen Kalender und kann dort Termine eintragen.</p>
+      <label class="flab" for="lgMail">E-Mail</label><input id="lgMail" type="email" autocomplete="off">
+      <label class="flab" for="lgPw">Passwort <span>(mind. 8 Zeichen, nur für neue Konten)</span></label><input id="lgPw" type="text" autocomplete="off">
+      <label class="check2"><input type="checkbox" id="lgAdmin"><span>Darf alles sehen und ändern (Admin)</span></label>
+      <p class="err hidden" id="lgErr"></p><button type="button" class="btn" id="lgGo" style="margin-top:12px">Zugang anlegen</button>`;
+    box.querySelectorAll("input").forEach((i) => i.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); $("lgGo").click(); } }));
+    $("lgGo").onclick = async () => {
+      const email = $("lgMail").value.trim().toLowerCase(), pw = $("lgPw").value, role = $("lgAdmin").checked ? "admin" : "staff";
+      const err = (t) => { $("lgErr").textContent = t; $("lgErr").classList.remove("hidden"); $("lgGo").disabled = false; };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err("Bitte eine gültige E-Mail-Adresse eingeben.");
+      $("lgGo").disabled = true; $("lgErr").classList.add("hidden");
+      try {
+        const link = () => rest("rpc/link_staff_login", {method: "POST", body: JSON.stringify({p_staff_id: staffId, p_email: email, p_role: role})});
+        let r = await link(), note = "";
+        if (r === "user_not_found") {
+          if (pw.length < 8) return err("Für diese E-Mail gibt es noch kein Konto. Bitte ein Passwort mit mindestens 8 Zeichen festlegen.");
+          const su = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {method: "POST", headers: {apikey: SUPABASE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({email, password: pw})});
+          const sj = await su.json().catch(() => ({}));
+          if (!su.ok) return err(/not allowed|disabled/i.test(sj.msg || sj.message || "") ? "Neue Konten sind in Supabase gesperrt („Allow new users to sign up“ einschalten)." : "Konto konnte nicht angelegt werden: " + (sj.msg || sj.message || su.status));
+          r = await link();
+          if (!(sj.access_token || (sj.user && sj.user.email_confirmed_at) || sj.email_confirmed_at)) note = " Die Person muss noch den Link in der Bestätigungs-Mail anklicken.";
+        }
+        if (r !== "linked") return err("Das hat nicht geklappt. Bitte noch einmal versuchen.");
+        toast("Zugang angelegt." + note); staffLoginBox(staffId);
+      } catch (ex) { err(errText(ex)); }
+    };
+  }
+
   function showLogin() { $("appView").classList.add("hidden"); closePanel(); $("loginView").classList.remove("hidden"); $("em").focus(); }
 
   async function showApp() {
@@ -2008,6 +2146,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     $("whoMail").textContent = mail; $("whoName").textContent = S.salon.name;
     $("avatar").textContent = (mail[0] || "?").toUpperCase();
     $("salonTitle").textContent = S.salon.name;
+    const staffOnly = S.role === "staff" && S.myStaff && S.staff.some((x) => x.id === S.myStaff);
+    document.body.classList.toggle("isStaff", !!staffOnly);
+    if (staffOnly) S.staffId = S.myStaff;
     buildStaffDD();
     S.date = dateOf(Date.now());
     if (matchMedia("(max-width:700px)").matches && S.staff.length > 2) { S.staffId = S.staff[0].id; S.staffDD.set(S.staffId); }
