@@ -92,7 +92,12 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap .t{font-variant-numeric:tabular-nums;opacity:.75}
 .ap.done{opacity:.55}
-.buf{position:absolute;background:repeating-linear-gradient(135deg,rgba(42,22,51,.10) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none}
+.buf{position:absolute;z-index:2;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 42%,transparent) 0 3px,color-mix(in srgb,var(--c) 10%,var(--bg)) 3px 8px);border:1px dashed color-mix(in srgb,var(--c) 70%,transparent);border-left:4px solid var(--c);border-radius:0 0 6px 6px;pointer-events:none;font-size:10px;font-weight:700;line-height:1;color:var(--ink);display:flex;align-items:center;padding-left:6px;overflow:hidden;white-space:nowrap;transition:left .18s ease,width .18s ease}
+.buf span{background:var(--bg);border-radius:4px;padding:1px 4px}
+.buf.pre{border-radius:6px 6px 0 0}
+.ap.hn{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ap.hp{border-top-left-radius:0;border-top-right-radius:0}
+.ap .bt{margin-left:6px;font-size:10px;font-weight:700;opacity:.75}
 .now{position:absolute;left:0;right:0;height:2px;background:var(--coral);z-index:5;pointer-events:none}
 .now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
 .empty{padding:40px 16px;text-align:center;color:var(--soft)}
@@ -169,7 +174,8 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .sum{display:flex;align-items:baseline;justify-content:space-between;width:100%}
 .sum span{color:var(--soft)}
 .sum b{font-size:24px;font-variant-numeric:tabular-nums}
-.ghost{position:absolute;border:2px dashed var(--coral);background:color-mix(in srgb,var(--coral) 13%,var(--bg));border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;color:var(--ink);pointer-events:auto;cursor:grab;z-index:3;transition:top .18s ease,height .18s ease,border-color .15s,background .15s;animation:fadein .18s ease-out}
+.ghost{position:absolute;border:2px dashed var(--coral);background:color-mix(in srgb,var(--coral) 13%,var(--bg));border-radius:8px;padding:3px 7px;font-size:12px;line-height:1.3;overflow:hidden;color:var(--ink);pointer-events:auto;cursor:grab;z-index:3;transition:top .18s ease,height .18s ease,border-color .15s,background .15s}
+.gw.fresh .ghost,.gw.fresh .gbuf{animation:fadein .2s ease-out}
 .ghost .rs{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize}
 .ghost.clash{border-color:#c0392b;background:color-mix(in srgb,#c0392b 16%,var(--bg))}
 .ghost.clash::after{content:"belegt";position:absolute;right:6px;top:3px;font-size:11px;font-weight:700;color:#c0392b}
@@ -178,6 +184,18 @@ input,select{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;
 .ghost span{font-variant-numeric:tabular-nums;opacity:.8}
 .gbuf{position:absolute;background:repeating-linear-gradient(135deg,rgba(255,107,87,.22) 0 4px,transparent 4px 8px);border-radius:6px;pointer-events:none;z-index:3;transition:top .18s ease,height .18s ease}
 .col{cursor:default}
+.closed{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(135deg,light-dark(#ece4ea,#2c2330) 0 7px,light-dark(#f6f1f4,#1d1620) 7px 14px);display:flex;justify-content:center;padding-top:14px;pointer-events:none}
+.closed span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:650;color:var(--soft);height:max-content;position:sticky;top:50px}
+.gh .hol{display:block;font-size:11px;font-weight:600;color:var(--coralDark)}
+.btn:disabled{background:light-dark(#e9e2e7,#30283a);color:var(--soft);opacity:1;cursor:not-allowed}
+.miss{margin:0 0 8px;font-size:13px;color:var(--soft);width:100%}
+.miss b{color:var(--ink);font-weight:600}
+.holtab{width:100%;border-collapse:collapse}
+.holtab td{padding:9px 6px;border-top:1px solid var(--line);font-size:14px}
+.holtab tr:first-child td{border-top:0}
+.holtab td:first-child{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums;width:130px}
+.holtab td:last-child{text-align:right;width:150px}
+.holtab .sw{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:0}
 .ctip{position:fixed;z-index:70;pointer-events:none;background:var(--plum);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 10px 26px -10px rgba(42,22,51,.6);border:1px solid rgba(255,255,255,.12);opacity:0;transform:var(--from);transition:opacity .14s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
 .ctip.show{opacity:1;transform:none}
 .ctip small{display:block;font-weight:400;opacity:.75;font-size:12px}
@@ -562,6 +580,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       rest(`opening_hours?select=weekday,opens,closes&salon_id=eq.${sid}`),
       rest(`shifts?select=staff_id,weekday,starts,ends&salon_id=eq.${sid}`)]);
     try { S.can = await rest(`staff_services?select=staff_id,service_id&salon_id=eq.${sid}`); } catch { S.can = null; }
+    // Feiertage automatisch als geschlossene Tage eintragen (wenn das SQL-Update da ist)
+    if (!S.holChecked) { S.holChecked = true; try { await rest("rpc/ensure_holidays", {method: "POST", body: JSON.stringify({p_salon_id: sid})}); } catch {} }
+    try { S.closures = await rest(`closures?select=id,starts_on,ends_on,reason,holiday&salon_id=eq.${sid}&order=starts_on`); } catch { S.closures = []; }
     S.salon = salons[0]; S.allStaff = staff; S.staff = staff.filter((x) => x.active !== false); S.services = services; S.cats = cats; S.hours = hours; S.shifts = shifts;
     S.role = members[0].role;
     TZ = S.salon.timezone || "Europe/Berlin";
@@ -597,13 +618,16 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     return [Math.max(0, Math.floor(a / 60) * 60 - 60), Math.min(24 * 60, Math.ceil(b / 60) * 60 + 60)];
   }
 
+  const closureOn = (d) => (S.closures || []).find((c) => d >= c.starts_on && d <= c.ends_on);
+  const closedName = (c) => c ? (c.holiday || (c.reason || "Geschlossen").replace(/^Feiertag: /, "")) : "";
   function columns() {
     const [from] = range();
     const staff = S.staffId ? S.staff.filter((s) => s.id === S.staffId) : S.staff;
     if (S.view === "day") return staff.map((s) => ({date: S.date, staff: [s], head: `<span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}`}));
     const today = dateOf(Date.now());
     return Array.from({length: 7}, (_, i) => { const d = addDays(from, i);
-      return {date: d, staff, today: d === today, head: label(d, {weekday: "short", day: "numeric", month: "numeric"})}; });
+      const cl = closureOn(d);
+      return {date: d, staff, today: d === today, head: label(d, {weekday: "short", day: "numeric", month: "numeric"}) + (cl ? `<span class="hol">${esc(closedName(cl))}</span>` : "")}; });
   }
 
   // Überlappende Termine in einer Spalte nebeneinander legen
@@ -612,14 +636,16 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const groups = []; let cur = [], end = -1;
     for (const it of items) { if (it.s >= end && cur.length) { groups.push(cur); cur = []; } cur.push(it); end = Math.max(end, it.e); }
     if (cur.length) groups.push(cur);
+    groups.forEach((g, gi) => g.forEach((it) => (it.g = gi)));
     for (const g of groups) { const ends = []; for (const it of g) { let l = ends.findIndex((e) => e <= it.s); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = it.e; it.lane = l; } g.forEach((it) => (it.lanes = ends.length)); }
     return items;
   }
 
   function render() {
     const [from, to] = range();
+    const clDay = S.view === "day" && closureOn(S.date);
     $("dateLabel").textContent = S.view === "day"
-      ? label(S.date, {weekday: "long", day: "numeric", month: "long", year: "numeric"})
+      ? label(S.date, {weekday: "long", day: "numeric", month: "long", year: "numeric"}) + (clDay ? ` · ${closedName(clDay)}` : "")
       : `${label(from, {day: "numeric", month: "short"})} – ${label(addDays(to, -1), {day: "numeric", month: "short", year: "numeric"})}`;
     $("vDay").classList.toggle("on", S.view === "day"); $("vWeek").classList.toggle("on", S.view === "week");
     // Tagesumsatz bzw. Wochenumsatz (gebuchte und erledigte Termine, nicht erschienen zählt nicht)
@@ -649,6 +675,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const dayStart = zoned(c.date, "00:00"), wd = weekday(c.date);
       const mine = (staffId) => c.staff.some((s) => s.id === staffId);
       let inner = `<div class="lines"></div>`;
+      const cl = closureOn(c.date);
+      if (cl) inner += `<div class="closed"><span>Geschlossen · ${esc(closedName(cl))}</span></div>`;
       // Arbeitszeit (hell), sonst schraffiert
       const work = S.shifts.filter((s) => s.weekday === wd && mine(s.staff_id)).map((s) => [toMin(s.starts), toMin(s.ends)]);
       for (const [a, b] of work) inner += `<div class="work" style="top:${y(a)}px;height:${(b - a) * px}px"></div>`;
@@ -668,17 +696,20 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const a = it.a, sv = svc[a.service_id] || {}, ct = cat[sv.category_id] || {}, st = stf[a.staff_id] || {};
         // In Spalten mit mehreren Mitarbeitern rechts einen Streifen frei lassen, damit man dort neue Termine anlegen kann
         const base = c.staff.length > 1 ? 86 : 100, w = base / it.lanes, left = `calc(${it.lane * w}% + 3px)`, width = `calc(${w}% - 6px)`;
-        const lw = `data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}"`;
-        if (it.ss > it.s) inner += `<div class="buf" data-for="${a.id}" ${lw} style="top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}"></div>`;
-        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" ${lw} style="top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}"></div>`;
+        const lw = `data-l="${(it.lane * w).toFixed(3)}" data-w="${w.toFixed(3)}" data-g="${it.g}"`;
+        const bufCol = (stf[a.staff_id] || {}).color || "#6b5d72";
+        const bufLbl = (min, word) => (min * px >= 13 ? `<span>${word} ${Math.round(min)} Min</span>` : "");
+        if (it.ss > it.s) inner += `<div class="buf pre" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.s)}px;height:${(it.ss - it.s) * px}px;left:${left};width:${width}" >${bufLbl(it.ss - it.s, "Vorbereitung")}</div>`;
+        if (it.e > it.se) inner += `<div class="buf" data-for="${a.id}" ${lw} style="--c:${esc(bufCol)};top:${y(it.se)}px;height:${(it.e - it.se) * px}px;left:${left};width:${width}">${bufLbl(it.e - it.se, "Nachbereitung")}</div>`;
         const cust = a.customer_id ? (S.customers[a.customer_id]?.name || "Kunde") : "";
         const h = Math.max((it.se - it.ss) * px, 18), col = st.color || "#6b5d72";
-        const tm = `${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}`;
+        const preM = Math.round(it.ss - it.s), postM = Math.round(it.e - it.se);
+        const tm = `${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))}`, bufTxt = preM || postM ? `<small class="bt">${preM ? `+${preM} vorher` : ""}${preM && postM ? " · " : ""}${postM ? `+${postM} nachher` : ""}</small>` : "";
         // je nach Höhe: eine Zeile (Kunde · Leistung), zwei Zeilen oder drei Zeilen
         const txt = h < 34 ? `<span class="one">${cust ? `<b>${esc(cust)}</b> · ` : ""}${esc(sv.name || "")}</span>`
           : h < 50 ? `<span class="t one">${tm}${cust ? `<b>${esc(cust)}</b>` : ""}</span><span class="one">${esc(sv.name || "")}</span>`
-          : `<span class="t">${tm}</span><b>${esc(cust || "Ohne Kunde")}</b><span>${esc(sv.name || "")}</span>`;
-        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
+          : `<span class="t">${tm}${bufTxt}</span><b>${esc(cust || "Ohne Kunde")}</b><span>${esc(sv.name || "")}</span>`;
+        inner += `<button class="ap ${{booked: "booked", done: "done", no_show: "ns"}[a.status] || ""}${preM ? " hp" : ""}${postM ? " hn" : ""}" data-id="${a.id}" ${lw} style="top:${y(it.ss)}px;height:${h}px;left:${left};width:${width};background:color-mix(in srgb, ${esc(col)} 22%, var(--bg));border-left-color:${esc(col)}" aria-label="${esc(tm)} ${esc(cust)} ${esc(sv.name || "")} bei ${esc(st.name || "")}">
           ${txt}${a.status === "booked" ? '<span class="rs" aria-hidden="true"></span>' : ""}</button>`;
       }
       html += `<div class="col" data-date="${c.date}" data-staff="${c.staff.length === 1 ? c.staff[0].id : ""}" style="height:${H}px">${inner}</div>`;
@@ -851,7 +882,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       let cells = "";
       for (let i = 1; i < startWd; i++) cells += "<span></span>";
       for (let d = 1; d <= n; d++) { const ds = `${api.month}-${String(d).padStart(2, "0")}`;
-        cells += `<button type="button" class="day${ds === api.value ? " sel" : ""}${ds === today ? " today" : ""}${openDays.size && !openDays.has(weekday(ds)) ? " closed" : ""}" data-d="${ds}">${d}</button>`; }
+        cells += `<button type="button" class="day${ds === api.value ? " sel" : ""}${ds === today ? " today" : ""}${(openDays.size && !openDays.has(weekday(ds))) || closureOn(ds) ? " closed" : ""}" data-d="${ds}" ${closureOn(ds) ? `data-tip="${esc(closedName(closureOn(ds)))}"` : ""}>${d}</button>`; }
       host.querySelector(".dd-menu").innerHTML = `<div class="mh"><button type="button" data-mv="-1" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <span>${new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString("de-DE", {month: "long", year: "numeric", timeZone: "UTC"})}</span>
         <button type="button" data-mv="1" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -989,7 +1020,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         <p class="hint" style="margin:6px 2px 0">Nur intern sichtbar.</p></div>
       <div id="eWarn"></div><p class="err hidden" id="eErr" role="alert"></p>
     </form>`;
-    $("pFoot").innerHTML = `<div class="sum"><span>Gesamt</span><b id="eSum">0,00 €</b></div><button class="btn wide" id="eSave" style="margin-top:4px">Termin erstellen</button>`;
+    $("pFoot").innerHTML = `<p class="miss" id="eMiss"></p><div class="sum"><span>Gesamt</span><b id="eSum">0,00 €</b></div><button class="btn wide" id="eSave" style="margin-top:4px" disabled>Termin erstellen</button>`;
+    E.ghostShown = false;
     const staffOpt = () => S.staff.map((s) => ({value: s.id, label: s.name, color: s.color}));
     E.staffDD = dropdown($("eStaffDD"), {label: "Mitarbeiter", value: E.staffId, options: staffOpt(),
       btn: (o) => `<span class="av" style="background:${esc(o.color || "var(--plum)")}">${esc(initials(o.label))}</span><span class="who2"><small>MITARBEITER</small><b>${esc(o.label)}</b></span>`,
@@ -1098,8 +1130,34 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const clash = S.apps.some((x) => x.staff_id === E.staffId && ch.some((c) => Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end)));
       if (clash) warns.push(`${esc(st.name)} hat zu dieser Zeit schon einen Termin.`);
     }
+    const cl = closureOn(E.date); if (cl) warns.unshift(`Der Salon ist an diesem Tag geschlossen (${esc(closedName(cl))}).`);
+    E.clash = ch.some((c) => S.apps.some((x) => x.staff_id === E.staffId && x.status !== "no_show" && Date.parse(x.block_start) < c.be && c.bs < Date.parse(x.block_end)));
     $("eWarn").innerHTML = warns.length ? `<div class="warn">${warns.join("<br>")}</div>` : "";
+    updateSaveState();
     updateGhost();
+  }
+
+  // Was fehlt noch, bevor gespeichert werden kann?
+  function missingFields() {
+    const m = [];
+    if (E.newCust) {
+      const n = $("nName"), p = $("nPhone"), em = $("nMail");
+      if (!n || n.value.trim().length < 2) m.push("Name des Kunden");
+      const pv = p ? p.value.trim() : "", ev = em ? em.value.trim() : "";
+      if (pv ? !normPhone(pv) : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ev)) m.push(pv ? "gültige Handynummer" : "Handynummer oder E-Mail");
+    } else if (!E.customer && $("eQ") && $("eQ").value.trim()) m.push("Kunde aus der Liste wählen (oder Feld leeren)");
+    if (!E.items.length) m.push("Dienstleistung");
+    if (E.items.some((it) => !(it.duration >= 5))) m.push("Dauer (mind. 5 Min)");
+    if (E.items.some((it) => !(it.price >= 0))) m.push("Preis");
+    if (!E.date || !E.time) m.push("Datum und Uhrzeit");
+    if (E.clash) m.push("freie Zeit (Mitarbeiter ist belegt)");
+    return m;
+  }
+  function updateSaveState() {
+    const b = $("eSave"), h = $("eMiss"); if (!b || !E.open || E.busy) return;
+    const m = missingFields();
+    b.disabled = m.length > 0;
+    h.innerHTML = m.length ? `Noch fehlt: <b>${m.map(esc).join(", ")}</b>` : "";
   }
 
   // ---------- Vorschau im Kalender ----------
@@ -1115,7 +1173,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (!col) return;
     const multi = !col.dataset.staff, stName = (S.staff.find((x) => x.id === E.staffId) || {}).name || "";
     let gw = col.querySelector(".gw");
-    if (!gw) { gw = document.createElement("div"); gw.className = "gw"; col.appendChild(gw); }
+    if (!gw) { gw = document.createElement("div"); gw.className = "gw" + (E.ghostShown ? "" : " fresh"); col.appendChild(gw); E.ghostShown = true; }
     const dayStart = zoned(E.date, "00:00"), px = S.px, y = (ms) => ((ms - dayStart) / 60000 - S.w0) * px;
     let ch = chain();
     if (!ch.length && E.date && E.time) { const s = zoned(E.date, E.time), d = (E.phDur || 30) * 60000; ch = [{s, e: s + d, bs: s, be: s + d, sv: {name: "Neuer Termin"}}]; }
@@ -1188,7 +1246,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     } catch (ex) {
       if (ex.message === "not_logged_in") return;
       fail(ERR[ex.message] || (/duplicate|unique/i.test(ex.message) ? "Diese E-Mail gehört schon zu einem anderen Kunden. Bitte über die Suche auswählen." : "Speichern hat nicht geklappt. Bitte noch einmal versuchen."));
-    } finally { E.busy = false; const b = $("eSave"); if (b) { b.disabled = false; b.textContent = "Termin erstellen"; } }
+    } finally { E.busy = false; const b = $("eSave"); if (b) { b.textContent = "Termin erstellen"; updateSaveState(); } }
   }
 
   $("pBody").addEventListener("input", (e) => {
@@ -1232,7 +1290,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (q("#addSvc")) { E.picker = true; renderPicker(); $("pq").focus(); return; }
     if (q("#pickClose")) { E.picker = false; E.pq = ""; renderPicker(); return; }
   });
-  $("pBody").addEventListener("submit", (e) => { e.preventDefault(); if (S.pm) S.pm.save(); else if (E.open) saveEditor(); });
+  $("pBody").addEventListener("submit", (e) => { e.preventDefault(); if (S.pm) S.pm.save(); else if (E.open && !$("eSave").disabled) saveEditor(); });
+  ["input", "click", "change"].forEach((ev) => $("pBody").addEventListener(ev, () => { if (E.open) setTimeout(updateSaveState, 0); }));
 
   // ---------- Seiten: Dienstleistungen, Mitarbeiter, Schichtplan ----------
   const PAGES = ["kalender", "leistungen", "team", "schichtplan"];
@@ -1299,11 +1358,22 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     showPanel(true);
     setTimeout(() => { const f = $("pBody").querySelector("input:not([type=checkbox])"); if (f && !opts.noFocus) f.focus(); }, 280);
   }
+  // Fehler aus der Datenbank in verständliche Sätze übersetzen
+  function errText(ex) {
+    const m = String(ex && ex.message || "");
+    if (/could not find the function|PGRST202|function .* does not exist/i.test(m)) return "Die Datenbank ist noch nicht auf dem neuesten Stand. Bitte das SQL-Update in Supabase ausführen (SQL Editor → Run).";
+    if (/row-level security|permission denied|not_allowed/i.test(m)) return "Keine Berechtigung. Nur Inhaber und Admins dürfen das ändern.";
+    if (/duplicate|unique/i.test(m)) return "Das gibt es schon.";
+    if (/foreign key/i.test(m)) return "Das geht nicht, weil es noch verwendet wird.";
+    if (/check constraint|violates/i.test(m)) return "Ein Wert ist ungültig. Bitte die Eingaben prüfen.";
+    if (/failed to fetch|network/i.test(m)) return "Keine Verbindung. Bitte Internet prüfen und noch einmal versuchen.";
+    return "Speichern hat nicht geklappt (" + m.slice(0, 120) + ").";
+  }
   const mErr = (msg, el) => { $("mErr").textContent = msg; $("mErr").classList.remove("hidden"); if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } return false; };
   async function busy(fn) {
     const b = $("mSave"); if (b.disabled) return; b.disabled = true; const t = b.textContent; b.textContent = "Wird gespeichert …";
     $("mErr").classList.add("hidden");
-    try { await fn(); } catch (ex) { if (ex.message !== "not_logged_in") mErr(/duplicate|unique/i.test(ex.message) ? "Das gibt es schon." : /foreign key|violates/i.test(ex.message) ? "Das geht nicht, weil es noch verwendet wird." : "Speichern hat nicht geklappt. Bitte noch einmal versuchen."); }
+    try { await fn(); } catch (ex) { if (ex.message !== "not_logged_in") { console.error(ex); const msg = errText(ex); mErr(msg); toast(msg); } }
     finally { const bb = $("mSave"); if (bb) { bb.disabled = false; bb.textContent = t; } }
   }
   async function afterSave(msg) { await reloadAll(); closePanel(); renderPage(); toast(msg); }
@@ -1450,16 +1520,21 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const name = $("mName").value.trim(); if (name.length < 2) return mErr("Bitte einen Namen eingeben.", $("mName"));
       const want = new Set([...document.querySelectorAll("#mCats .pchip.on")].map((b) => b.dataset.cat));
       return busy(async () => {
-        let sid = id;
-        const body = {name, color: S.pm.color, active: $("mActive").checked};
-        if (id) await rest(`staff?id=eq.${id}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify(body)});
-        else sid = (await rest("staff", {method: "POST", headers: {Prefer: "return=representation"}, body: JSON.stringify({...body, salon_id: S.salon.id, sort: Math.max(0, ...S.allStaff.map((x) => x.sort || 0)) + 1})}))[0].id;
+        // Falls ein erster Versuch den Mitarbeiter schon angelegt hat: nicht doppelt anlegen
+        let sid = id || S.pm.created;
+        const body = {name, color: /^#[0-9a-f]{6}$/i.test(S.pm.color) ? S.pm.color : "#e8505b", active: $("mActive").checked};
+        if (sid) await rest(`staff?id=eq.${sid}`, {method: "PATCH", headers: {Prefer: "return=minimal"}, body: JSON.stringify(body)});
+        else { const r = await rest("staff", {method: "POST", headers: {Prefer: "return=representation"}, body: JSON.stringify({...body, salon_id: S.salon.id, sort: Math.max(0, ...S.allStaff.map((x) => x.sort || 0)) + 1})});
+          sid = S.pm.created = (Array.isArray(r) ? r[0] : r).id; }
         const add = [...want].filter((c) => !inCat(sid, c)), del = S.cats.filter((c) => inCat(sid, c.id) && !want.has(c.id));
         if (add.length) await rest("staff_categories", {method: "POST", headers: {Prefer: "return=minimal"}, body: JSON.stringify(add.map((c) => ({salon_id: S.salon.id, staff_id: sid, category_id: c})))});
         for (const c of del) await rest(`staff_categories?staff_id=eq.${sid}&category_id=eq.${c.id}`, {method: "DELETE"});
-        if (!id && $("mHours") && $("mHours").checked && S.hours.length)
-          await rest("rpc/set_shifts", {method: "POST", body: JSON.stringify({p_staff_id: sid, p_shifts: S.hours.map((h) => ({weekday: h.weekday, starts: hm(h.opens), ends: hm(h.closes)}))})});
-        await afterSave(id ? "Mitarbeiter gespeichert" : "Mitarbeiter angelegt");
+        let note = "";
+        if (!id && $("mHours") && $("mHours").checked && S.hours.length) {
+          try { await rest("rpc/set_shifts", {method: "POST", body: JSON.stringify({p_staff_id: sid, p_shifts: S.hours.map((h) => ({weekday: h.weekday, starts: hm(h.opens), ends: hm(h.closes)}))})}); }
+          catch (ex) { console.error(ex); note = " Arbeitszeiten bitte im Schichtplan eintragen. " + (/could not find the function|PGRST202/i.test(ex.message) ? "(Dafür fehlt noch das SQL-Update.)" : ""); }
+        }
+        await afterSave((id ? "Mitarbeiter gespeichert." : "Mitarbeiter angelegt.") + note);
       });
     };
   }
@@ -1476,7 +1551,25 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           ${[1, 2, 3, 4, 5, 6, 7].map((d) => `<td>${cell(S.shifts.filter((x) => x.staff_id === st.id && x.weekday === d).sort((a, b) => toMin(a.starts) - toMin(b.starts)))}</td>`).join("")}
           <td class="tot">${fmtHours(weekMinutes(st.id))} Std.</td></tr>`).join("")}
       </tbody></table></div>${ed ? `<p class="hint" style="margin:10px 4px">Zum Bearbeiten auf eine Zeile klicken.</p>` : ""}`
-      : `<div class="emptybox">Noch keine aktiven Mitarbeiter.</div>`}`;
+      : `<div class="emptybox">Noch keine aktiven Mitarbeiter.</div>`}
+      <section class="group" style="margin-top:30px"><div class="ghead"><h3>Feiertage (NRW)</h3></div>
+        <p class="hint" style="margin:0 4px 10px">Gesetzliche Feiertage sind automatisch geschlossen, auch bei der Online-Buchung. Hast du an einem Feiertag geöffnet, schalte ihn hier aus.</p>
+        <div class="rows" style="padding:4px 14px"><table class="holtab"><tbody>${upcomingHolidays().map((h) => { const c = (S.closures || []).find((x) => x.starts_on <= h.day && x.ends_on >= h.day);
+          return `<tr><td>${label(h.day, {weekday: "short", day: "2-digit", month: "2-digit", year: "numeric"})}</td><td>${esc(h.name)}</td>
+            <td><label class="sw"><input type="checkbox" data-hol="${h.day}" data-holname="${esc(h.name)}" ${c ? "checked" : ""} ${ed ? "" : "disabled"}><span></span>${c ? "geschlossen" : "geöffnet"}</label></td></tr>`; }).join("")}</tbody></table></div></section>`;
+  }
+  // Gesetzliche Feiertage NRW (wie in der Datenbank) für die nächsten 13 Monate
+  function holidaysNRW(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const easter = `${y}-${String(Math.floor((h + l - 7 * m + 114) / 31)).padStart(2, "0")}-${String(((h + l - 7 * m + 114) % 31) + 1).padStart(2, "0")}`;
+    return [[`${y}-01-01`, "Neujahr"], [addDays(easter, -2), "Karfreitag"], [addDays(easter, 1), "Ostermontag"], [`${y}-05-01`, "Tag der Arbeit"],
+      [addDays(easter, 39), "Christi Himmelfahrt"], [addDays(easter, 50), "Pfingstmontag"], [addDays(easter, 60), "Fronleichnam"],
+      [`${y}-10-03`, "Tag der Deutschen Einheit"], [`${y}-11-01`, "Allerheiligen"], [`${y}-12-25`, "1. Weihnachtstag"], [`${y}-12-26`, "2. Weihnachtstag"]].map(([day, name]) => ({day, name}));
+  }
+  function upcomingHolidays() {
+    const today = dateOf(Date.now()), until = addDays(today, 400), y = +today.slice(0, 4);
+    return [...holidaysNRW(y), ...holidaysNRW(y + 1)].filter((h) => h.day >= today && h.day <= until);
   }
 
   function editShifts(id) {
@@ -1541,6 +1634,17 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     if (q("[data-edit-staff]")) return editStaff(q("[data-edit-staff]").dataset.editStaff);
     if (q("[data-edit-shift]")) return editShifts(q("[data-edit-shift]").dataset.editShift);
   });
+  $("page").addEventListener("change", async (e) => {
+    const t = e.target; if (!t.dataset.hol || !canEdit()) return;
+    const day = t.dataset.hol, name = t.dataset.holname; t.disabled = true;
+    try {
+      if (t.checked) await rest("closures", {method: "POST", headers: {Prefer: "return=minimal"}, body: JSON.stringify({salon_id: S.salon.id, starts_on: day, ends_on: day, reason: "Feiertag: " + name, holiday: name})});
+      else { const c = (S.closures || []).find((x) => x.starts_on <= day && x.ends_on >= day); if (c) await rest(`closures?id=eq.${c.id}`, {method: "DELETE"}); }
+      S.closures = await rest(`closures?select=id,starts_on,ends_on,reason,holiday&salon_id=eq.${S.salon.id}&order=starts_on`);
+      toast(t.checked ? `${name}: geschlossen` : `${name}: geöffnet, Online-Buchung möglich`);
+    } catch (ex) { t.checked = !t.checked; toast(errText(ex)); }
+    renderPage();
+  });
   $("page").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset.editShift && canEdit()) editShifts(e.target.dataset.editShift); });
   $("pBody").addEventListener("click", (e) => { if (S.pm && S.pm.click) S.pm.click(e); });
   $("pBody").addEventListener("input", (e) => { if (S.pm && S.pm.input) S.pm.input(e.target); });
@@ -1574,7 +1678,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     S.date = dateOf(Date.now());
     if (matchMedia("(max-width:700px)").matches && S.staff.length > 2) { S.staffId = S.staff[0].id; S.staffDD.set(S.staffId); }
     await refresh();
-    clearInterval(showApp.timer); showApp.timer = setInterval(() => { if (!document.hidden && S.page === "kalender") refresh(); }, 60000);
+    clearInterval(showApp.timer); showApp.timer = setInterval(() => { if (!document.hidden && S.page === "kalender" && !E.open && !D.a && !G.on) refresh(); }, 60000);
     const start = location.hash.slice(1); if (start && start !== "kalender") go(start, false);
   }
   function buildStaffDD() {
@@ -1620,7 +1724,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   }
   // Termine kurz schmaler machen, damit rechts Platz für die Vorschau ist
   function squeeze(col, top, bot, keep, kind = "g") {
-    const els = overl(col, top, bot), W = col.clientWidth;
+    // die ganze Gruppe nebeneinander liegender Termine zusammenrücken, nicht nur die in dieser Zeile
+    const gids = new Set(overl(col, top, bot).map((el) => el.dataset.g));
+    const els = [...col.querySelectorAll(".ap:not(.dragging), .buf")].filter((el) => gids.has(el.dataset.g)), W = col.clientWidth;
     const right = Math.max(0, ...els.map((el) => (+el.dataset.l + +el.dataset.w) / 100 * W)); if (!right) return 0;
     const f = keep / right;
     els.forEach((el) => { if (!el.dataset.sq) { el._ol = el.style.left; el._ow = el.style.width; } el.dataset.sq = kind; el.dataset.sqf = f;
@@ -1756,7 +1862,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       const col = e.target.closest(".col");
       if (!col || D.a || G.on || e.target.closest(".ap,.abs,.ghost,.gbuf")) return hideHov();
       const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / S.px / 15) * 15;
-      if (busyAt(col, m, m + 15)) return hideHov();
+      if (busyAt(col, m, m + 15) || closureOn(col.dataset.date)) return hideHov();
       const gw = E.open && col.querySelector(".gw");
       if (gw && [...gw.children].some((g) => g.offsetTop < (m + 15 - S.w0) * S.px && g.offsetTop + g.offsetHeight > (m - S.w0) * S.px)) return hideHov();
       let h = col.querySelector(".hov");
@@ -1782,7 +1888,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
         const a = S.apps.find((x) => x.id === el.dataset.id); if (!a || tipFor !== el) return;
         const sv = svcById(a.service_id), st = S.staff.find((x) => x.id === a.staff_id) || {}, c = a.customer_id ? S.customers[a.customer_id] : null;
         const t = document.createElement("div"); t.className = "tip"; t.id = "tip";
-        t.innerHTML = `<b>${esc(c ? c.name : "Ohne Kunde")}</b>${esc(sv.name || "")}<br><span>${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))} Uhr · ${esc(st.name || "")} · ${euro(a.price_cents || 0)}</span>${a.note ? `<br><span>Notiz: ${esc(a.note)}</span>` : ""}`;
+        const pre = Math.round((Date.parse(a.starts_at) - Date.parse(a.block_start)) / 60000), post = Math.round((Date.parse(a.block_end) - Date.parse(a.ends_at)) / 60000);
+        t.innerHTML = `<b>${esc(c ? c.name : "Ohne Kunde")}</b>${esc(sv.name || "")}<br><span>${hhmm(Date.parse(a.starts_at))}–${hhmm(Date.parse(a.ends_at))} Uhr · ${esc(st.name || "")} · ${euro(a.price_cents || 0)}</span>${pre || post ? `<br><span>${pre ? `Vorbereitung ${pre} Min` : ""}${pre && post ? " · " : ""}${post ? `Nachbereitung ${post} Min` : ""} · blockiert ${hhmm(Date.parse(a.block_start))}–${hhmm(Date.parse(a.block_end))}</span>` : ""}${a.note ? `<br><span>Notiz: ${esc(a.note)}</span>` : ""}`;
         document.body.appendChild(t);
         const r = el.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight;
         let x = r.right + 8, yy = r.top;
@@ -1801,6 +1908,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     const b = e.target.closest(".ap"); if (b) return openPanel(b.dataset.id);
     const col = e.target.closest(".col"); if (!col || e.target.closest(".abs,.ghost,.gbuf")) return;
     const m = S.w0 + Math.floor((e.clientY - col.getBoundingClientRect().top) / S.px / 15) * 15;
+    if (closureOn(col.dataset.date) && !E.open) return toast(`Der Salon ist an diesem Tag geschlossen (${closedName(closureOn(col.dataset.date))}). Öffnen kannst du ihn unter Schichtplan → Feiertage.`);
     if (busyAt(col, m, m + 15)) return toast("Zu dieser Zeit ist schon ein Termin. Daneben bei einem anderen Mitarbeiter ist noch Platz.");
     const time = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
     if (E.open) { // Vorschau verschieben statt neu anfangen
